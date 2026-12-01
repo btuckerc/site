@@ -94,7 +94,7 @@ const Home = () => {
                 <img src="/media/angl-browser/icon.png" alt="" width="128" height="128" loading="lazy" decoding="async" className="home-app-icon home-app-icon-large" />
                 <div>
                   <p className="home-kicker">angl browser</p>
-                  <h2 id="angl-title" className="mt-1 font-mono text-xl font-bold text-fg sm:text-2xl leading-tight">The lightest macOS browser that still has features</h2>
+                  <h2 id="angl-title" className="mt-1 font-mono text-xl font-bold text-fg sm:text-2xl leading-tight">A lighter macOS browser that still has features</h2>
                 </div>
               </div>
               <span className="home-status font-mono text-xs text-muted"><span className="text-accent" aria-hidden="true">●</span> macOS · WebKit</span>

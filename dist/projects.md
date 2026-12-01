@@ -6,7 +6,7 @@ Canonical: https://btuckerc.dev/projects
 
 ## angl browser (2026)
 
-Everything I've ever liked in browsers, bundled into the lightest macOS browser that still has real features: tree tabs, Spaces with separate Containers, per-site controls, and plain config files.
+Everything I've ever liked in browsers, bundled into a macOS browser lighter than Safari that still has real features: tree tabs, Spaces with separate Containers, per-site controls, and plain config files.
 
 Built in Swift and AppKit on macOS's built-in WebKit engine instead of bundling Electron or another engine. Includes a Rust bridge for Bitwarden, per-site JavaScript and ad-blocker controls, 120 Hz rendering on AC power, and out-of-process filter compilation so memory stays low (227 MB vs. Safari's 287 MB on Wikipedia). Signed and notarized for Apple Silicon Macs on macOS 15 or newer. GPL-3.0.
 
