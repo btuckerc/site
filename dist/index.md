@@ -156,11 +156,11 @@ If a seat still disagrees after counter-evidence, a fresh Opus session rules on 
 
 angl browser
 
-## The lightest macOS browser that still has features
+## A lighter macOS browser that still has features
 
 macOS · WebKit
 
-Everything I've ever liked in browsers, bundled into the lightest macOS browser that still has real features: tree tabs, Spaces with separate Containers, per-site controls, and plain config files.
+Everything I've ever liked in browsers, bundled into a macOS browser lighter than Safari that still has real features: tree tabs, Spaces with separate Containers, per-site controls, and plain config files.
 
 angl browser memory footprint (227 MB vs Safari 287 MB and Search.app 427 MB on Wikipedia), shared WebKit and ephemeral filter-compiler architecture, no-URL-bar tree-tab window layout, and built-in zero-extension capabilities.
 

@@ -32,7 +32,7 @@ The battle and Luna's response are real, replayed on a computer using the device
 
 ## What does the AI actually control?
 
-Here's how that request splits up. Pokémon Emerald runs directly on the handheld, while speech transcription and model calls go out over Wi-Fi. The AI gets a structured summary of what's happening in the game, and local code on the device handles the actual movement and battle buttons.
+Pokémon Emerald runs directly on the handheld, while speech transcription and model calls go out over Wi-Fi. The AI gets a structured summary of what's happening in the game, and local code on the device handles the actual movement and battle buttons.
 
 The model isn't running locally on the chip, and asking it for a goal doesn't guarantee it will finish every time.
 
