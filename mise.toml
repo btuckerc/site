@@ -1,0 +1,3 @@
+[tasks.check]
+description = "Acceptance check: lint and unit tests"
+run = "npm ci --no-audit --no-fund --silent && npx eslint . && npx vitest run"
