@@ -20,7 +20,12 @@ how i build
 
 ## How I use coding agents
 
-Instead of asking one chat window to do everything, I split the work across models. Gemini 4 Neon or Claude Opus 5.5 directs, GPT-6.2 Sol and a local Qwen 3.8 GPU worker write patches in isolated copies of the repo, and on big changes five models from three families review the same frozen snapshot blind before I run the built app myself.
+I split my work up like this:
+
+- Neon or Opus for direction
+- Sol and local Qwen for writing patches
+- Five models to review big changes (blind)
+- Me to actually use the app
 
 current model stack 3 cloud families + 1 local GPU · click a plane
 
@@ -247,7 +252,7 @@ herdwick
 
 ## Coding agents on your phone
 
-An iPhone and iPad app for checking on and answering coding agents running on your computer over SSH (built for herdr).
+Introducing Herdwick for iPhone and iPad. Use Herdwick to check on the agents you've deployed on your computer and ask them questions. It's a super simple app that lets you SSH into your computer and talk to your agents. Built for herdr.
 
 ![Seven Herdwick iPhone screenshots: the agent inbox, answering an agent, reading what it did, reviewing diffs, what's new since last time, connecting machines over SSH or Tailscale, and the live terminal.](https://btuckerc.dev/media/herdwick/screenshots-iphone.webp)
 
@@ -285,7 +290,7 @@ omalo · prototype
 
 ## Pokémon Emerald on Arduino
 
-Firmware for a small ESP32-S3 handheld that runs Pokémon Emerald, with an AI you can hand goals off to.
+omalo is firmware for a small ESP32-S3 handheld. It runs Pokémon Emerald and lets you hand goals off to an AI.
 
 ![A hand holds a small rounded device running Pokémon Emerald. The screen shows a queued 'Beat the game' goal and asks the player to continue, then say go.](https://btuckerc.dev/media/s3-amoled/device-in-hand-public.jpg)
 

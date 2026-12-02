@@ -153,7 +153,7 @@
     "source": "GitHub public",
     "activity": "active",
     "visibility": "public",
-    "blurb": "An iPhone and iPad app for checking on and answering coding agents running on your computer over SSH (built for herdr).",
+    "blurb": "Introducing Herdwick for iPhone and iPad. Use Herdwick to check on the agents you've deployed on your computer and ask them questions. It's a super simple app that lets you SSH into your computer and talk to your agents. Built for herdr.",
     "tags": [
       "iOS",
       "iPadOS",

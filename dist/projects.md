@@ -48,7 +48,7 @@ Nine chapters introduce one idea at a time, plus a new puzzle each day and pract
 
 ## Herdwick (2026)
 
-An iPhone and iPad app for checking on and answering coding agents running on your computer over SSH (built for herdr).
+Introducing Herdwick for iPhone and iPad. Use Herdwick to check on the agents you've deployed on your computer and ask them questions. It's a super simple app that lets you SSH into your computer and talk to your agents. Built for herdr.
 
 Connects to your own machine over SSH, lists every agent herdr is tracking, and renders their transcripts as chat threads, with a live terminal when you need it. Requires iOS 26 and a Mac or Linux host running herdr. Independent project, not affiliated with herdr or Tailscale.
 
