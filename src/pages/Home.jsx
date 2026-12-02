@@ -73,8 +73,14 @@ const Home = () => {
                   How I use coding agents
                 </h2>
                 <p className="mt-2.5 max-w-3xl text-pretty text-sm leading-6 text-muted sm:text-base sm:leading-7">
-                  Instead of asking one chat window to do everything, I split the work across models. Gemini 4 Neon or Claude Opus 5.5 directs, GPT-6.2 Sol and a local Qwen 3.8 GPU worker write patches in isolated copies of the repo, and on big changes five models from three families review the same frozen snapshot blind before I run the built app myself.
+                  I split my work up like this:
                 </p>
+                <ul className="mt-2 max-w-3xl list-disc space-y-1 pl-5 text-sm leading-6 text-muted sm:text-base sm:leading-7">
+                  <li>Neon or Opus for direction</li>
+                  <li>Sol and local Qwen for writing patches</li>
+                  <li>Five models to review big changes (blind)</li>
+                  <li>Me to actually use the app</li>
+                </ul>
               </div>
             </div>
 
@@ -249,7 +255,7 @@ const Home = () => {
                 <h2 className="mt-1 font-mono text-lg font-bold text-fg leading-snug">Pokémon Emerald on Arduino</h2>
               </div>
               <p className="text-sm leading-6 text-muted">
-                Firmware for a small ESP32-S3 handheld that runs Pokémon Emerald, with an AI you can hand goals off to.
+                omalo is firmware for a small ESP32-S3 handheld. It runs Pokémon Emerald and lets you hand goals off to an AI.
               </p>
               <div className="home-portrait-frame">
                 <img
