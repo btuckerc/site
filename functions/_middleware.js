@@ -5,6 +5,7 @@ const MARKDOWN_ROUTES = {
   '/workflow': '/workflow.md',
   '/about': '/about.md',
   '/projects': '/projects.md',
+  '/projects/glasswork': '/projects/glasswork.md',
   '/projects/omalo': '/projects/omalo.md',
   '/projects/s3-amoled': '/projects/s3-amoled.md',
   '/contact': '/contact.md',

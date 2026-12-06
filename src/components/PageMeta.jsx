@@ -29,6 +29,8 @@ const PageMeta = ({
   const type = typeProp ?? meta?.type ?? 'website'
   const image = imageProp ?? meta?.image ?? defaultImage
   const imageAlt = imageAltProp ?? meta?.imageAlt ?? defaultImageAlt
+  const imageWidth = meta?.imageWidth ?? '1200'
+  const imageHeight = meta?.imageHeight ?? '630'
   const openGraphDescription =
     openGraphDescriptionProp ?? meta?.openGraphDescription ?? description
   const mdUrl = route ? getMarkdownUrl(route) : null
@@ -45,8 +47,8 @@ const PageMeta = ({
       <meta property="og:title" content={title} />
       <meta property="og:description" content={openGraphDescription} />
       <meta property="og:image" content={image} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
+      <meta property="og:image:width" content={String(imageWidth)} />
+      <meta property="og:image:height" content={String(imageHeight)} />
       <meta property="og:image:alt" content={imageAlt} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:url" content={url} />

@@ -47,8 +47,8 @@ describe('wantsMarkdown Accept negotiation (RFC 9110)', () => {
 })
 
 describe('Structured data entity graph', () => {
-  it('connects all 12 routes to the shared canonical Person @id and WebSite @id', () => {
-    expect(ROUTES_META).toHaveLength(12)
+  it('connects all 13 routes to the shared canonical Person @id and WebSite @id', () => {
+    expect(ROUTES_META).toHaveLength(13)
     for (const meta of ROUTES_META) {
       const data = buildStructuredData(meta.route)
       expect(data['@context']).toBe('https://schema.org')
@@ -81,6 +81,16 @@ describe('Structured data entity graph', () => {
 
     const musicInCatalog = collection.mainEntity.itemListElement.find((el) => el.item.name === 'Music')
     expect(musicInCatalog.item.url).toBe('https://soundcloud.com/tuxix')
+
+    const glassworkInCatalog = collection.mainEntity.itemListElement.find(
+      (el) => el.item.name === 'Glasswork'
+    )
+    const glassworkGraph = buildStructuredData('/projects/glasswork')['@graph']
+    const glassworkApp = glassworkGraph.find((node) => node['@type'] === 'SoftwareApplication')
+    expect(glassworkInCatalog.item.url).toBe('https://btuckerc.dev/projects/glasswork')
+    expect(glassworkInCatalog.item.codeRepository).toBe('https://github.com/btuckerc/glasswork')
+    expect(glassworkInCatalog.item.applicationCategory).toBe('MultimediaApplication')
+    expect(glassworkApp.applicationCategory).toBe('MultimediaApplication')
   })
 })
 
@@ -94,7 +104,7 @@ describe('Cloudflare Pages config hygiene', () => {
     }
   })
 
-  it('defines a single Markdown Content-Type rule and canonical Link headers for all 12 .md routes', () => {
+  it('defines a single Markdown Content-Type rule and canonical Link headers for all 13 .md routes', () => {
     const headersFile = readFileSync(join(repoRoot, 'public', '_headers'), 'utf8')
     const mdContentTypeMatches = headersFile.match(/^\/.*\*\.md$/gm) || []
     expect(mdContentTypeMatches).toEqual(['/*.md'])

@@ -1,8 +1,22 @@
 # Projects — Tucker Craig
 
-> Complete reviewed catalog of 29 software, systems, iOS, macOS, Windows, and hardware projects by Tucker Craig.
+> Complete reviewed catalog of 30 software, systems, iOS, macOS, Windows, and hardware projects by Tucker Craig.
 
 Canonical: https://btuckerc.dev/projects
+
+## Glasswork (2026)
+
+A private iPhone app that re-renders a phone photo as if it had been shot on a real full-frame lens, using on-device depth and ray-traced optics.
+
+Runs Apple's Depth Pro 2 (B model) with Core ML to estimate per-pixel distance in meters scaled by EXIF focal length, traces real full-frame lens designs from patents and published tables across 7 wavelengths into point-spread functions, and composites depth layers in linear light on Metal. Private TestFlight build for iPhone 17 Pro (iOS 26) exporting up to 12 MP; Depth Pro 2 weights are research-only, so it isn't headed for the App Store.
+
+- **Stack**: iOS, Core ML, Depth Pro 2, Metal
+- **Highlights**:
+  - On-device metric depth from a single photo using Depth Pro 2 (B model) scaled by EXIF focal length
+  - Ray-traced point-spread functions for Zeiss Planar 50mm f/1.4, Leica Summilux 35mm f/1.4 ASPH, Nikon 85mm f/1.4D, and Zeiss Biotar 58mm f/2
+  - Layered Metal GPU renderer in linear light checked against a CPU reference renderer (mean difference under 3/255)
+  - Real Dist and Equiv. Mag distance modes, with exports up to 12 MP
+- **Links**: [page](https://btuckerc.dev/projects/glasswork) · [github](https://github.com/btuckerc/glasswork)
 
 ## angl browser (2026)
 

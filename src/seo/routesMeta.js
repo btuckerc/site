@@ -116,12 +116,12 @@ export const ROUTES_META = [
     mdPath: '/projects.md',
     title: 'Projects — Tucker Craig',
     description:
-      'Public software and hardware projects by Tucker Craig: angl browser, winstream, Herdwick, Inkjoin, Pace Bar, Dictation, CenterSeat, StreamApp, and more.',
+      'Public software and hardware projects by Tucker Craig: Glasswork, angl browser, winstream, Herdwick, Inkjoin, Pace Bar, Dictation, CenterSeat, StreamApp, and more.',
     image: `${SITE_URL}/og/projects.jpg`,
     imageAlt: 'Tucker Craig, projects: angl browser, winstream, Herdwick, Inkjoin, Pace Bar, and more.',
     type: 'website',
     schemaType: 'CollectionPage',
-    updated: '2026-11-27',
+    updated: '2026-12-06',
     breadcrumbs: [
       { label: 'Home', route: '/' },
       { label: 'Projects', route: '/projects' },
@@ -129,6 +129,37 @@ export const ROUTES_META = [
     llmsSection: 'Core Pages',
     llmsSummary:
       'Complete reviewed catalog of software, systems, iOS, macOS, Windows, and music/hardware projects (open-source repos and local builds).',
+  },
+  {
+    route: '/projects/glasswork',
+    mdPath: '/projects/glasswork.md',
+    title: 'Glasswork: Ray-Traced Full-Frame Lens Emulation on iPhone — Tucker Craig',
+    description:
+      'Glasswork is a private iPhone app by Tucker Craig that re-renders photos as if shot on real full-frame lenses using Depth Pro 2 depth maps, ray-traced point-spread functions, and layered Metal rendering.',
+    image: `${SITE_URL}/media/glasswork/planar-50-layout.png`,
+    imageWidth: 1000,
+    imageHeight: 560,
+    imageAlt: 'Ray trace of the Zeiss Planar 50mm f/1.4 optical layout used by Glasswork.',
+    type: 'article',
+    schemaType: 'TechArticle',
+    datePublished: '2026-12-06',
+    updated: '2026-12-06',
+    breadcrumbs: [
+      { label: 'Home', route: '/' },
+      { label: 'Projects', route: '/projects' },
+      { label: 'Glasswork', route: '/projects/glasswork' },
+    ],
+    appInfo: {
+      name: 'Glasswork',
+      operatingSystem: 'iOS 26',
+      applicationCategory: 'MultimediaApplication',
+      description:
+        'Private iPhone app that re-renders photos as if shot on real full-frame lenses using Depth Pro 2 metric depth, ray-traced point-spread functions across 7 wavelengths, and layered Metal GPU rendering.',
+      codeRepository: 'https://github.com/btuckerc/glasswork',
+    },
+    llmsSection: 'Case Studies',
+    llmsSummary:
+      'Interactive lens comparison and walkthrough of Glasswork: Depth Pro 2 Core ML depth estimation, ray-traced lens point-spread functions (Planar 50mm, Summilux 35mm, Nikkor 85mm, Biotar 58mm), and layered linear-light Metal rendering.',
   },
   {
     route: '/projects/omalo',

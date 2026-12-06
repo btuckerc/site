@@ -5,6 +5,7 @@ export const routeLoaders = {
   '/workflow': () => import('./pages/Workflow'),
   '/about': () => import('./pages/About'),
   '/projects': () => import('./pages/Projects'),
+  '/projects/glasswork': () => import('./pages/Glasswork'),
   '/projects/omalo': () => import('./pages/Omalo'),
   '/projects/s3-amoled': () => import('./pages/S3Amoled'),
   '/contact': () => import('./pages/Contact'),

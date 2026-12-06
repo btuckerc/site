@@ -6,16 +6,17 @@
 - [Tucker Craig Official Site & Bio](https://tuckercraig.com/): Canonical site, biography, verified profiles, and web archive (including /dino/ and /DIG101/).
 - [Tux Makes (tuxmakes.dev)](https://tuxmakes.dev/): Creator hub for live builds, streams, and short demos (@TuxMakes).
 - [tuckercraig.com llms.txt](https://tuckercraig.com/llms.txt): Agent index for tuckercraig.com.
-- [Full Site Markdown Export](https://btuckerc.dev/llms-full.txt): Single-file Markdown corpus of all core pages and the complete 29-project catalog.
+- [Full Site Markdown Export](https://btuckerc.dev/llms-full.txt): Single-file Markdown corpus of all core pages and the complete 30-project catalog.
 
 ## Core Pages
 - [Tucker Craig — Projects, Apps & AI Workflow (btuckerc.dev)](https://btuckerc.dev/) ([Markdown](https://btuckerc.dev/index.md)): Engineering portfolio homepage highlighting flagship macOS, Windows, iOS, and ESP32-S3 hardware projects plus winstream vs OBS benchmarks.
 - [How I build with AI — Tucker Craig](https://btuckerc.dev/workflow) ([Markdown](https://btuckerc.dev/workflow.md)): Technical essay on multi-model director/worker coding-agent orchestration, isolated Git worktrees, blind five-model council reviews, and real-target verification.
 - [About — Tucker Craig](https://btuckerc.dev/about) ([Markdown](https://btuckerc.dev/about.md)): Biography, background (Davidson College, The Nuances), current engineering focus, and verified cross-domain identity links.
-- [Projects — Tucker Craig](https://btuckerc.dev/projects) ([Markdown](https://btuckerc.dev/projects.md)): Reviewed catalog of 29 software, systems, iOS, macOS, Windows, and music/hardware projects (open-source repos and local builds).
+- [Projects — Tucker Craig](https://btuckerc.dev/projects) ([Markdown](https://btuckerc.dev/projects.md)): Reviewed catalog of 30 software, systems, iOS, macOS, Windows, and music/hardware projects (open-source repos and local builds).
 - [Contact — Tucker Craig](https://btuckerc.dev/contact) ([Markdown](https://btuckerc.dev/contact.md)): Direct email, contact form, and verified social/developer profiles for Tucker Craig.
 
 ## Case Studies
+- [Glasswork: Ray-Traced Full-Frame Lens Emulation on iPhone — Tucker Craig](https://btuckerc.dev/projects/glasswork) ([Markdown](https://btuckerc.dev/projects/glasswork.md)): Interactive lens comparison and walkthrough of Glasswork: Depth Pro 2 Core ML depth estimation, ray-traced lens point-spread functions (Planar 50mm, Summilux 35mm, Nikkor 85mm, Biotar 58mm), and layered linear-light Metal rendering.
 - [omalo: Pocket Companion Running ichr — Tucker Craig](https://btuckerc.dev/projects/omalo) ([Markdown](https://btuckerc.dev/projects/omalo.md)): Product introduction for omalo (pocket ESP32-S3 companion) and ichr firmware, including Pokémon Emerald AI handoffs and Grain.
 - [What happens when you hand Pokémon to an AI? — Tucker Craig](https://btuckerc.dev/projects/s3-amoled) ([Markdown](https://btuckerc.dev/projects/s3-amoled.md)): Deep technical case study on ESP32-S3 AMOLED firmware, deterministic local battle controllers, state verification, and rounded-screen geometry.
 

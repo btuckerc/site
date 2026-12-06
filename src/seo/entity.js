@@ -47,13 +47,15 @@ const inferApplicationCategory = (project) => {
     return 'BrowserApplication'
   }
   if (
+    id === 'glasswork' ||
     id === 'winstream' ||
     id === 'streamapp' ||
     id === 'audioreader' ||
     id === 'earcandy' ||
     id === 'angl-dj' ||
     tags.includes('streaming') ||
-    tags.includes('audio')
+    tags.includes('audio') ||
+    tags.includes('photography')
   ) {
     return 'MultimediaApplication'
   }
@@ -95,6 +97,7 @@ const projectToSchemaItem = (project) => {
   const category = isSoftware ? inferApplicationCategory(project) : undefined
   if (category) item.applicationCategory = category
   const primaryUrl =
+    project.links?.page ||
     project.links?.site ||
     project.links?.['app store'] ||
     project.links?.github ||

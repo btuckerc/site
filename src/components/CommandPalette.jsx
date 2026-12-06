@@ -60,6 +60,14 @@ const CommandPalette = ({ isOpen, onClose, returnFocusRef = null }) => {
       keywords: ['projects', 'portfolio', 'work', 'code', 'repos']
     },
     {
+      id: 'glasswork',
+      title: 'open glasswork',
+      description: 'full-frame lens emulation on iPhone',
+      action: () => navigate('/projects/glasswork'),
+      focusTarget: '#main-content',
+      keywords: ['glasswork', 'lens', 'optics', 'bokeh', 'psf', 'depth', 'metal', 'iphone']
+    },
+    {
       id: 'omalo',
       title: 'explore omalo',
       description: 'about the omalo handheld',

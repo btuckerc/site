@@ -19,6 +19,7 @@ const StatusBar = () => {
 
   const pathname = location.pathname.replace(/\/+$/, '') || '/'
   const isOmaloSection = pathname === '/projects/omalo' || pathname === '/projects/s3-amoled'
+  const isProjectsSubpage = pathname === '/projects/glasswork'
 
   const updateOverflowHints = useCallback(() => {
     const nav = navRef.current
@@ -127,7 +128,10 @@ const StatusBar = () => {
           <div className="tui-header-nav-scroll" ref={scrollRef}>
             {routeLinks.map((item) => {
               const isCurrentPage = pathname === item.path
-              const isActive = isCurrentPage || (item.path === '/projects/omalo' && isOmaloSection)
+              const isActive =
+                isCurrentPage ||
+                (item.path === '/projects/omalo' && isOmaloSection) ||
+                (item.path === '/projects' && isProjectsSubpage)
 
               return (
                 <Link
