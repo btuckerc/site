@@ -341,7 +341,7 @@ const buildLlmsTxt = () => {
   lines.push('- Creator Hub: https://tuxmakes.dev/')
   lines.push('- GitHub: https://github.com/btuckerc')
   lines.push('- LinkedIn: https://www.linkedin.com/in/tucker-craig/')
-  lines.push('- Twitch: https://www.twitch.tv/tuxmakes')
+  lines.push('- Twitch: https://www.twitch.tv/itux')
   lines.push('- YouTube: https://www.youtube.com/@tuxmakes')
   lines.push('- X: https://x.com/tuxmakes')
   lines.push('- TikTok: https://www.tiktok.com/@tuxmakes')

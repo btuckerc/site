@@ -120,7 +120,7 @@ const CommandPalette = ({ isOpen, onClose, returnFocusRef = null }) => {
       title: 'open tuxmakes.dev',
       description: 'streams, videos, and social links',
       action: () => window.open('https://tuxmakes.dev/', '_blank', 'noopener,noreferrer'),
-      keywords: ['tuxmakes', 'tux', 'twitch', 'youtube', 'streams', 'videos', 'social']
+      keywords: ['tuxmakes', 'tux', 'itux', 'twitch', 'youtube', 'streams', 'videos', 'social']
     },
     {
       id: 'twitter',

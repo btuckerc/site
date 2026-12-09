@@ -33,7 +33,7 @@ export const PERSON_ENTITY = {
     'https://tuxmakes.dev/',
     'https://github.com/btuckerc',
     'https://www.linkedin.com/in/tucker-craig/',
-    'https://www.twitch.tv/tuxmakes',
+    'https://www.twitch.tv/itux',
     'https://www.youtube.com/@tuxmakes',
     'https://x.com/tuxmakes',
     'https://www.tiktok.com/@tuxmakes',

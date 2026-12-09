@@ -27,7 +27,7 @@ const AboutCard = () => (
     <p className="text-muted leading-7 mt-4">
       I stream builds on{' '}
       <a
-        href="https://www.twitch.tv/tuxmakes"
+        href="https://www.twitch.tv/itux"
         className="text-accent underline underline-offset-4"
         target="_blank"
         rel="me noopener noreferrer"
