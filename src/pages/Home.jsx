@@ -198,15 +198,15 @@ const Home = () => {
                 <a href={herdwick.links.github} className="tui-link-chip" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note">code</a>
               </div>
             </article>
-            <article className="home-support-card home-support-stack p-5 sm:p-7">
+            <article id="dictation" className="home-support-card home-support-stack p-5 sm:p-7">
               <div className="home-app-heading">
                 <img src="/media/dictation/icon.png" alt="" width="256" height="256" loading="lazy" decoding="async" className="home-app-icon" />
                 <div>
                   <p className="home-kicker">dictation</p>
-                  <h2 className="mt-1 font-mono text-lg font-bold text-fg leading-snug">Local voice-to-text</h2>
+                  <h2 className="mt-1 font-mono text-lg font-bold text-fg leading-snug">Voice typing for Mac</h2>
                 </div>
               </div>
-              <p className="text-sm leading-6 text-muted">{dictation.blurb}</p>
+              <p className="text-sm leading-6 text-muted">I hold down a shortcut and talk through the code change I want. When I let go, Dictation pastes the prompt at my cursor. It works offline.</p>
               <GameCapture
                 className="home-support-capture"
                 src={dictation.media.video}
@@ -214,11 +214,12 @@ const Home = () => {
                 downloadSrc={null}
                 width={dictation.media.width}
                 height={dictation.media.height}
-                title="Dictation overlay"
+                label="preview"
+                title={dictation.media.title}
+                toggleOnly
                 alt={dictation.media.alt}
                 caption={dictation.media.caption}
                 captureNote={null}
-                showToggle={false}
               />
               <div className="flex flex-wrap items-center gap-3">
                 <a href={dictation.links.download} className="tui-link-chip" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note">download for mac</a>

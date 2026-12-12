@@ -106,6 +106,7 @@ const ProjectCardComponent = ({ project, focusProps = {}, searchMeta = null, sea
               height={project.media.height}
               label="preview"
               title={project.media.title}
+              toggleOnly={project.id === 'dictation'}
               alt={project.media.alt}
               caption={project.media.caption}
               captureNote={null}

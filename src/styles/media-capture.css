@@ -8,6 +8,11 @@
   aspect-ratio: var(--starter-capture-aspect-ratio, auto);
 }
 
+.starter-capture-video[tabindex="-1"] {
+  cursor: pointer;
+  image-rendering: auto;
+}
+
 .starter-capture-actions {
   display: inline-flex;
   flex-wrap: wrap;

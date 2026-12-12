@@ -223,7 +223,7 @@
     "source": "GitHub public",
     "activity": "active",
     "visibility": "public",
-    "blurb": "A local voice-to-text app for Mac with custom vocabulary for technical terms, built on Handy.",
+    "blurb": "I built my own version of Handy for Mac. It transcribes speech locally, and I can teach it the names of tools and libraries I use.",
     "tags": [
       "macOS",
       "Dictation",
@@ -235,15 +235,15 @@
       "download": "https://github.com/btuckerc/dictation/releases/latest"
     },
     "media": {
-      "video": "/media/dictation/orb-rainbow.mp4",
-      "poster": "/media/dictation/orb-rainbow-poster.png",
-      "width": 640,
-      "height": 360,
-      "title": "preview",
-      "alt": "The Dynamic Orb recording overlay: a dark glass capsule appears, a rainbow light ripples as you speak, a cursor pulls a drop from its edge that melts back, and the light swirls while transcribing.",
-      "caption": "Dynamic Orb overlay: light ripples as you speak and swirls while transcribing."
+      "video": "/media/dictation/prism.mp4",
+      "poster": "/media/dictation/prism-poster.webp",
+      "width": 960,
+      "height": 540,
+      "title": "Recording overlay",
+      "alt": "Teal and violet light ripples inside a black capsule with each word, then settles in the pauses.",
+      "caption": "A preview of the new recording light."
     },
-    "overview": "Built on Handy, with Fast and Accurate speech-recognition presets. Plain dictation runs completely offline once the models download. If you want text cleanup, you can point it at any OpenAI-compatible endpoint. The Apple Silicon download is signed and notarized.",
+    "overview": "After the first model download, dictation works offline. The Accurate preset lets you add your own vocabulary. If you turn on text cleanup, the app sends the transcript to the OpenAI-compatible endpoint you choose. The Apple Silicon build is signed and notarized.",
     "stack": [
       "Rust",
       "Tauri",

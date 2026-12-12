@@ -359,6 +359,31 @@ describe('Footer menu keyboard navigation', () => {
 })
 
 describe('StarterSelectionCapture media preloading and touch startup', () => {
+  it('keeps the poster clear when a separate play button is available', () => {
+    const originalMatchMedia = window.matchMedia
+    window.matchMedia = (query) => ({
+      matches: query === '(prefers-reduced-motion: reduce)',
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    })
+    try {
+      const { container, rerender } = render(<GameCapture title="Recording overlay" toggleOnly />)
+      const video = container.querySelector('video')
+      const play = vi.spyOn(video, 'play').mockResolvedValue(undefined)
+      expect(video).not.toHaveAttribute('controls')
+      expect(video).toHaveAttribute('tabindex', '-1')
+      expect(play).not.toHaveBeenCalled()
+      fireEvent.click(screen.getByRole('button', { name: 'Play recording overlay capture' }))
+      expect(play).toHaveBeenCalledTimes(1)
+      fireEvent.play(video)
+      expect(screen.getByRole('button', { name: 'Pause recording overlay capture' })).toBeEnabled()
+      rerender(<GameCapture toggleOnly showToggle={false} />)
+      expect(video).toHaveAttribute('controls')
+    } finally {
+      window.matchMedia = originalMatchMedia
+    }
+  })
+
   it('uses preload="none", keeps source attached, and never autoplays on primary touch devices', () => {
     const playSpy = vi.fn(() => Promise.resolve())
     Object.defineProperty(HTMLMediaElement.prototype, 'play', {

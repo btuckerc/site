@@ -45,6 +45,7 @@ export const GameCapture = ({
   captureNote = "The battle and Luna's response are real, replayed on a computer using the device's actual UI. It's not a camera recording of the hardware or a live mic recording.",
   className = '',
   showToggle = true,
+  toggleOnly = false,
 }) => {
   const captionId = useId()
   const videoRef = useRef(null)
@@ -58,7 +59,9 @@ export const GameCapture = ({
   // Match SSR defaults on first client render, then sync media queries on mount.
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
   const [isPlaying, setIsPlaying] = useState(false)
-  const [canHover, setCanHover] = useState(false)
+  const [canHover, setCanHover] = useState(null)
+  // Keep native controls until the separate playback button is interactive.
+  const useToggleOnly = toggleOnly && showToggle && canHover !== null
   const [mediaHovered, setMediaHovered] = useState(false)
   const [mediaFocused, setMediaFocused] = useState(false)
 
@@ -294,8 +297,9 @@ export const GameCapture = ({
         <video
           ref={videoRef}
           className="starter-capture-video"
-          controls={!canHover || mediaHovered || mediaFocused}
-          tabIndex={0}
+          controls={!useToggleOnly && (!canHover || mediaHovered || mediaFocused)}
+          onClick={useToggleOnly ? togglePlayback : undefined}
+          tabIndex={useToggleOnly ? -1 : 0}
           preload="none"
           poster={poster}
           width={width}

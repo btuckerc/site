@@ -262,13 +262,13 @@ Introducing Herdwick for iPhone and iPad. Use Herdwick to check on the agents yo
 
 dictation
 
-## Local voice-to-text
+## Voice typing for Mac
 
-A local voice-to-text app for Mac with custom vocabulary for technical terms, built on Handy.
+I hold down a shortcut and talk through the code change I want. When I let go, Dictation pastes the prompt at my cursor. It works offline.
 
-Dictation overlay
+Recording overlay
 
-Dynamic Orb overlay: light ripples as you speak and swirls while transcribing.
+A preview of the new recording light.
 
 - [download for mac](https://github.com/btuckerc/dictation/releases/latest)
 

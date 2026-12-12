@@ -268,3 +268,14 @@
   color: var(--fg);
   font-weight: 600;
 }
+
+#dictation .starter-capture-caption {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+
+#dictation .starter-capture-toggle {
+  min-width: 5rem;
+  min-height: 44px;
+}

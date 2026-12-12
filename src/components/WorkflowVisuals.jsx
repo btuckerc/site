@@ -380,7 +380,7 @@ const TOP_TOOLS = [
     stageTag: 'feeds 01 direct',
     stages: ['direct'],
     name: 'Dictation',
-    desc: 'Offline Mac voice-to-text with custom technical vocabulary so talking through a brief beats typing.',
+    desc: 'I dictate the first draft of a prompt and add project names to the vocabulary so I spend less time fixing them.',
     links: [
       { label: 'download for mac', href: 'https://github.com/btuckerc/dictation/releases/latest' },
       { label: 'code', href: 'https://github.com/btuckerc/dictation' },

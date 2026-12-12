@@ -76,9 +76,9 @@ Connects to your own machine over SSH, lists every agent herdr is tracking, and 
 
 ## Dictation (2026)
 
-A local voice-to-text app for Mac with custom vocabulary for technical terms, built on Handy.
+I built my own version of Handy for Mac. It transcribes speech locally, and I can teach it the names of tools and libraries I use.
 
-Built on Handy, with Fast and Accurate speech-recognition presets. Plain dictation runs completely offline once the models download. If you want text cleanup, you can point it at any OpenAI-compatible endpoint. The Apple Silicon download is signed and notarized.
+After the first model download, dictation works offline. The Accurate preset lets you add your own vocabulary. If you turn on text cleanup, the app sends the transcript to the OpenAI-compatible endpoint you choose. The Apple Silicon build is signed and notarized.
 
 - **Stack**: Rust, Tauri, Parakeet, Whisper
 - **Highlights**:

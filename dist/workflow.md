@@ -344,7 +344,7 @@ Voice in feeds 01 direct
 
 Dictation
 
-Offline Mac voice-to-text with custom technical vocabulary so talking through a brief beats typing.
+I dictate the first draft of a prompt and add project names to the vocabulary so I spend less time fixing them.
 
 - [download for mac](https://github.com/btuckerc/dictation/releases/latest)
 
