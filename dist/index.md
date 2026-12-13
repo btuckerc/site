@@ -165,11 +165,11 @@ angl browser
 
 macOS · WebKit
 
-Open a link beneath its parent tab, search across Spaces with ⌘T, or put two pages side by side. Built with Swift, AppKit and the WebKit engine that ships with macOS.
+Hide the sidebar with ⌘S and bring it back with a hover. Group related tabs in a tree, search across Spaces, and choose how each site looks.
 
 angl browser walkthrough
 
-Find a tab and open it in Split View. The guide and timetable are sample pages. [download GIF](https://btuckerc.dev/media/angl-browser/walkthrough.gif)
+Watch the sidebar peek out, then see ⇧⌘U square the corners on a sample gallery. [download GIF](https://btuckerc.dev/media/angl-browser/walkthrough.gif)
 
 - [download for mac](https://github.com/btuckerc/angl-browser/releases/latest)
 

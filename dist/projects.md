@@ -20,7 +20,7 @@ Runs Apple's Depth Pro 2 (B model) with Core ML to estimate per-pixel distance i
 
 ## angl browser (2026)
 
-Open a link beneath its parent tab, search across Spaces with ⌘T, or put two pages side by side. Built with Swift, AppKit and the WebKit engine that ships with macOS.
+Hide the sidebar with ⌘S and bring it back with a hover. Group related tabs in a tree, search across Spaces, and choose how each site looks.
 
 Signed and notarized for Apple Silicon Macs running macOS 15 or later. Each Space has its own tab tree. Assign separate Containers to keep work and personal logins apart.
 

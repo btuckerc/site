@@ -43,7 +43,7 @@
     "source": "GitHub public",
     "activity": "active",
     "visibility": "public",
-    "blurb": "Open a link beneath its parent tab, search across Spaces with ⌘T, or put two pages side by side. Built with Swift, AppKit and the WebKit engine that ships with macOS.",
+    "blurb": "Hide the sidebar with ⌘S and bring it back with a hover. Group related tabs in a tree, search across Spaces, and choose how each site looks.",
     "tags": [
       "macOS",
       "Browser",
@@ -59,12 +59,12 @@
     "media": {
       "title": "angl browser walkthrough",
       "video": "/media/angl-browser/walkthrough.mp4",
-      "poster": "/media/angl-browser/split-view.webp",
+      "poster": "/media/angl-browser/sidebar.webp",
       "gif": "/media/angl-browser/walkthrough.gif",
       "width": 1280,
       "height": 768,
-      "alt": "In angl, ⌘T finds the Train times tab. Split View puts the timetable beside a Mount Fuji guide, then returns to the guide.",
-      "caption": "Find a tab and open it in Split View. The guide and timetable are sample pages."
+      "alt": "Hide the sidebar with ⌘S, hover at the left edge to switch tabs, then press ⇧⌘U to square the corners of a print gallery.",
+      "caption": "Watch the sidebar peek out, then see ⇧⌘U square the corners on a sample gallery."
     },
     "stack": [
       "Swift",
