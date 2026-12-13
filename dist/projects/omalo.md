@@ -6,9 +6,9 @@ Canonical: https://btuckerc.dev/projects/omalo
 
 ## omalo
 
-a pocket companion running ichr
+a handheld running ichr
 
-I'm writing the firmware for it. You can play Pokémon Emerald yourself, or hand off a goal to the AI and let it take a turn.
+I wanted to play Pokémon Emerald on this little screen and be able to ask an AI to take over for a bit. I’m writing the firmware for it.
 
 Prototype
 
@@ -18,15 +18,15 @@ Prototype
 
 Early prototype with a goal queued up.
 
-omalo a pocket companion
+omalo the handheld
 
-ichr the life inside
+ichr the software
 
 omalo / ichr
 
 ## Pokémon Emerald on omalo
 
-Here I picked Mudkip, then asked Luna to beat the Zigzagoon. The local battle controller takes over from there, and you can jump back in with the buttons at any time.
+I picked Mudkip and asked Luna to beat the Zigzagoon. The handheld takes care of the button presses. I can take over again whenever I want.
 
 Voice transcription and model calls go out over Wi-Fi.
 
@@ -34,15 +34,15 @@ Voice transcription and model calls go out over Wi-Fi.
 
 Defeat the Zigzagoon
 
-Desktop UI replay of a real Luna request and battle (actual model wait time left in). [download GIF](https://btuckerc.dev/media/s3-amoled/pokemon-agent-battle.gif)
+I left in the time it took Luna to answer. [download GIF](https://btuckerc.dev/media/s3-amoled/pokemon-agent-battle.gif)
 
 about this capture
 
-The battle and Luna's response are real, replayed on a computer using the device's actual UI. It's not a camera recording of the hardware or a live mic recording.
+I replayed the request, Luna’s response, and the battle on a computer using the handheld’s interface. The clip is a screen capture, with no live mic input.
 
-## A tiny game you play by moving it
+## Grain
 
-Tilt omalo to roll a tiny fleck around a rounded play area. This clip compares how it feels with wall bounce off vs. on.
+You tilt the handheld to move a seven-pixel dot around. Watch what happens when it hits the wall, first with bounce off and then with it on.
 
 - [read the Grain notes](https://btuckerc.dev/projects/s3-amoled#grain)
 
@@ -52,11 +52,11 @@ Bounce off, then on (with simulated taps and tilt). [download GIF](https://btuck
 
 about this capture
 
-This demo runs the device's real settings screen and game code on a computer. Each run starts from the same spot with the same simulated tilt, first with bounce off and then on. The bubble pop and score change come straight from the game.
+I ran the game and its settings screen on a computer. Both runs start in the same spot with the same simulated tilt. The only setting I changed was bounce.
 
-## Built to be extended
+## What else runs on it?
 
-ichr is the software inside omalo. I'm building it with open source in mind, so people can modify it, extend it, and adapt it to their own hardware.
+I’ve also been working on chat, lists, and reminders. I’d like to open source ichr so other people can get it running on their own hardware.
 
 - [![App launcher showing chat, profile, list, and remind.](https://btuckerc.dev/media/s3-amoled/app-launcher.png)](https://btuckerc.dev/media/s3-amoled/app-launcher.png)
 
@@ -82,7 +82,7 @@ I first wanted to call it talos, but that name was taken. Then came talo. I love
 
 ### ichor → ichr
 
-`ichr` is short for *ichor*. In the Greek myth of Talos, ichor is the life fluid running through a bronze body. I liked that as a metaphor for a soul: ichr is the software inside omalo that brings it to life. [More on ichor](https://www.greekmythology.com/Myths/Elements/Ichor/ichor.html).
+`ichr` is short for *ichor*. In the myth, that’s what ran through Talos’s bronze body. I liked the idea of keeping a little bit of the original name in the software. [More on ichor](https://www.greekmythology.com/Myths/Elements/Ichor/ichor.html).
 
 first idea talo s → talo
 
@@ -96,6 +96,6 @@ oma lo
 
 ## How it works
 
-The technical notes walk through how the AI handoff works, how it checks whether a catch actually happened, and how Grain keeps the fleck out of hidden rounded corners.
+I wrote up how the handheld plays a battle, how I check that it caught a Pokémon, and why the dot in Grain can disappear in a corner.
 
-- [open s3-amoled](https://btuckerc.dev/projects/s3-amoled)
+- [read the technical notes](https://btuckerc.dev/projects/s3-amoled)

@@ -19,168 +19,49 @@ Software Engineer
 
 ## TUCKER CRAIG
 
-If something I use every day bugs me, I've started putting my free time into fixing it.
+I keep making my own versions of things I use every day.
 
-Lately that's meant a Mac browser, a Windows streaming app, and an iPhone app for my coding agents. I like Omarchy's idea that [we can fix everything](https://wecanfixeverything.com). Everything is solvable. All it takes right now is someone pointing their tokens in the right place. The tools below are all things I use myself.
+I wanted to pick and choose the parts I liked from a few different browsers, so I made my own. I’ve done the same thing with voice-to-text and streaming. I like Omarchy’s idea that [we can fix everything](https://wecanfixeverything.com).
 
 I also sang a cappella in [The Nuances](https://open.spotify.com/track/5CV2w2PIbKouRr2jNKjJIR) at Davidson.
 
 - [more about me](https://btuckerc.dev/about)
 
-how i build
+current model stack
 
 ## How I use coding agents
 
-I split my work up like this:
+I use Astra 6.3 for pretty much everything. Once I have something working, I’ll have Neon take a pass and see if we can make it faster or use less memory.
 
-- Neon or Opus for direction
-- Sol and local Qwen for writing patches
-- Five models to review big changes (blind)
-- Me to actually use the app
+Example requests for angl browser
 
-current model stack 3 cloud families + 1 local GPU · click a plane
+### GPT-6.3 Astra
 
-Google (Neon) Anthropic (Opus, Fable) OpenAI (Sol, Astra, Luna) Local GPU (Qwen 3.8)
+Codex
 
-Two peer directors own the plan and the final build
+I want to see what’s in a tab just by hovering over it. How would that look in the sidebar?
 
-One model sits with me as the lead. We decide how a feature should work, split it into small briefs, review every patch, and run the built app.
+### Gemini 4 Neon
 
-- Gemini 4 Neon high Antigravity (agy) Primary director for daily work, prose, design, and verification.
-- Claude Opus 5.5 high Claude Code Peer director for coordinating multi-step work and overall product quality.
+Antigravity
 
-Director rule verified
-
-- **owns**: Requirements, briefs, patch apply, real app check
-
-- **guard**: PreToolUse hook blocks nested or detached launches
-
-Isolated workers write patches in clean copies of the repo
-
-Each coding job runs in its own copy of the codebase so parallel work never collides. Hard tasks go to the cloud; small edits run on my home GPU.
-
-- GPT-6.2 Sol high agent-run sol · worktree Detail-oriented worker for hard changes in an isolated Git worktree. Returns result.patch.
-- Qwen 3.8 27B local GPU nous · Radeon R9700 · bwrap Bounded edits on my Linux box (vLLM + DFlash2). Read/edit only; I run checks.
-- GPT-6 Luna low agent-run ask --model luna Fast, cheap extraction and bounded summaries.
-
-Transcript receipt (~/.local/state/agent-runs) verified
-
-- **check**: model_ok: true · effort_ok: true · sandbox_ok: true
-
-- **note**: Local bwrap is runner-attested; cloud checks rollout/API log
-
-Five blind reviewers plus a strict release auditor
-
-Before big changes ship, five models from three companies inspect the exact same frozen snapshot without seeing each other. High-stakes commits also get a pass/fail audit.
-
-- Full Council 5 seats · 3 families Sol · Opus · Fable · Astra · Neon Read-only JSON review of a frozen git archive snapshot. Loops until done or plateau.
-- GPT-6.2 Sol xhigh · audit agent-run audit · read-only Strict PASS / BLOCK / UNVERIFIED gate on one exact commit. Stops at counterexamples.
-
-Merge gate verified
-
-- **blind**: Frozen git archive · no other seats, no score targets
-
-- **ship**: Real build run like a user clears merge, not test green alone
-
-full council · 5 seats, 3 families blind review · click a seat
-
-GPT-6.2 Sol xhigh OpenAI
-
-Detail-oriented. Good at catching small mistakes and edge cases that are easy to gloss over.
-
-**Council prompt:** In council, its brief asks it to try to make the change fail with concrete inputs.
-
-Illustrative round-1 JSON · Sol 8.4 · CHANGES
-
-- **risk**: Filter helper exits before flushing compiled rule cache on rapid reload.
-
-- **raise**: Atomic rename on the compiled rule file plus a reload race test.
-
-- **proof**: rollout · model_ok · effort_ok · sandbox_ok
-
-Claude Opus 5.5 high Anthropic
-
-Strong at coordinating multi-step work and consistently high quality in the finished product.
-
-**Council prompt:** In council, its brief asks it to question assumptions in the review packet.
-
-Illustrative round-1 JSON · Opus 8.6 · CHANGES
-
-- **risk**: Benchmark script measured idle process after cache warmup, not cold startup.
-
-- **raise**: Include cold-start capture output in the verification packet.
-
-- **proof**: api-log · model_ok · effort_ok · tool-allowlist
-
-Claude Fable high Anthropic
-
-Strong eye for design and visual polish alongside Neon.
-
-**Council prompt:** In council, its brief asks what can be simplified or cut.
-
-Illustrative round-1 JSON · Fable 9.1 · APPROVE
-
-- **risk**: Fallback queue wrapper adds 90 lines for a single caller.
-
-- **raise**: Inline the retry loop and drop the extra queue type.
-
-- **proof**: api-log · model_ok · effort_ok · tool-allowlist
-
-GPT-6.2 Astra high OpenAI
-
-I haven't been burning through my Codex subscription lately, so Astra puts those spare tokens to work as another independent review.
-
-**Council prompt:** In council, its brief asks it to walk through real end-to-end use.
-
-Illustrative round-1 JSON · Astra 8.8 · CHANGES
-
-- **risk**: SSH reconnect prompt loses draft reply when iOS wakes from background.
-
-- **raise**: Persist unsent draft per session before re-establishing the tunnel.
-
-- **proof**: rollout · model_ok · effort_ok · sandbox_ok
-
-Gemini 4 Neon read-only Google
-
-My go-to for prose and design. Clean writing and a fresh perspective when it sits in on review.
-
-**Council prompt:** In council, it starts fresh with no prior chat history and checks for blind spots and clarity.
-
-Illustrative round-1 JSON · Neon 9.0 · APPROVE
-
-- **risk**: Read-only status check shares retry code with mutating game actions.
-
-- **raise**: Keep read queries on a separate path with zero write side effects.
-
-- **proof**: fresh research subagent · strict JSON schema
-
-01 Blind frozen snapshots
-
-Every seat reads the same git archive export and diff. No seat sees another seat, my reasoning, or whether a score target exists.
-
-02 Agreement is not proof
-
-Reviewer precision is low even across three model families. I verify every finding in code or tests before fixing or declining it.
-
-03 Blind Opus tiebreaker
-
-If a seat still disagrees after counter-evidence, a fresh Opus session rules on the claim alone. I wrote the code, so I never rule on my own decline.
+If I move my mouse down the sidebar, are we taking a screenshot of every tab I pass?
 
 - [read the full workflow](https://btuckerc.dev/workflow)
 
-- [omalo agent notes](https://btuckerc.dev/projects/s3-amoled)
+- [how my council works](https://btuckerc.dev/workflow#council)
 
 angl browser
 
-## A keyboard-first browser for Mac
+## My take on a Mac browser
 
 macOS · WebKit
 
-Hide the sidebar with ⌘S and bring it back with a hover. Group related tabs in a tree, search across Spaces, and choose how each site looks.
+I like having all my tabs on the left. I also like being able to hide the whole sidebar with ⌘S and bring it back just by moving my mouse over there.
 
 angl browser walkthrough
 
-Watch the sidebar peek out, then see ⇧⌘U square the corners on a sample gallery. [download GIF](https://btuckerc.dev/media/angl-browser/walkthrough.gif)
+⌘S hides the sidebar. Move the mouse to the left edge to bring it back. ⇧⌘U squares off the page corners. [download GIF](https://btuckerc.dev/media/angl-browser/walkthrough.gif)
 
 - [download for mac](https://github.com/btuckerc/angl-browser/releases/latest)
 
@@ -188,7 +69,7 @@ Watch the sidebar peek out, then see ⇧⌘U square the corners on a sample gall
 
 Memory use and built-in features
 
-angl browser memory footprint (227 MB vs Safari 287 MB and Search.app 427 MB on Wikipedia), shared WebKit and ephemeral filter-compiler architecture, no-URL-bar tree-tab window layout, and built-in zero-extension capabilities.
+How much memory angl uses on Wikipedia, how it updates the ad blocker, and what comes built in.
 
 memory on wikipedia app + WebKit processes
 
@@ -198,29 +79,29 @@ Safari 287 MB
 
 Search.app 427 MB
 
-- **bundled engines**: 0
+- **engine**: WebKit
 
 - **ProMotion on AC**: 120 Hz
 
 - **signed & notarized**: macOS 15+
 
-why it stays light no Electron · no bundled engine
+updating the ad blocker WebKit on macOS
 
-persistent browser few MB shell
+main process angl browser
 
-Swift 6 / AppKit shell
+Swift 6 and AppKit
 
-System WKWebView (shared w/ macOS) In-process Rust Bitwarden SDK
+WKWebView for web pages Bitwarden SDK for passwords
 
-spawns angl --lists on list updates
+runs angl --lists when filters change
 
-short-lived child process exits & frees RAM
+helper process quits when done
 
 AdGuard rule compiler
 
-Compiles filter lists into WebKit content rules out of process so compile spikes never stay in browser memory.
+The helper converts the filter lists into rules WebKit can use. When it quits, macOS gets that memory back.
 
-distinct layout no URL bar by default
+tabs and shortcuts no URL bar by default
 
 1 2 isolated cookies & proxy
 
@@ -235,7 +116,7 @@ full-height page · no URL bar ⌘K palette / ⌘T tabs
 - > js off site
 - > container work space
 
-built in · zero extensions live-reloaded config
+built in settings reload on save
 
 ~/.config/angl/ theme.json settings.json keys.json \<host\>.css
 
@@ -249,11 +130,11 @@ built in · zero extensions live-reloaded config
 
 winstream · rust · windows
 
-## A lighter Windows streaming app
+## Streaming on Windows
 
 Local build
 
-A lightweight Windows 11 streaming and recording app written in Rust. Uses about a third as much memory as OBS and a lot less CPU. Built directly on Windows Graphics Capture, Direct3D 11, and NVIDIA NVENC, with per-app audio, noise suppression, auto-leveling, and its own FLV muxer.
+I wanted to see how much memory I could save streaming to Twitch on Windows. In my tests winstream used about a third as much as OBS. I ran the same test in both apps with my camera, audio, and chat overlay on.
 
 | Metric (1080p60 NVENC + overlays) | winstream | OBS 32.0.2 |
 | --- | --- | --- |
@@ -263,13 +144,15 @@ A lightweight Windows 11 streaming and recording app written in Rust. Uses about
 | GPU-bound 1% / 0.1% low FPS | 205 / 201 fps | 201 / 185 fps |
 | Uncapped 1% / 0.1% low FPS | 802 / 748 fps | 680 / 621 fps |
 
-Tested on Windows 11 (Ryzen 9 9950X3D, RTX 4090) at 6000 kb/s H.264 across three 60-second synthetic game runs with camera, chat overlay, and audio. Average FPS stays within 1% of OBS across every load, and A/V sync measured -7.9 ms median (within one 60 fps frame, zero discontinuities). Under a 599 Hz cap, 0.1% lows still trail OBS's DirectX game-capture hook because of Windows capture overhead (465-469 fps after idle-wakeup fixes vs. OBS's 563-570 fps). Not on GitHub yet.
+Average frame rates were within 1% of each other. The part I still want to improve is the occasional slow frame. With a 599 Hz cap, winstream’s 0.1% lows were 465–469 fps and OBS’s were 563–570 fps.
+
+Three 60-second synthetic runs on Windows 11 · Ryzen 9 9950X3D · RTX 4090 · H.264 at 6,000 kb/s · median audio offset −7.9 ms
 
 herdwick
 
-## Coding agents on your phone
+## Coding agents on my phone
 
-Introducing Herdwick for iPhone and iPad. Use Herdwick to check on the agents you've deployed on your computer and ask them questions. It's a super simple app that lets you SSH into your computer and talk to your agents. Built for herdr.
+If an agent’s waiting on me, I can see what it needs and answer it from my iPhone or iPad.
 
 ![Seven Herdwick iPhone screenshots: the agent inbox, answering an agent, reading what it did, reviewing diffs, what's new since last time, connecting machines over SSH or Tailscale, and the live terminal.](https://btuckerc.dev/media/herdwick/screenshots-iphone.webp)
 
@@ -281,11 +164,11 @@ dictation
 
 ## Voice typing for Mac
 
-I hold down a shortcut and talk through the code change I want. When I let go, Dictation pastes the prompt at my cursor. It works offline.
+I dictate a lot of what I send to my coding agents. I hold down a shortcut, talk, and let go. Dictation pastes what I said wherever I was typing.
 
 Recording overlay
 
-A preview of the new recording light.
+The light moves as I talk. I can grab the end and drag it around.
 
 - [download for mac](https://github.com/btuckerc/dictation/releases/latest)
 
@@ -293,9 +176,9 @@ A preview of the new recording light.
 
 pace-bar
 
-## AI quotas and local inference
+## How much Codex do I have left?
 
-A macOS menu bar app for tracking Codex and Claude quotas, local model speed, and OpenRouter credit.
+My Mac menu bar shows how much of my Codex and Claude limits I’ve used, how fast my local model is running, and what’s left on OpenRouter.
 
 ![Pace Bar menu bar popover showing sample Codex and Claude quota rings, local llama-server token throughput and GPU usage, and OpenRouter credit balance.](https://btuckerc.dev/media/pace-bar/pace-bar.png)
 
@@ -307,7 +190,7 @@ omalo · prototype
 
 ## Pokémon Emerald on Arduino
 
-omalo is firmware for a small ESP32-S3 handheld. It runs Pokémon Emerald and lets you hand goals off to an AI.
+I’m writing the firmware for this little handheld. I can play Pokémon Emerald, ask the AI to win a battle for me, then take over again.
 
 ![A hand holds a small rounded device running Pokémon Emerald. The screen shows a queued 'Beat the game' goal and asks the player to continue, then say go.](https://btuckerc.dev/media/s3-amoled/device-in-hand-public.jpg)
 
@@ -317,9 +200,9 @@ omalo is firmware for a small ESP32-S3 handheld. It runs Pokémon Emerald and le
 
 inkjoin
 
-## Logic puzzles!
+## A drawing in every puzzle
 
-An iPhone puzzle game where you fill in squares to make one connected shape, using the numbers as clues. Every solved puzzle turns into a drawing.
+Use the numbers to figure out which squares to fill in. All the ink has to connect, and you can’t fill in an entire 2×2 square. When you’re done, you get a drawing.
 
 Solving a puzzle
 
@@ -335,9 +218,9 @@ Dark mode
 
 center-seat
 
-## Movie-seat ranking
+## Where should we sit?
 
-Small personal tool to find the best seat for a movie every time.
+I wanted to know which showing still had two seats together near the middle without opening every seating chart.
 
 - [demo](https://movies.angl.gg)
 
@@ -345,9 +228,9 @@ Small personal tool to find the best seat for a movie every time.
 
 boilerplate
 
-## My opinionated config setup
+## My dotfiles
 
-My macOS and Linux workspace setup, managed with chezmoi and mise.
+I go back and forth between Mac and Linux. This is where I keep my shortcuts, tools, and instructions for my coding agents.
 
 - [browse config](https://github.com/btuckerc/boilerplate)
 
@@ -357,179 +240,58 @@ My macOS and Linux workspace setup, managed with chezmoi and mise.
 
 # How I build with AI — Tucker Craig
 
-> How Tucker Craig splits work across Gemini 4 Neon, Claude Opus 5.5, GPT-6.2 Sol, local Qwen 3.8, and a five-model blind council to build and test his own apps.
+> How Tucker Craig builds apps with GPT-6.3 Astra, optimizes them with Gemini 4 Neon, and uses a council for independent reviews.
 
 Canonical: https://btuckerc.dev/workflow
 
 ## How I build with AI
 
-I split work across different models instead of asking one chat window to design, code, and grade its own work. One model directs, sandboxed workers write patches in separate copies of the repo, a five-model blind council checks big changes, and I test the built app myself.
+I usually start by talking through what’s bothering me while I’m using the app. A lot of the time it’s something as specific as the recording light being a little behind my voice.
 
-## Start with what you use
+## Why I made my own tools
 
-Most of the projects here started with a tool I use every day that didn't quite fit how I work. It's fast enough now to build a smaller, focused version instead of working around it.
+I didn’t want to keep paying for voice-to-text, so I made [Dictation](https://github.com/btuckerc/dictation). I use it to talk to my agents in T3 Code and Codex. If I’m away from my desk and one of them needs something, I can answer from my phone with [Herdwick](https://github.com/btuckerc/herdwick).
 
-Everything is solvable. It's something that hit me while I was putting this together. Every single problem is solvable right now, all it takes is someone pointing their tokens in the right place. People are proving [the Riemann hypothesis](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/), building Linux distros, and shipping everyday software simply by deciding to put some of their agentic bandwidth toward a problem.
+## Current model stack
 
-Lately for me that's been a lightweight Mac browser ([angl browser](https://github.com/btuckerc/angl-browser)), a Rust streaming app for Windows (winstream) that uses about a third as much memory as OBS, an iPhone app ([Herdwick](https://github.com/btuckerc/herdwick)) for checking on coding agents over SSH, local voice-to-text on Mac ([Dictation](https://github.com/btuckerc/dictation)), a menu bar usage tracker ([Pace Bar](https://github.com/btuckerc/pace-bar)), an iPhone puzzle game ([Inkjoin](https://github.com/btuckerc/inkjoin)), and handheld firmware ([omalo](https://btuckerc.dev/projects/omalo)).
+I’m pretty much all in on Astra 6.3. I’ll have one agent research something, another try it out, and sometimes a third look at it with fresh eyes. I use Neon for optimization and fine-tuning.
 
-## Right model for the job
+Here’s roughly what I’ve asked them to look at on a few of my projects.
 
-I treat models like specialists with clear handoffs. Either Gemini 4 Neon (in Antigravity) or Claude Opus 5.5 (in Claude Code) sits at the top as the director. It works out the design with me, writes short briefs, applies the finished patches, and runs the final checks.
+Example requests for angl browser
 
-Both directors share one ruleset from my [boilerplate](https://github.com/btuckerc/boilerplate) dotfiles and delegate through a small Python wrapper called `agent-run`. Hard changes go to GPT-6.2 Sol in its own Git worktree. Smaller bounded edits go to a local Qwen 3.8 27B model running on my Linux box (`nous`, Radeon AI PRO R9700 32 GB VRAM, vLLM with a DFlash2 drafter) inside a `bwrap` sandbox with read/edit tools only and no shell access. Quick summaries go to GPT-6 Luna.
+### GPT-6.3 Astra
 
-Every worker run writes a receipt that inspects the child's own transcript afterward (`model_ok`, `effort_ok`, `sandbox_ok`) so a silent model downgrade, wrong reasoning effort, or stray tool call fails the receipt instead of slipping by.
+Codex
 
-current model stack 3 cloud families + 1 local GPU · click a plane
+I want to see what’s in a tab just by hovering over it. How would that look in the sidebar?
 
-Google (Neon) Anthropic (Opus, Fable) OpenAI (Sol, Astra, Luna) Local GPU (Qwen 3.8)
+### Gemini 4 Neon
 
-Two peer directors own the plan and the final build
+Antigravity
 
-One model sits with me as the lead. We decide how a feature should work, split it into small briefs, review every patch, and run the built app.
+If I move my mouse down the sidebar, are we taking a screenshot of every tab I pass?
 
-Both directors share one ruleset from my dotfiles and delegate through one wrapper (agent-run), never loose subagents. They never grade their own big changes.
+With previews on, angl waits 420 ms before it asks for a screenshot. If the tab’s asleep, I just get the title and icon. There’s no reason to load the whole page for that.
 
-- Gemini 4 Neon high Antigravity (agy) Primary director for daily work, prose, design, and verification.
-- Claude Opus 5.5 high Claude Code Peer director for coordinating multi-step work and overall product quality.
+## How I get a second opinion
 
-Director rule verified
+I’ll give a few agents the same code and ask each one to look at something different. That’s what I mean by a council. I borrowed the idea from Theo Browne.
 
-- **owns**: Requirements, briefs, patch apply, real app check
+They can read the code but can’t edit it or see each other’s answers. I usually start with Astra and Neon. I’ll add another Astra for riskier changes. A full council is two of each.
 
-- **guard**: PreToolUse hook blocks nested or detached launches
+angl browser **What I’d ask about tab previews**
 
-Isolated workers write patches in clean copies of the repo
+- **Astra** If I move across three tabs quickly, which preview shows up?
+- **Neon** Does hovering over a sleeping tab load the page?
 
-Each coding job runs in its own copy of the codebase so parallel work never collides. Hard tasks go to the cloud; small edits run on my home GPU.
+If an agent says something’s broken, I want to be able to reproduce it. Before a release I also have Astra check the exact commit I’m about to ship.
 
-After every run, agent-run checks the worker transcript to confirm the exact model, effort, and sandbox actually ran. Local Qwen gets read/edit tools only, with no shell access.
+## Working on two things at once
 
-- GPT-6.2 Sol high agent-run sol · worktree Detail-oriented worker for hard changes in an isolated Git worktree. Returns result.patch.
-- Qwen 3.8 27B local GPU nous · Radeon R9700 · bwrap Bounded edits on my Linux box (vLLM + DFlash2). Read/edit only; I run checks.
-- GPT-6 Luna low agent-run ask --model luna Fast, cheap extraction and bounded summaries.
+If one agent’s changing keyboard shortcuts and another’s halfway through rewriting the ad blocker, I still want to try the shortcuts. I give each one its own copy of the code using Git worktrees.
 
-Transcript receipt (~/.local/state/agent-runs) verified
-
-- **check**: model_ok: true · effort_ok: true · sandbox_ok: true
-
-- **note**: Local bwrap is runner-attested; cloud checks rollout/API log
-
-Five blind reviewers plus a strict release auditor
-
-Before big changes ship, five models from three companies inspect the exact same frozen snapshot without seeing each other. High-stakes commits also get a pass/fail audit.
-
-Agreement between models is not proof because reviewer precision is low. I verify every finding in code or tests, send disputed declines to a fresh Opus tiebreaker, and run the real app.
-
-- Full Council 5 seats · 3 families Sol · Opus · Fable · Astra · Neon Read-only JSON review of a frozen git archive snapshot. Loops until done or plateau.
-- GPT-6.2 Sol xhigh · audit agent-run audit · read-only Strict PASS / BLOCK / UNVERIFIED gate on one exact commit. Stops at counterexamples.
-
-Merge gate verified
-
-- **blind**: Frozen git archive · no other seats, no score targets
-
-- **ship**: Real build run like a user clears merge, not test green alone
-
-## Five models, blind review
-
-The easiest mistake with coding agents is asking the model that wrote a diff whether the diff looks good. For big changes or tricky design calls, I run a full council (adapted from Theo Browne's `council` and `sol-loop`): five read-only seats across three model families, each given a slightly different review prompt.
-
-Every seat reads the same frozen `git archive` snapshot and diff. Nobody sees another seat's findings, my reasoning, or whether I have a target score in mind. Independent first opinions carry most of the value, and reviewer precision is still low even with strong models, so agreement between seats is never proof. I check every claim against the code or write a test before fixing or declining it.
-
-If a seat still disagrees after I send back counter-evidence, a fresh Claude Opus 5.5 tiebreaker sees only the claim, evidence, and both sides. I wrote the code, so I don't get to rule on my own decline. On high-stakes commits, a strict read-only GPT-6.2 Sol (`xhigh`) audit also runs last and only clears the boundary on concrete evidence.
-
-full council · 5 seats, 3 families blind review · click a seat
-
-GPT-6.2 Sol xhigh OpenAI
-
-Detail-oriented. Good at catching small mistakes and edge cases that are easy to gloss over.
-
-**Council prompt:** In council, its brief asks it to try to make the change fail with concrete inputs.
-
-Illustrative round-1 JSON · Sol 8.4 · CHANGES
-
-- **risk**: Filter helper exits before flushing compiled rule cache on rapid reload.
-
-- **raise**: Atomic rename on the compiled rule file plus a reload race test.
-
-- **proof**: rollout · model_ok · effort_ok · sandbox_ok
-
-Claude Opus 5.5 high Anthropic
-
-Strong at coordinating multi-step work and consistently high quality in the finished product.
-
-**Council prompt:** In council, its brief asks it to question assumptions in the review packet.
-
-Illustrative round-1 JSON · Opus 8.6 · CHANGES
-
-- **risk**: Benchmark script measured idle process after cache warmup, not cold startup.
-
-- **raise**: Include cold-start capture output in the verification packet.
-
-- **proof**: api-log · model_ok · effort_ok · tool-allowlist
-
-Claude Fable high Anthropic
-
-Strong eye for design and visual polish alongside Neon.
-
-**Council prompt:** In council, its brief asks what can be simplified or cut.
-
-Illustrative round-1 JSON · Fable 9.1 · APPROVE
-
-- **risk**: Fallback queue wrapper adds 90 lines for a single caller.
-
-- **raise**: Inline the retry loop and drop the extra queue type.
-
-- **proof**: api-log · model_ok · effort_ok · tool-allowlist
-
-GPT-6.2 Astra high OpenAI
-
-I haven't been burning through my Codex subscription lately, so Astra puts those spare tokens to work as another independent review.
-
-**Council prompt:** In council, its brief asks it to walk through real end-to-end use.
-
-Illustrative round-1 JSON · Astra 8.8 · CHANGES
-
-- **risk**: SSH reconnect prompt loses draft reply when iOS wakes from background.
-
-- **raise**: Persist unsent draft per session before re-establishing the tunnel.
-
-- **proof**: rollout · model_ok · effort_ok · sandbox_ok
-
-Gemini 4 Neon read-only Google
-
-My go-to for prose and design. Clean writing and a fresh perspective when it sits in on review.
-
-**Council prompt:** In council, it starts fresh with no prior chat history and checks for blind spots and clarity.
-
-Illustrative round-1 JSON · Neon 9.0 · APPROVE
-
-- **risk**: Read-only status check shares retry code with mutating game actions.
-
-- **raise**: Keep read queries on a separate path with zero write side effects.
-
-- **proof**: fresh research subagent · strict JSON schema
-
-01 Blind frozen snapshots
-
-Every seat reads the same git archive export and diff. No seat sees another seat, my reasoning, or whether a score target exists.
-
-02 Agreement is not proof
-
-Reviewer precision is low even across three model families. I verify every finding in code or tests before fixing or declining it.
-
-03 Blind Opus tiebreaker
-
-If a seat still disagrees after counter-evidence, a fresh Opus session rules on the claim alone. I wrote the code, so I never rule on my own decline.
-
-## Keep tasks small and separate
-
-Coding agents get messy fast when you give them a vague prompt in a crowded workspace. Results get much better when I figure out the design first, write a short brief with an exact check to run, and put each worker in its own Git worktree.
-
-That same split shows up in the software too. In [omalo](https://btuckerc.dev/projects/s3-amoled#party), asking a question ("Who's in my party?") takes a separate read-only path from asking the AI to change the game ("Win this battle"), and local code handles the button presses.
-
-parallel work without collisions isolated vs. shared checkout
+Example / angl browser isolated vs. shared checkout
 
 main
 
@@ -537,65 +299,53 @@ clean base
 
 wt/filter-helper
 
-GPT-6.2 Sol (high) · result.patch
+Astra · ad blocker
 
 wt/tab-shortcuts
 
-Qwen 3.8 27B (nous) · bwrap, no shell
+Astra · keyboard shortcuts
 
-frozen git archive
+Review and test
 
-Full council / Sol xhigh audit · read-only
-
-Director review & test
-
-git apply one patch at a time, run the built app
+try one patch at a time in the app
 
 merge once it passes
 
-Task A: filter helper
+Astra · ad blocker
 
-writes directly to tree
+shared checkout
 
-Task B: tab shortcuts
+Astra · keyboard shortcuts
 
-writes directly to tree
-
-Task C: cleanup
-
-writes directly to tree
+shared checkout
 
 One shared checkout
 
-- edits overwrite each other
-- git diff mixes all 3 tasks
-- build breaks mid-run
+- edits can overlap
+- git diff shows both changes
+- tests run with both edits
 
-Hard to untangle
+The build fails
 
 which task broke the build?
 
-Each task runs in its own directory with its own brief and check, so every patch is small enough to review and test before merging.
+I can review and test each change on its own before merging.
 
-**Directors + me:** design decisions, short briefs, applying patches, live testing, and merging.
+## What I check myself
 
-**Workers:** scoped worktrees (GPT-6.2 Sol for hard jobs, local Qwen 3.8 for small edits) and blind read-only reviews.
+I've learned a lot from watching engineers like [Lauren Tan (@poteto)](https://x.com/poteto) show how they test their work.
 
-## Checking the work is the hard part
+If we’re working on a recording app, I want to watch the recording that comes out of it. Is the audio in sync? How big is the file? If we’re calling it an improvement, I want to see the before and after.
 
-I've learned a lot from watching engineers like [Lauren Tan (@poteto)](https://x.com/poteto) put the focus on repeatable checks and hands-on testing instead of piling up diffs.
+checks across my apps choose a project
 
-Before I merge anything, I want to run it the same way a user will. Unit tests catch regressions, while running the built app catches timer wakeups, memory spikes, and signing problems.
+Starting point I wanted to see what streaming a game costs me in frames and memory.
 
-checks across my apps real runs vs. unit tests
+What I found
 
-Looked fine Clean build + unit tests pass, hiding idle timer wakeups.
+winstream used about a third of the memory OBS did.
 
-What the real check verifies
-
-Three 60-second synthetic runs caught idle timer wakeups hurting frame pacing
-
-1080p60 NVENC vs. OBS 32.0.2 + overlays on Windows 11 (67 MB idle, -7.9 ms median A/V sync, GPU-bound 1%/0.1% lows 205/201 vs. 201/185 fps).
+I ran the same synthetic game three times for a minute each, streaming at 1080p60 with NVENC and overlays on Windows 11. Average frame rates were within 1%.
 
 Active private RAM (lower is better) winstream
 
@@ -621,17 +371,17 @@ OBS + overlays
 
 +37%
 
-Under a 599 Hz cap, 0.1% lows still trail OBS because of Windows Graphics Capture overhead (465–469 fps vs. 563–570 fps).
+OBS still did better with a 599 Hz cap. Its 0.1% lows were 563–570 fps, compared with 465–469 fps for winstream.
 
-Looked fine Pages load and block ads while filter compilation spikes browser RAM.
+Starting point Memory use jumped whenever angl rebuilt the ad blocking rules.
 
-What the real check verifies
+What I found
 
-Moving filter compilation to a short-lived helper kept Wikipedia RAM below Safari
+The browser only needs to compile those rules when they change.
 
-Running ad-block compilation in a separate helper process that exits after compiling keeps memory out of the main Swift/AppKit/WebKit browser process.
+I moved that work into a separate process that quits when it’s done. Then I opened the same Wikipedia page in angl and Safari and compared memory use.
 
-main process angl browser Swift · AppKit · WebKit · stays lean
+main process angl browser Swift · AppKit · WebKit
 
 spawns
 
@@ -647,39 +397,33 @@ Safari
 
 Signed and notarized for Apple Silicon Macs on macOS 15 or newer.
 
-Looked fine Agent reports the battle ended and the catch succeeded.
+Starting point Parakeet transcribed a 12-second clip in under a tenth of a second.
 
-What the real check verifies
+What I found
 
-Waiting for the game to settle and diffing party + PC memory verifies a catch
+It got PostgreSQL wrong.
 
-Lets Pokémon Emerald settle and diffs party and PC boxes against the pre-battle snapshot, even for a species you already own.
+I tried the same clip with Whisper and gave it a few technical terms up front. It got them right on all five runs, at the cost of a longer wait.
 
-1. Battle ends 2. Wait to settle 3. Diff party + PC RAM
+Median transcription time after warmup Parakeet
 
-Before battle · Party [4/6] + PC boxes
+92 ms
 
-slot 1 slot 2 slot 3 slot 4 empty empty
+Whisper + terms
 
-PC boxes: existing Pokémon snapshot
+419 ms
 
-After settle · Party [5/6] + PC boxes
+One synthetic clip on an M2 Max. These timings exclude recording and pasting.
 
-slot 1 slot 2 slot 3 slot 4 +catch empty
+- [see the Dictation benchmark](https://github.com/btuckerc/dictation/blob/main/docs/benchmark-baseline.md)
 
-+ New catch: shows up once (even duplicate species)
+Starting point The demo on my phone uses a sample conversation.
 
-Illustrative state diff (not a recorded catch).
+What I found
 
-- [read the omalo catch check](https://btuckerc.dev/projects/s3-amoled#catch-check)
+I still need to test a reply with a real agent.
 
-Looked fine Local preview renders chat layout without a live SSH or Tailscale host.
-
-What the real check verifies
-
-Live iPhone / iPad session over plain SSH or Tailscale against herdr
-
-On-device check connects to a Mac or Linux host, lists tracked agents, reads transcripts as chat, answers a live permission prompt, reviews a diff, and checks optional push alerts.
+I connect to a Mac or Linux machine over SSH, find an agent that’s waiting on me, answer it, and check the changes it makes.
 
 on device iPhone / iPad SSH keys stay in iOS Keychain
 
@@ -689,15 +433,15 @@ your machine Mac / Linux · herdr Claude Code · Antigravity · Codex
 
 Chat transcripts Permission prompts Patch diffs Optional push alerts
 
-No accounts or analytics; SSH keys stay in the iOS Keychain on the device.
+Herdwick keeps SSH keys in the iOS Keychain. It has no accounts or analytics.
 
-## Build the tools that save time
+## What I use
 
-Most of the gain from coding agents comes from fixing small annoyances in your own setup. Every tool below grew out of something that slowed me down while running parallel sessions across my Mac and Linux GPU box.
+I keep the instructions my agents share in my [dotfiles](https://github.com/btuckerc/boilerplate). My `agent-run` script checks that I got the model and reasoning effort I asked for.
 
-four tools wired into the loop each tool serves a stage
+Tools I use Mac and Linux
 
-Voice in feeds 01 direct
+Voice in 01 plan
 
 Dictation
 
@@ -707,59 +451,57 @@ I dictate the first draft of a prompt and add project names to the vocabulary so
 
 - [code](https://github.com/btuckerc/dictation)
 
-Quota & local GPU informs 02 worktrees · 03 council
+Usage 02 worktrees · 03 council
 
 Pace Bar
 
-Menu bar tracker for Codex/Claude quotas beside local token speed and GPU use on nous, so I can skip low pools or send small jobs to local Qwen.
+I can see how much of my usage limit I’ve got left without leaving the Mac menu bar.
 
 - [download for mac](https://github.com/btuckerc/pace-bar/releases/latest)
 
 - [code](https://github.com/btuckerc/pace-bar)
 
-Coding session (Mac + nous Linux GPU) agent-run · receipts · full council
+agent-run
 
-- 01 Direct
+- 01 Plan
 - 02 Worktrees
 - 03 Council
 - 04 Test build
 
-Away from desk feeds 03 council · 04 test
+Away from desk 03 council · 04 test
 
 Herdwick
 
-iPhone and iPad app over SSH or Tailscale for answering prompts, reading diffs, and optional push alerts when a run needs input or finishes.
+I get a notification on my phone when an agent needs input or finishes. I can read the changes and reply from there.
 
 - [app store](https://apps.apple.com/app/id6815920496)
 
 - [code](https://github.com/btuckerc/herdwick)
 
-Rules & agent-run underpins 01–04
+Rules & agent-run 01–04
 
 Boilerplate
 
-Shared Mac and Linux dotfiles managed with chezmoi and mise. Ships agent-run, the council skill, and one shared ruleset for Claude Code and Antigravity.
+I keep my agent instructions, the council skill, and agent-run in my dotfiles so they’re the same on Mac and Linux.
 
 - [browse config](https://github.com/btuckerc/boilerplate)
 
-## Finish the boring parts
+## Getting it onto someone else’s machine
 
-It's easy to stop once something works in a quick demo. Most of what makes an app pleasant to use happens in the "What makes it usable" list below.
+I already have all the dependencies installed and I know which settings to change. What happens if you just download the app and open it?
 
-after the first working build demo trap vs. shipped work
+after the first working build
 
-Easy place to stop What makes it usable
+What I ran into What I changed
 
-- Easy place to stop Works once on my machine in debug mode What makes it usable Signed and notarized Apple Silicon Mac downloads angl browser Pace Bar Dictation StreamApp
-- Easy place to stop Needs manual setup steps nobody else will do What makes it usable App Store review, support pages, and plain privacy policies Herdwick Inkjoin
-- Easy place to stop Memory spikes or crashes lose what you were doing What makes it usable Crash-recoverable recordings in StreamApp and a short-lived ad-block helper in angl browser StreamApp angl browser
-- Easy place to stop Doesn't say what's still broken What makes it usable A section in the README listing what doesn't work yet
+- What I ran into The debug build runs on my Mac. What I changed I sign and notarize the Apple Silicon builds so you can open the download. angl browser Pace Bar Dictation StreamApp
+- What I ran into I know the setup steps by heart. What I changed I wrote setup instructions and privacy policies and put both apps on the App Store. Herdwick Inkjoin
+- What I ran into A crash could cost me the whole recording. What I changed StreamApp can recover a recording after a crash. StreamApp
+- What I ran into I know which parts are unfinished. What I changed I list what still doesn’t work in the README.
 
-If you're working on coding agents or developer tools, I'd like to hear about it.
+If you’re doing something similar, I’d love to hear how you’re going about it.
 
 - [browse all projects](https://btuckerc.dev/projects)
-
-- [omalo technical notes](https://btuckerc.dev/projects/s3-amoled)
 
 - [say hello](https://btuckerc.dev/contact)
 
@@ -803,9 +545,9 @@ Canonical: https://btuckerc.dev/projects
 
 ## Glasswork (2026)
 
-A private iPhone app that re-renders a phone photo as if it had been shot on a real full-frame lens, using on-device depth and ray-traced optics.
+What would the same iPhone photo look like through a 50mm Zeiss lens? I made Glasswork so I could try it.
 
-Runs Apple's Depth Pro 2 (B model) with Core ML to estimate per-pixel distance in meters scaled by EXIF focal length, traces real full-frame lens designs from patents and published tables across 7 wavelengths into point-spread functions, and composites depth layers in linear light on Metal. Private TestFlight build for iPhone 17 Pro (iOS 26) exporting up to 12 MP; Depth Pro 2 weights are research-only, so it isn't headed for the App Store.
+I use Depth Pro 2 to estimate how far away everything is, then trace light through published lens designs to figure out what should be out of focus. It’s a private TestFlight build for iPhone 17 Pro on iOS 26. The model weights are for research only, so I’m keeping it off the App Store.
 
 - **Stack**: iOS, Core ML, Depth Pro 2, Metal
 - **Highlights**:
@@ -817,9 +559,9 @@ Runs Apple's Depth Pro 2 (B model) with Core ML to estimate per-pixel distance i
 
 ## angl browser (2026)
 
-Hide the sidebar with ⌘S and bring it back with a hover. Group related tabs in a tree, search across Spaces, and choose how each site looks.
+I like having all my tabs on the left. I also like being able to hide the whole sidebar with ⌘S and bring it back just by moving my mouse over there.
 
-Signed and notarized for Apple Silicon Macs running macOS 15 or later. Each Space has its own tab tree. Assign separate Containers to keep work and personal logins apart.
+Each Space has its own tree of tabs. I can give two Spaces separate Containers if I want to be signed into the same site with different accounts. The download is signed and notarized for Apple Silicon Macs running macOS 15 or later.
 
 - **Stack**: Swift, AppKit, WebKit, Rust
 - **Highlights**:
@@ -831,9 +573,9 @@ Signed and notarized for Apple Silicon Macs running macOS 15 or later. Each Spac
 
 ## winstream (2026)
 
-A lightweight Windows 11 streaming and recording app written in Rust. Uses about a third as much memory as OBS and a lot less CPU.
+I wanted to see how much memory I could save streaming to Twitch on Windows. In my tests winstream used about a third as much as OBS.
 
-StreamApp's Windows counterpart, built in Rust on Windows Graphics Capture, Direct3D 11, direct NVIDIA NVENC 13.0 bindings, per-app WASAPI audio with RNNoise noise suppression and -14 LUFS loudness leveling, and its own FLV muxer. Tested against OBS 32.0.2 at 1080p60 NVENC H.264 (6000 kb/s, Ryzen 9 9950X3D, RTX 4090) with overlays and audio: 262 MB private RAM vs. OBS's 788-931 MB, 150 MB VRAM vs. 233-259 MB, +13% single-core CPU overhead under GPU-bound load vs. +37% for OBS with overlays, and stronger 1% and 0.1% lows under GPU-bound and uncapped loads (-7.9 ms median A/V sync). Under a 599 Hz cap, 0.1% lows still trail OBS's DirectX game-capture hook because of Windows capture overhead. Not on GitHub yet.
+I wrote this in Rust after building StreamApp for Mac. It records and streams on Windows 11 using Windows Graphics Capture, Direct3D 11 and NVIDIA NVENC. I compared it with OBS 32.0.2 at 1080p60 on a 9950X3D and RTX 4090. OBS still had better 0.1% lows with a 599 Hz cap. I haven’t put the code on GitHub yet.
 
 - **Stack**: Rust, Direct3D 11, WGC, NVENC, WASAPI
 - **Highlights**:
@@ -845,9 +587,9 @@ StreamApp's Windows counterpart, built in Rust on Windows Graphics Capture, Dire
 
 ## Inkjoin (2026)
 
-An iPhone puzzle game where you fill in squares to make one connected shape, using the numbers as clues. Every solved puzzle turns into a drawing.
+Use the numbers to figure out which squares to fill in. All the ink has to connect, and you can’t fill in an entire 2×2 square. When you’re done, you get a drawing.
 
-Nine chapters introduce one idea at a time, plus a new puzzle each day and practice at four difficulty levels. Every puzzle has one solution and never asks you to guess. Hints are unlimited with no penalty. Works offline on iPhone (requires iOS 26).
+Each puzzle has one solution. If you get stuck, you can ask for a hint as many times as you want. I kept the daily drawings covered so you can look through the collection without spoiling a puzzle. Requires iOS 26.
 
 - **Stack**: Swift, SwiftUI, Cloudflare Workers
 - **Highlights**:
@@ -859,9 +601,9 @@ Nine chapters introduce one idea at a time, plus a new puzzle each day and pract
 
 ## Herdwick (2026)
 
-Introducing Herdwick for iPhone and iPad. Use Herdwick to check on the agents you've deployed on your computer and ask them questions. It's a super simple app that lets you SSH into your computer and talk to your agents. Built for herdr.
+If an agent’s waiting on me, I can see what it needs and answer it from my iPhone or iPad.
 
-Connects to your own machine over SSH, lists every agent herdr is tracking, and renders their transcripts as chat threads, with a live terminal when you need it. Requires iOS 26 and a Mac or Linux host running herdr. Independent project, not affiliated with herdr or Tailscale.
+Herdwick connects over SSH and shows the agents herdr is tracking as conversations. You can also open the terminal. You’ll need iOS 26 and a Mac or Linux machine running herdr. I’m independent of herdr and Tailscale.
 
 - **Stack**: Swift, SwiftTerm, SSH, TailscaleKit
 - **Highlights**:
@@ -873,9 +615,9 @@ Connects to your own machine over SSH, lists every agent herdr is tracking, and 
 
 ## Dictation (2026)
 
-I built my own version of Handy for Mac. It transcribes speech locally, and I can teach it the names of tools and libraries I use.
+My take on Handy for Mac. I can dictate a whole prompt and teach it the names of the tools I use.
 
-After the first model download, dictation works offline. The Accurate preset lets you add your own vocabulary. If you turn on text cleanup, the app sends the transcript to the OpenAI-compatible endpoint you choose. The Apple Silicon build is signed and notarized.
+Speech recognition runs offline once you’ve downloaded a model. I use the Accurate preset for custom vocabulary. If you enable cleanup, your transcript goes to the OpenAI-compatible endpoint you choose. The Apple Silicon build is signed and notarized.
 
 - **Stack**: Rust, Tauri, Parakeet, Whisper
 - **Highlights**:
@@ -887,9 +629,9 @@ After the first model download, dictation works offline. The Accurate preset let
 
 ## CenterSeat (2026)
 
-A movie-seat finder that compares seat maps across showtimes to rank the best seats together.
+Which showing still has two seats together near the middle?
 
-Compares open seats across nearby showtimes and ranks the best seats together so you don't have to click through every auditorium map yourself. Live searches need a configured data provider.
+I got tired of opening every seating chart to figure that out. Center Seat compares movie seats across showtimes and ranks the groups that fit where you like to sit. Live searches need a data provider.
 
 - **Stack**: Go, Node.js, Docker, OpenCinema, Atom
 - **Highlights**:
@@ -900,9 +642,9 @@ Compares open seats across nearby showtimes and ranks the best seats together so
 
 ## Flipping Seven Calculator (2025)
 
-An iOS scorekeeper for Flip 7 with round history and undo.
+A scorekeeper for Flip 7 on iPhone and iPad.
 
-Keeps score for Flip 7 on iPhone and iPad. Tap cards to tally rounds and bonuses, check round history, undo mistakes, and pick up where you left off.
+Tap the cards you drew to total up the round, including bonuses. You can undo a mistake or pick up a game where you left off.
 
 - **Stack**: Swift, SwiftUI, XCTest, iOS
 - **Highlights**:
@@ -914,9 +656,9 @@ Keeps score for Flip 7 on iPhone and iPad. Tap cards to tally rounds and bonuses
 
 ## Jeopardy Study App (2024)
 
-A Jeopardy study app for searching clues, drilling categories, and playing full boards.
+I can practice a single Jeopardy category or play through a whole board.
 
-Search past Jeopardy clues, drill specific categories, or play through full boards with answer checking and progress tracking.
+Search past clues, check your answers, and see how you’re doing by category.
 
 - **Stack**: Next.js, TypeScript, Tailwind CSS, PostgreSQL, Prisma
 - **Highlights**:
@@ -928,9 +670,9 @@ Search past Jeopardy clues, drill specific categories, or play through full boar
 
 ## Pace Bar (2026)
 
-A macOS menu bar app for tracking Codex and Claude quotas, local model speed, and OpenRouter credit.
+My Mac menu bar shows how much of my Codex and Claude limits I’ve used, how fast my local model is running, and what’s left on OpenRouter.
 
-A fork of CodexBar by Peter Steinberger and contributors, built with SwiftUI and AppKit. The Apple Silicon download is signed and notarized for macOS 14 and up (Intel Macs can build from source). Forecasts are rough estimates, and it doesn't switch accounts.
+I forked CodexBar by Peter Steinberger and contributors. I wanted to see when I was about to leave usage on the table before a reset. The forecast is an estimate. Pace Bar doesn’t switch accounts. The signed download runs on Apple Silicon with macOS 14 or later. Intel users can build from source.
 
 - **Stack**: Swift, SwiftUI, AppKit
 - **Highlights**:
@@ -942,9 +684,9 @@ A fork of CodexBar by Peter Steinberger and contributors, built with SwiftUI and
 
 ## StreamApp (2026)
 
-Record your screen or stream to Twitch from your Mac's menu bar.
+I can record a window, draw on my screen, or go live on Twitch from the Mac menu bar.
 
-A Mac menu bar app for capturing your screen or windows, tweaking webcam and audio, streaming to Twitch, using a notch teleprompter, and drawing right on the desktop. Signed and notarized for Apple Silicon Macs on macOS 26 or newer (or build from source without a signing cert). Licensed under GPL-3.0.
+I can adjust the mic and camera, keep a script up by the notch, and draw over what I’m recording. The signed and notarized build runs on Apple Silicon with macOS 26 or later. You can also build from source without a signing certificate. GPL-3.0.
 
 - **Stack**: Swift, FFmpeg, WebRTC
 - **Highlights**:
@@ -956,9 +698,9 @@ A Mac menu bar app for capturing your screen or windows, tweaking webcam and aud
 
 ## Tablet Companion (2026)
 
-Set up a Wacom tablet and its drawing shortcuts on your Mac.
+I use the buttons on my Wacom tablet to switch drawing tools in StreamApp.
 
-A small setup helper for the Wacom Intuos BT S (tested with driver 6.4.14-1). It walks through the Wacom driver install and maps tablet buttons to StreamApp drawing shortcuts without touching your other buttons. Only supports the Intuos BT S for now. Signed and notarized for Apple Silicon Macs on macOS 26 or newer.
+This walks you through installing the driver and setting up the drawing shortcuts. It leaves the other buttons alone. I’ve only tested the Intuos BT S with driver 6.4.14-1. The signed Mac build requires Apple Silicon and macOS 26 or later.
 
 - **Stack**: Swift, Wacom Driver
 - **Highlights**:
@@ -970,9 +712,9 @@ A small setup helper for the Wacom Intuos BT S (tested with driver 6.4.14-1). It
 
 ## Boilerplate (2019)
 
-My macOS and Linux workspace setup, managed with chezmoi and mise.
+The dotfiles I use on my Mac and Linux machines.
 
-My shared dotfiles and workspace config for macOS and Linux, managed with chezmoi and mise. Includes bootstrap and recovery notes for bringing up a new machine.
+I keep my shell setup, dev tools, and coding agent instructions here. I use chezmoi for the files and mise for tool versions. There are notes for setting up a new machine or getting an old one working again.
 
 - **Stack**: Bash/Zsh, Chezmoi, Mise, Lua, Tmux
 - **Highlights**:
@@ -984,9 +726,9 @@ My shared dotfiles and workspace config for macOS and Linux, managed with chezmo
 
 ## OpenCode Monitor (2026)
 
-A small macOS menu bar app for keeping an OpenCode server under control.
+Start and stop my OpenCode server from the Mac menu bar.
 
-Puts OpenCode server status, start and stop controls, logs, updates, and optional idle shutdown right in your macOS menu bar.
+I can check whether the server’s running, look at the logs, and set it to shut down when I’m not using it.
 
 - **Stack**: Swift, macOS, LaunchAgent, Shell
 - **Highlights**:
@@ -998,9 +740,9 @@ Puts OpenCode server status, start and stop controls, logs, updates, and optiona
 
 ## btuckerc.dev (2025)
 
-This website. A terminal-style portfolio with keyboard navigation, a command palette, and fuzzy project search.
+You’re on it. Press : to see the commands or / to search my projects.
 
-Built with React and Vite and styled like a terminal. All the project data lives in one JSON file, and every route prerenders to static HTML at build time.
+I built this site with React and Vite. I keep the project list in one JSON file and generate the HTML for each page at build time.
 
 - **Stack**: React, Vite, Tailwind CSS, Framer Motion, Fuse.js
 - **Highlights**:
@@ -1012,9 +754,9 @@ Built with React and Vite and styled like a terminal. All the project data lives
 
 ## AudioReader (2025)
 
-A local audiobook player with synced captions generated with Whisper.
+An audiobook player that lets me read along as I listen.
 
-Plays local audiobooks in the browser alongside synced VTT captions generated locally with Whisper.
+Whisper generates the captions locally. The browser keeps them in sync with the audio using a VTT file.
 
 - **Stack**: Python, Flask, Whisper, FFmpeg, HTML5 Audio
 - **Highlights**:
@@ -1026,9 +768,9 @@ Plays local audiobooks in the browser alongside synced VTT captions generated lo
 
 ## Farkle Scorer (2025)
 
-An offline iOS scorekeeper for Farkle with tap-to-score dice and some nearby multiplayer experiments.
+Tap the dice you rolled and let your iPhone keep score for Farkle.
 
-Tap the dice you rolled or enter scores manually if you're using physical dice. Supports custom house rules and an experimental nearby multiplayer mode.
+I added house rules and manual scoring for when we’re playing with real dice. It works offline. I also experimented with nearby multiplayer.
 
 - **Stack**: Swift, SwiftUI, XCTest, Multipeer Connectivity
 - **Highlights**:
@@ -1040,9 +782,9 @@ Tap the dice you rolled or enter scores manually if you're using physical dice. 
 
 ## Spotify DJ (2019)
 
-An older experiment that orders Spotify playlists by BPM, key, and danceability.
+An experiment in sorting a Spotify playlist by tempo, key, and how danceable the songs are.
 
-Pulls audio features from Spotify and suggests a track order based on BPM, key, danceability, and energy. It's an older project, so check the repo setup notes before running it.
+I tried weighting Spotify’s audio features to see which songs would sound good next to each other. This one’s older, so check the setup notes first.
 
 - **Stack**: Python, Spotipy, Spotify Web API, OAuth2
 - **Highlights**:
@@ -1054,9 +796,9 @@ Pulls audio features from Spotify and suggests a track order based on BPM, key, 
 
 ## Physical Computing Final (2018)
 
-A college physical computing project: a plastic garden owl rigged with a Pi camera, mic, and light sensor.
+For a class at Davidson, I put a Raspberry Pi, a camera, a mic, and a light sensor in a plastic garden owl.
 
-Built for DIG333 at Davidson. A fake garden owl watches a walkway with a Raspberry Pi camera, microphone, and light sensor to count foot traffic, track noise levels, spot average shirt colors, and tweet updates about how busy it is.
+The owl counted people on a walkway, measured how loud it was, and tweeted about how busy it was. It also kept track of the average shirt color. This was my final project for DIG333.
 
 - **Stack**: Python, OpenCV, NumPy, Sensors
 - **Highlights**:
@@ -1068,9 +810,9 @@ Built for DIG333 at Davidson. A fake garden owl watches a walkway with a Raspber
 
 ## ComicScanner (2024)
 
-My first take on a comic cataloging tool, using barcode scanning and image matching.
+My first attempt at cataloging comics by scanning a barcode or matching a cover.
 
-An earlier Flask app for cataloging comics with barcode scanning, cover matching, metadata lookup, and collection import and export.
+I used Flask for the web app. It looks up issue details and lets you import or export a collection.
 
 - **Stack**: Python, Flask, JavaScript, Computer Vision APIs
 - **Highlights**:
@@ -1082,9 +824,9 @@ An earlier Flask app for cataloging comics with barcode scanning, cover matching
 
 ## RSS News Summarizer (2024)
 
-A small web app experiment that pulls RSS feeds and writes short summaries.
+A way to skim several RSS feeds at once.
 
-Parses RSS feeds from multiple sources and generates short markdown summaries in a simple web UI.
+It pulls in the latest posts and writes a short Markdown summary of each one.
 
 - **Stack**: Python, RSS Parser, HTML/CSS
 - **Highlights**:
@@ -1096,9 +838,9 @@ Parses RSS feeds from multiple sources and generates short markdown summaries in
 
 ## Spotify Preference Analyst (2019)
 
-An older Python project that uses Spotify audio features and Euclidean distance to map out music taste.
+I used my Spotify history to see how similar the songs I listen to are.
 
-Uses linear algebra (Euclidean distance on Spotify's audio features) to analyze listening history, chart genres, and experiment with track recommendations.
+I compared tracks using the distance between their Spotify audio features, charted the genres, and tried recommending similar songs.
 
 - **Stack**: Python, Spotipy, NumPy, Spotify Web API
 - **Highlights**:
@@ -1110,9 +852,9 @@ Uses linear algebra (Euclidean distance on Spotify's audio features) to analyze 
 
 ## earcandy (2026)
 
-Drop in a finished electronic track to pull out each distinct sound as its own stem, plus a matching Serum 2 patch.
+I’ll hear a sound in a song and wonder how to make it in Serum. earcandy isolates it and looks for a similar preset.
 
-A local macOS tool that splits a song into sound families (plucks, basses, leads, chops, risers, drum hits), exports each one as a stem, and searches Serum 2's factory presets for a matching patch. Separation runs locally on Apple silicon.
+It separates sounds like basses, plucks, and drum hits locally on an Apple Silicon Mac. I can listen to the stem next to a Serum 2 factory preset and see where else the sound comes up in the song.
 
 - **Stack**: Python, Audio source separation, Serum 2 (VST3)
 - **Highlights**:
@@ -1123,16 +865,16 @@ A local macOS tool that splits a song into sound families (plucks, basses, leads
 
 ## Music (2026)
 
-I make music too. My tracks are on SoundCloud.
+I make music too.
 
-Original tracks and experiments, published on SoundCloud as tux.
+I post tracks and experiments on SoundCloud as tux.
 - **Links**: [soundcloud](https://soundcloud.com/tuxix)
 
 ## OMP Serve (2026)
 
-A small browser workspace for coding-agent sessions running on my own server.
+A browser client for the OMP sessions on my server.
 
-A single-user web client for OMP agent sessions running on my own server. The agent, files, and shell commands stay on the server, and the browser just connects over a private network with no extra middleware or copies of the conversation.
+I can start a conversation, pick one back up, or look at a diff. The agent, files, and shell all stay on the server. I connect over a private network.
 
 - **Stack**: TypeScript, Bun
 - **Highlights**:
@@ -1142,9 +884,9 @@ A single-user web client for OMP agent sessions running on my own server. The ag
 
 ## Tempo (2026)
 
-An offline iPhone app for tracking food, workouts, and sleep, without streaks or scores.
+I wanted to track meals, workouts, and sleep on my iPhone without getting a grade every day.
 
-An iPhone app built around four tabs: Today, Eat, Move, and Sleep. No streaks, daily grades, or confetti. Optional AI planning goes through a server broker so no API keys ship in the app.
+The log works offline. I can scan a menu or a nutrition label and bring in sleep data from Apple Health. Optional AI planning goes through a server that keeps the API keys off the phone.
 
 - **Stack**: Swift, SwiftUI, WidgetKit, HealthKit
 - **Highlights**:
@@ -1155,9 +897,9 @@ An iPhone app built around four tabs: Today, Eat, Move, and Sleep. No streaks, d
 
 ## angl-dj (2026)
 
-A self-hosted DJ tool for managing my music library, planning sets, and syncing with Rekordbox.
+I’m working on a way to organize my music and plan DJ sets.
 
-Still early. Built with a FastAPI backend, background worker, React frontend, PostgreSQL, Redis, and Qdrant vector search. So far it has sign-in, a library dashboard, and health checks.
+So far I have sign-in, the library view, and checks for the background services. I’d like to sync it with Rekordbox.
 
 - **Stack**: Python, FastAPI, React, PostgreSQL, Qdrant
 - **Highlights**:
@@ -1166,9 +908,9 @@ Still early. Built with a FastAPI backend, background worker, React frontend, Po
 
 ## py-trading (2025)
 
-An experimental Python ML trading project with return forecasting, risk limits, and paper trading.
+A paper-trading experiment in Python. I wanted to see how well a model’s forecasts held up over different lengths of time.
 
-Forecasts returns across multiple time horizons and turns them into portfolio weights, using point-in-time market data in DuckDB and Parquet so backtests don't cheat with future data. Strictly an experiment, not investment advice.
+I store market data in DuckDB and Parquet and limit each backtest to information available on that date. This is a research project, not investment advice.
 
 - **Stack**: Python, DuckDB, XGBoost, LightGBM
 - **Highlights**:
@@ -1179,9 +921,9 @@ Forecasts returns across multiple time horizons and turns them into portfolio we
 
 ## ANGL Comic Scanner (2025)
 
-Point an iPhone at a comic cover to identify the series and issue, on-device and offline.
+I can point my iPhone at a comic cover and look up the issue without an internet connection.
 
-The follow-up to my earlier comic scanner. A Python script packs a CLZ Comics export into a compressed bundle of cover thumbnails and image features, and the iOS app matches live camera frames on-device using Apple Vision first and OpenCV to double-check.
+For my second attempt, I used a CLZ Comics export to build a library of cover thumbnails. Apple Vision finds likely matches and OpenCV double-checks them on the phone.
 
 - **Stack**: Swift, SwiftUI, OpenCV, Python
 - **Highlights**:
@@ -1191,9 +933,9 @@ The follow-up to my earlier comic scanner. A Python script packs a CLZ Comics ex
 
 ## JustBobThoughts (2019)
 
-A Twitter bot that posted clips of the quiet, ambient moments from Bob Ross's painting shows.
+A Twitter bot that posted the quiet parts of Bob Ross episodes.
 
-A weekend Python bot built on Tweepy that uploaded short clips of the ambient sections of Bob Ross's episodes to Twitter.
+I spent a weekend writing a Python script to pick out clips and post them with Tweepy.
 
 - **Stack**: Python, Tweepy
 - **Links**: [github](https://github.com/btuckerc/JustBobThoughts)
@@ -1202,13 +944,13 @@ A weekend Python bot built on Tweepy that uploaded short clips of the ambient se
 
 # Glasswork: Ray-Traced Full-Frame Lens Emulation on iPhone — Tucker Craig
 
-> Glasswork is a private iPhone app by Tucker Craig that re-renders photos as if shot on real full-frame lenses using Depth Pro 2 depth maps, ray-traced point-spread functions, and layered Metal rendering.
+> Compare the same iPhone photo through four simulated lenses. Tucker Craig explains how he built Glasswork with Depth Pro 2, ray tracing, and Metal.
 
 Canonical: https://btuckerc.dev/projects/glasswork
 
 ## Glasswork
 
-A private iPhone app (TestFlight on iPhone 17 Pro, iOS 26) that re-renders a photo as if it had been shot on a real full-frame lens. Inspired by [a post from @1umsensor](https://x.com/1umsensor/status/2127771192794976368) showing the same idea.
+I wanted to take a picture on my iPhone and see what it would’ve looked like through a few different full-frame lenses. I got the idea from [a post from @1umsensor](https://x.com/1umsensor/status/2127771192794976368).
 
 - [code](https://github.com/btuckerc/glasswork)
 
@@ -1216,7 +958,7 @@ Private TestFlight build · iPhone 17 Pro (iOS 26) · Export up to 12 MP
 
 ## Compare the renders
 
-Each image below starts from the same iPhone 16 Pro photo, focused on the lamp post at 2.2 meters. Pick a lens, stop the Planar down from f/1.4 to f/4, or switch to the Depth Pro 2 depth map, then drag the divider or slider against the original.
+These all start with the same iPhone 16 Pro photo. Try switching the Planar from f/1.4 to f/4 and look at the leaves behind the lamp. Drag the divider to compare either one with the original.
 
 ![Glasswork render of the Bari street lamp through a ray-traced Zeiss Planar 50mm at f/1.4, keeping the lamp post sharp at 2.2 m while softening the foliage and stone facade behind it.](https://btuckerc.dev/media/glasswork/planar-50-f1.4-1200.jpg)
 
@@ -1228,7 +970,7 @@ Lens or depth view
 
 **Zeiss Planar 50mm f/1.4**
 
-Wide open at f/1.4, focused on the lamp post at 2.2 m. The foliage and stone facade fall into soft blur behind the sharp metal post.
+At f/1.4, look at where the leaves meet the edge of the lamp post.
 
 - **Focus distance**: 2.2 m (lamp post)
 
@@ -1238,15 +980,15 @@ Photo: [“Lampadaire Lungomare Araldo Crollalanza, Bari”](https://commons.wik
 
 ## Why phone photos look like phone photos
 
-A phone camera has a tiny sensor and a short physical focal length, so almost everything from a few feet away to the background lands in focus at once. In the original Bari shot above, the cast-iron lamp post, the tree behind it, and the stone windows across the street are all sharp together.
+The thing that stands out to me in the original is how well you can see the windows across the street. The lamp, the tree, and the building are all pretty much in focus.
 
-A full-frame lens pulls light through a much wider physical opening and several curved pieces of glass. Focus on a subject two meters away at f/1.4 and only a thin slice stays crisp; everything in front or behind spreads into distinct shapes that change across the frame and across colors of light.
+The iPhone’s small sensor and short focal length give it a lot of depth of field. With a 50mm lens at f/1.4 on a full-frame camera, you can focus on the lamp and lose most of the detail in those windows. I wanted to see how close I could get to that after the fact.
 
 ## Step 1: Distance in meters from one photo
 
-To know how out of focus each part of a flat picture should be, Glasswork first needs distances. It runs Apple's Depth Pro 2 (the B model) on the phone with Core ML to estimate the distance of every pixel in meters from the single photo.
+First I need to know how far away the lamp is, and how much farther back the tree and the building are. I use Apple’s Depth Pro 2 (the B model) through Core ML to estimate that for every pixel on the phone.
 
-The photo's EXIF focal length sets the metric scale, so the depth map is in real meters rather than arbitrary near-to-far numbers. On this photo (iPhone 16 Pro, 48 mm equivalent), that puts the lamp post at 2.2 m and separates it cleanly from the foliage, wall, and night sky behind it.
+I use the focal length in the photo’s EXIF data to get distances in meters. That puts the lamp about 2.2 meters away.
 
 ![Colorized Depth Pro 2 metric depth map of the Bari lamp post photo: bright green foreground lamp post, blue mid-ground tree and facade, dark purple sky.](https://btuckerc.dev/media/glasswork/depth-1200.jpg)
 
@@ -1256,24 +998,24 @@ The photo's EXIF focal length sets the metric scale, so the depth map is in real
 
 - **Dark purple (far distance)**: The open night sky behind the roof line.
 
-Depth Pro 2 (B model) metric depth output from the single Bari photo, scaled with its 48 mm equivalent EXIF focal length.
+I use the green lamp post as the focus point for all four lenses.
 
 ## Step 2: Real lenses, traced ray by ray
 
-Each lens in Glasswork comes from its patent or a published optical table, which lists the exact curvatures, spacings, and glass of every element. A ray tracer sends light through those surfaces and checks the math against each lens's published focal length (for example, tracing the Biotar to 58.04 mm against its 58.04 mm published figure).
+I used patents and published optical tables to get the curvature, spacing, and type of glass for each element. As a sanity check, I compared the focal lengths I got from tracing rays with the published numbers. For the Biotar I got 58.04 mm, exactly what the table lists.
 
 | Lens | Aperture | Notes |
 | --- | --- | --- |
 | Zeiss Planar 50mm f/1.4 | f/1.4 (also shown at f/4) | Seven-element prescription traced from its published optical design. |
 | Leica Summilux 35mm f/1.4 ASPH | f/1.4 | Wider 35mm focal length with gentler background separation at the same f-stop. |
 | Nikon 85mm f/1.4D | f/1.4 | Longest focal length in the set, producing the deepest background blur. |
-| Zeiss Biotar 58mm f/2 | f/2 | Ancestor of the swirly Helios 44; ray tracer matches its 58.04 mm published focal length. |
+| Zeiss Biotar 58mm f/2 | f/2 | The design that inspired the Helios 44. |
 
 ![Optical cross-section ray trace of the Zeiss Planar 50mm f/1.4 at f/1.4: cyan on-axis rays, yellow mid-field rays, and red edge-of-field rays bend through seven curved glass elements and a central aperture stop onto the sensor plane on the right.](https://btuckerc.dev/media/glasswork/planar-50-layout.png)
 
 Ray trace of the Zeiss Planar 50mm f/1.4's seven glass elements and aperture stop, showing on-axis (cyan), mid-field (yellow), and edge-of-field (red) rays converging on the sensor.
 
-From those ray traces, Glasswork computes each lens's point-spread function (PSF), the shape a single point of light turns into on the sensor. It does this for every aperture, amount of defocus, and position from the center of the frame to the corner, across 7 wavelengths of light. That is where lens character comes from:
+What does one little point of light look like through each lens? The shape it makes on the sensor is called the point-spread function, or PSF. I calculate it at seven wavelengths and vary the aperture, focus, and position in the frame.
 
 - **Round discs wide open** near the center of the frame.
 - **Cat's-eye shapes toward the corners** caused by mechanical vignetting inside the lens barrel.
@@ -1283,27 +1025,27 @@ From those ray traces, Glasswork computes each lens's point-spread function (PSF
 
 ![Five-by-five point-spread function gallery for the Zeiss Planar 50mm at f/1.4. Columns move from frame center (H=0.00) to corner (H=1.00) and rows step through defocus (-2.40, -0.30, +0.00, +0.30, +2.40), showing round discs and soap-bubble rings at center, purple and green color fringes across focus, and cat's-eye clipping toward the corner.](https://btuckerc.dev/media/glasswork/planar-50-psf-f1.4.png)
 
-Zeiss Planar 50mm f/1.4 PSF gallery: rows step across defocus (in front of focus through +0.00 to behind focus), and columns move from frame center (H=0.00) to corner (H=1.00). Notice the soap-bubble ring and purple/green fringes around focus, and the cat's-eye clipping at H=0.85 and H=1.00.
+Read left to right to move from the center of the Planar to the corner. Read top to bottom to go from in front of the subject to behind it. The middle row is in focus.
 
 ## Step 3: Layered rendering on Metal
 
-With a depth map in meters and a PSF table for the chosen lens and aperture, Glasswork splits the photo into depth layers grouped by how blurred each part should be. Each layer is blurred with the lens's PSF on the GPU using Metal in linear light, so bright highlights keep their real energy instead of turning gray.
+I split the photo into layers by distance and use Metal to blur each layer according to the lens. I do the math in linear light so the bright spots don’t turn gray.
 
-The blurred layers are composited back to front so closer objects blur cleanly over distant backgrounds rather than leaking the wrong way. The app supports two distance modes for placing the virtual full-frame camera:
+I put the layers back together starting with the background and working toward the camera. There are two ways to compare lenses.
 
 ### Real Dist
 
-The virtual full-frame lens stands right where the phone stood. Switching from 35mm to 85mm changes defocus at that exact shooting distance.
+Stay where you took the photo and switch lenses.
 
 ### Equiv. Mag
 
-The virtual camera steps back so the subject keeps its size in the frame, the way a photographer moves back when switching to a longer lens.
+Move the camera back as the lens gets longer so the lamp stays the same size.
 
-To verify that the GPU shader matches the underlying optical math, the Metal renderer is checked against a slow, simple CPU reference renderer on a real photo, staying within a mean difference under 3/255.
+I also wrote a slower CPU version to check my work. Comparing the two renders of a real photo, I got a mean difference under 3/255.
 
 ## Status and source
 
-Glasswork is currently a private TestFlight build targeting iPhone 17 Pro on iOS 26, with exports up to 12 MP. On-device rendering speed has not been measured yet. Because Apple's Depth Pro 2 weights are research-only, the app is not headed for the App Store.
+I’m keeping Glasswork on private TestFlight because the Depth Pro 2 weights are for research only. I haven’t measured render times on the phone yet.
 
 - [code on github](https://github.com/btuckerc/glasswork)
 
@@ -1319,9 +1061,9 @@ Canonical: https://btuckerc.dev/projects/omalo
 
 ## omalo
 
-a pocket companion running ichr
+a handheld running ichr
 
-I'm writing the firmware for it. You can play Pokémon Emerald yourself, or hand off a goal to the AI and let it take a turn.
+I wanted to play Pokémon Emerald on this little screen and be able to ask an AI to take over for a bit. I’m writing the firmware for it.
 
 Prototype
 
@@ -1331,15 +1073,15 @@ Prototype
 
 Early prototype with a goal queued up.
 
-omalo a pocket companion
+omalo the handheld
 
-ichr the life inside
+ichr the software
 
 omalo / ichr
 
 ## Pokémon Emerald on omalo
 
-Here I picked Mudkip, then asked Luna to beat the Zigzagoon. The local battle controller takes over from there, and you can jump back in with the buttons at any time.
+I picked Mudkip and asked Luna to beat the Zigzagoon. The handheld takes care of the button presses. I can take over again whenever I want.
 
 Voice transcription and model calls go out over Wi-Fi.
 
@@ -1347,15 +1089,15 @@ Voice transcription and model calls go out over Wi-Fi.
 
 Defeat the Zigzagoon
 
-Desktop UI replay of a real Luna request and battle (actual model wait time left in). [download GIF](https://btuckerc.dev/media/s3-amoled/pokemon-agent-battle.gif)
+I left in the time it took Luna to answer. [download GIF](https://btuckerc.dev/media/s3-amoled/pokemon-agent-battle.gif)
 
 about this capture
 
-The battle and Luna's response are real, replayed on a computer using the device's actual UI. It's not a camera recording of the hardware or a live mic recording.
+I replayed the request, Luna’s response, and the battle on a computer using the handheld’s interface. The clip is a screen capture, with no live mic input.
 
-## A tiny game you play by moving it
+## Grain
 
-Tilt omalo to roll a tiny fleck around a rounded play area. This clip compares how it feels with wall bounce off vs. on.
+You tilt the handheld to move a seven-pixel dot around. Watch what happens when it hits the wall, first with bounce off and then with it on.
 
 - [read the Grain notes](https://btuckerc.dev/projects/s3-amoled#grain)
 
@@ -1365,11 +1107,11 @@ Bounce off, then on (with simulated taps and tilt). [download GIF](https://btuck
 
 about this capture
 
-This demo runs the device's real settings screen and game code on a computer. Each run starts from the same spot with the same simulated tilt, first with bounce off and then on. The bubble pop and score change come straight from the game.
+I ran the game and its settings screen on a computer. Both runs start in the same spot with the same simulated tilt. The only setting I changed was bounce.
 
-## Built to be extended
+## What else runs on it?
 
-ichr is the software inside omalo. I'm building it with open source in mind, so people can modify it, extend it, and adapt it to their own hardware.
+I’ve also been working on chat, lists, and reminders. I’d like to open source ichr so other people can get it running on their own hardware.
 
 - [![App launcher showing chat, profile, list, and remind.](https://btuckerc.dev/media/s3-amoled/app-launcher.png)](https://btuckerc.dev/media/s3-amoled/app-launcher.png)
 
@@ -1395,7 +1137,7 @@ I first wanted to call it talos, but that name was taken. Then came talo. I love
 
 ### ichor → ichr
 
-`ichr` is short for *ichor*. In the Greek myth of Talos, ichor is the life fluid running through a bronze body. I liked that as a metaphor for a soul: ichr is the software inside omalo that brings it to life. [More on ichor](https://www.greekmythology.com/Myths/Elements/Ichor/ichor.html).
+`ichr` is short for *ichor*. In the myth, that’s what ran through Talos’s bronze body. I liked the idea of keeping a little bit of the original name in the software. [More on ichor](https://www.greekmythology.com/Myths/Elements/Ichor/ichor.html).
 
 first idea talo s → talo
 
@@ -1409,9 +1151,9 @@ oma lo
 
 ## How it works
 
-The technical notes walk through how the AI handoff works, how it checks whether a catch actually happened, and how Grain keeps the fleck out of hidden rounded corners.
+I wrote up how the handheld plays a battle, how I check that it caught a Pokémon, and why the dot in Grain can disappear in a corner.
 
-- [open s3-amoled](https://btuckerc.dev/projects/s3-amoled)
+- [read the technical notes](https://btuckerc.dev/projects/s3-amoled)
 
 ---
 
@@ -1423,7 +1165,7 @@ Canonical: https://btuckerc.dev/projects/s3-amoled
 
 ## What happens when you hand Pokémon to an AI?
 
-Back in 2017, I wrote a college post about OpenAI's bot learning to play Dota. Now I'm building a pocket companion that lets me play Pokémon Emerald and hand off goals to an AI. It's a totally different setup, but it keeps pulling me back to the same question: how does a computer turn what it knows about a game into actions it can actually pull off?
+In 2017 I wrote a post for a class at Davidson about OpenAI’s Dota bot. Now I’m working on a little handheld that plays Pokémon Emerald. I wanted to see how much of a battle I could hand off to an AI and still be able to take over whenever I felt like it.
 
 - [read my 2017 post on AI and Dota](https://tuckercraig.com/DIG101/the-future-of-ai-is-openai/)
 
@@ -1431,9 +1173,9 @@ Prototype · Waveshare ESP32-S3 touch AMOLED
 
 ## I asked it to win a battle
 
-I picked Mudkip, then asked Luna to beat the Zigzagoon. From there, the local battle controller took over. The replay below shows the whole loop, from my request through the fight to the result.
+I picked Mudkip and asked Luna to beat the Zigzagoon. The battle controller on the handheld did the rest.
 
-You can also play normally and grab control back with the device buttons whenever you want. The handoff lives right inside the game instead of in some separate demo you can only watch.
+I can go right back to playing with the buttons.
 
 - 1. My request
 - 2. The battle
@@ -1441,17 +1183,17 @@ You can also play normally and grab control back with the device buttons wheneve
 
 Defeat the Zigzagoon
 
-Desktop UI replay of a real Luna request and battle (actual model wait time left in). [download GIF](https://btuckerc.dev/media/s3-amoled/pokemon-agent-battle.gif)
+I left in the time it took Luna to answer. [download GIF](https://btuckerc.dev/media/s3-amoled/pokemon-agent-battle.gif)
 
 about this capture
 
-The battle and Luna's response are real, replayed on a computer using the device's actual UI. It's not a camera recording of the hardware or a live mic recording.
+I replayed the request, Luna’s response, and the battle on a computer using the handheld’s interface. The clip is a screen capture, with no live mic input.
 
 ## What does the AI actually control?
 
-Pokémon Emerald runs directly on the handheld, while speech transcription and model calls go out over Wi-Fi. The AI gets a structured summary of what's happening in the game, and local code on the device handles the actual movement and battle buttons.
+The handheld runs Emerald. It sends a summary of the game over Wi-Fi, and the model picks from the actions the device supports. The code on the handheld figures out which buttons to press.
 
-The model isn't running locally on the chip, and asking it for a goal doesn't guarantee it will finish every time.
+Speech transcription also uses Wi-Fi. The model can ask the device to try something, but it can still lose a battle.
 
 ### On the device
 
@@ -1465,21 +1207,19 @@ Game state → agent Supported actions → local controllers → game
 
 Game state goes out over Wi-Fi. Local controllers handle the actual inputs.
 
-## Getting there is part of the goal
+## Which way across Route 102?
 
-Walking from one town to the next sounds easy until there's a trainer looking right at the path and tall grass in the way.
+Sometimes I’d rather walk a few extra steps than fight another wild Pokémon.
 
-I can ask for fewer steps, less tall grass, or a route that dodges trainers, and those don't always line up. The pathfinder can cut down on grass tiles first and break ties by distance, or skip trainer sightlines altogether.
-
-Try switching the task below. The map is Route 102 from Pokémon Emerald. The overlay just shows how those tradeoffs change the route, not a live recording of Luna playing.
+Try changing the route below. You can prioritize fewer steps, less grass, or staying out of a trainer’s line of sight. The map shows the pathfinder’s plan.
 
 Interactive Route 102 map loads as you scroll here.
 
 ## Did it actually catch anything?
 
-Before the controller reports a catch, it has to show up in the actual game state. Once the game settles, it diffs your party and PC storage boxes against how they looked before, looking for one new Pokémon that wasn't there earlier.
+Say I already have a Zigzagoon in storage. How do I know I caught another one?
 
-Just checking the species name wouldn't cut it. If you already had a Zigzagoon sitting in storage, seeing a Zigzagoon afterward wouldn't prove this attempt was the one that caught it.
+I save a copy of my party and PC boxes before the battle. Once the game settles, I compare the two sets. There should be exactly one new Pokémon.
 
 ### Before
 
@@ -1501,9 +1241,7 @@ Example state diff, not a recording of an actual catch.
 
 ## Sometimes I just want to ask a question
 
-Asking 'Who's in my party?' is a different kind of request from 'Win this battle.' To answer a question, the app just reads the current party state without sending any movement or battle inputs.
-
-Keeping read-only questions separate from actions that change the game keeps things predictable.
+If I ask “Who’s in my party?” I don’t want the game to move at all. The handheld can read the answer straight out of memory without pressing a button.
 
 ### "Who's in my party?"
 
@@ -1517,11 +1255,11 @@ Hands off to the local controllers.
 
 Actually changes the game.
 
-## The other game starts when you move it
+## How should Grain feel?
 
-Grain is a tiny motion game on the same handheld. You tilt the device to steer a little fleck around a rounded play area. Because the fleck is only seven pixels wide, tiny tweaks to how it moves make a big difference in how it feels.
+In Grain, you tilt the handheld to roll a seven-pixel fleck around. At that size even a small change in how it bounces is pretty noticeable.
 
-The motion simulation ticks at 240 Hz under the hood. That's the internal physics rate, separate from how fast the screen refreshes.
+The game updates the physics 240 times a second. The display refreshes separately.
 
 Grain
 
@@ -1529,7 +1267,7 @@ Bounce off, then on (with simulated taps and tilt). [download GIF](https://btuck
 
 about this capture
 
-This demo runs the device's real settings screen and game code on a computer. Each run starts from the same spot with the same simulated tilt, first with bounce off and then on. The bubble pop and score change come straight from the game.
+I ran the game and its settings screen on a computer. Both runs start in the same spot with the same simulated tilt. The only setting I changed was bounce.
 
 Look closer at the play area
 
@@ -1539,9 +1277,9 @@ Zoomed-in still from the same desktop capture. Scroll around to inspect the pixe
 
 ## Where does it go when it hits a corner?
 
-The screen has rounded corners, but the image buffer underneath is still a rectangle. That leaves a small problem: the game can draw into corners you can't actually see.
+The screen has rounded corners. The rectangle I’m drawing into doesn’t. If I let the fleck go all the way into a corner, I can lose sight of it.
 
-Grain uses a rounded collision tray to keep the fleck inside the visible screen. The drawing area and the collision boundary have to agree, or the fleck can slide right into a clipped corner and vanish.
+I rounded the edges of the play area to match the screen. Try moving the fleck into the corner and turning off the collision boundary.
 
 Explore the layers Framebuffer Visible screen Collision boundary Move toward the corner
 
@@ -1748,7 +1486,7 @@ Canonical: https://btuckerc.dev/herdwick/support
 
 ## Coding agents on your phone.
 
-Herdwick shows the coding agents on your own machines as conversations. Read what they did and answer them from your iPhone or iPad.
+If an agent needs an answer while you’re away from your desk, you can read the conversation and reply from your iPhone or iPad.
 
 ## What you need
 
@@ -1846,14 +1584,13 @@ Canonical: https://btuckerc.dev/inkjoin/support
 
 ## A little help with Inkjoin.
 
-Fill squares to draw one connected shape. These notes explain the rules and answer a few common questions.
+If you’re getting stuck, try the first few chapters. They introduce one rule at a time.
 
 ## How to play
 
 - Fill squares to make one connected shape, joined side to side.
-- A number counts filled squares in the eight squares around it, split into separate groups. For example, "3 1" means a group of three and a group of one.
+- Look at the eight squares around a clue. If it says “3 1”, fill three consecutive squares around the clue and one more on its own. Leave a gap between the two groups.
 - You can't have a solid 2x2 block of filled squares.
-- The early chapters walk through each rule one at a time.
 
 ## Common questions
 

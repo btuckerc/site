@@ -8,168 +8,49 @@ Software Engineer
 
 ## TUCKER CRAIG
 
-If something I use every day bugs me, I've started putting my free time into fixing it.
+I keep making my own versions of things I use every day.
 
-Lately that's meant a Mac browser, a Windows streaming app, and an iPhone app for my coding agents. I like Omarchy's idea that [we can fix everything](https://wecanfixeverything.com). Everything is solvable. All it takes right now is someone pointing their tokens in the right place. The tools below are all things I use myself.
+I wanted to pick and choose the parts I liked from a few different browsers, so I made my own. I’ve done the same thing with voice-to-text and streaming. I like Omarchy’s idea that [we can fix everything](https://wecanfixeverything.com).
 
 I also sang a cappella in [The Nuances](https://open.spotify.com/track/5CV2w2PIbKouRr2jNKjJIR) at Davidson.
 
 - [more about me](https://btuckerc.dev/about)
 
-how i build
+current model stack
 
 ## How I use coding agents
 
-I split my work up like this:
+I use Astra 6.3 for pretty much everything. Once I have something working, I’ll have Neon take a pass and see if we can make it faster or use less memory.
 
-- Neon or Opus for direction
-- Sol and local Qwen for writing patches
-- Five models to review big changes (blind)
-- Me to actually use the app
+Example requests for angl browser
 
-current model stack 3 cloud families + 1 local GPU · click a plane
+### GPT-6.3 Astra
 
-Google (Neon) Anthropic (Opus, Fable) OpenAI (Sol, Astra, Luna) Local GPU (Qwen 3.8)
+Codex
 
-Two peer directors own the plan and the final build
+I want to see what’s in a tab just by hovering over it. How would that look in the sidebar?
 
-One model sits with me as the lead. We decide how a feature should work, split it into small briefs, review every patch, and run the built app.
+### Gemini 4 Neon
 
-- Gemini 4 Neon high Antigravity (agy) Primary director for daily work, prose, design, and verification.
-- Claude Opus 5.5 high Claude Code Peer director for coordinating multi-step work and overall product quality.
+Antigravity
 
-Director rule verified
-
-- **owns**: Requirements, briefs, patch apply, real app check
-
-- **guard**: PreToolUse hook blocks nested or detached launches
-
-Isolated workers write patches in clean copies of the repo
-
-Each coding job runs in its own copy of the codebase so parallel work never collides. Hard tasks go to the cloud; small edits run on my home GPU.
-
-- GPT-6.2 Sol high agent-run sol · worktree Detail-oriented worker for hard changes in an isolated Git worktree. Returns result.patch.
-- Qwen 3.8 27B local GPU nous · Radeon R9700 · bwrap Bounded edits on my Linux box (vLLM + DFlash2). Read/edit only; I run checks.
-- GPT-6 Luna low agent-run ask --model luna Fast, cheap extraction and bounded summaries.
-
-Transcript receipt (~/.local/state/agent-runs) verified
-
-- **check**: model_ok: true · effort_ok: true · sandbox_ok: true
-
-- **note**: Local bwrap is runner-attested; cloud checks rollout/API log
-
-Five blind reviewers plus a strict release auditor
-
-Before big changes ship, five models from three companies inspect the exact same frozen snapshot without seeing each other. High-stakes commits also get a pass/fail audit.
-
-- Full Council 5 seats · 3 families Sol · Opus · Fable · Astra · Neon Read-only JSON review of a frozen git archive snapshot. Loops until done or plateau.
-- GPT-6.2 Sol xhigh · audit agent-run audit · read-only Strict PASS / BLOCK / UNVERIFIED gate on one exact commit. Stops at counterexamples.
-
-Merge gate verified
-
-- **blind**: Frozen git archive · no other seats, no score targets
-
-- **ship**: Real build run like a user clears merge, not test green alone
-
-full council · 5 seats, 3 families blind review · click a seat
-
-GPT-6.2 Sol xhigh OpenAI
-
-Detail-oriented. Good at catching small mistakes and edge cases that are easy to gloss over.
-
-**Council prompt:** In council, its brief asks it to try to make the change fail with concrete inputs.
-
-Illustrative round-1 JSON · Sol 8.4 · CHANGES
-
-- **risk**: Filter helper exits before flushing compiled rule cache on rapid reload.
-
-- **raise**: Atomic rename on the compiled rule file plus a reload race test.
-
-- **proof**: rollout · model_ok · effort_ok · sandbox_ok
-
-Claude Opus 5.5 high Anthropic
-
-Strong at coordinating multi-step work and consistently high quality in the finished product.
-
-**Council prompt:** In council, its brief asks it to question assumptions in the review packet.
-
-Illustrative round-1 JSON · Opus 8.6 · CHANGES
-
-- **risk**: Benchmark script measured idle process after cache warmup, not cold startup.
-
-- **raise**: Include cold-start capture output in the verification packet.
-
-- **proof**: api-log · model_ok · effort_ok · tool-allowlist
-
-Claude Fable high Anthropic
-
-Strong eye for design and visual polish alongside Neon.
-
-**Council prompt:** In council, its brief asks what can be simplified or cut.
-
-Illustrative round-1 JSON · Fable 9.1 · APPROVE
-
-- **risk**: Fallback queue wrapper adds 90 lines for a single caller.
-
-- **raise**: Inline the retry loop and drop the extra queue type.
-
-- **proof**: api-log · model_ok · effort_ok · tool-allowlist
-
-GPT-6.2 Astra high OpenAI
-
-I haven't been burning through my Codex subscription lately, so Astra puts those spare tokens to work as another independent review.
-
-**Council prompt:** In council, its brief asks it to walk through real end-to-end use.
-
-Illustrative round-1 JSON · Astra 8.8 · CHANGES
-
-- **risk**: SSH reconnect prompt loses draft reply when iOS wakes from background.
-
-- **raise**: Persist unsent draft per session before re-establishing the tunnel.
-
-- **proof**: rollout · model_ok · effort_ok · sandbox_ok
-
-Gemini 4 Neon read-only Google
-
-My go-to for prose and design. Clean writing and a fresh perspective when it sits in on review.
-
-**Council prompt:** In council, it starts fresh with no prior chat history and checks for blind spots and clarity.
-
-Illustrative round-1 JSON · Neon 9.0 · APPROVE
-
-- **risk**: Read-only status check shares retry code with mutating game actions.
-
-- **raise**: Keep read queries on a separate path with zero write side effects.
-
-- **proof**: fresh research subagent · strict JSON schema
-
-01 Blind frozen snapshots
-
-Every seat reads the same git archive export and diff. No seat sees another seat, my reasoning, or whether a score target exists.
-
-02 Agreement is not proof
-
-Reviewer precision is low even across three model families. I verify every finding in code or tests before fixing or declining it.
-
-03 Blind Opus tiebreaker
-
-If a seat still disagrees after counter-evidence, a fresh Opus session rules on the claim alone. I wrote the code, so I never rule on my own decline.
+If I move my mouse down the sidebar, are we taking a screenshot of every tab I pass?
 
 - [read the full workflow](https://btuckerc.dev/workflow)
 
-- [omalo agent notes](https://btuckerc.dev/projects/s3-amoled)
+- [how my council works](https://btuckerc.dev/workflow#council)
 
 angl browser
 
-## A keyboard-first browser for Mac
+## My take on a Mac browser
 
 macOS · WebKit
 
-Hide the sidebar with ⌘S and bring it back with a hover. Group related tabs in a tree, search across Spaces, and choose how each site looks.
+I like having all my tabs on the left. I also like being able to hide the whole sidebar with ⌘S and bring it back just by moving my mouse over there.
 
 angl browser walkthrough
 
-Watch the sidebar peek out, then see ⇧⌘U square the corners on a sample gallery. [download GIF](https://btuckerc.dev/media/angl-browser/walkthrough.gif)
+⌘S hides the sidebar. Move the mouse to the left edge to bring it back. ⇧⌘U squares off the page corners. [download GIF](https://btuckerc.dev/media/angl-browser/walkthrough.gif)
 
 - [download for mac](https://github.com/btuckerc/angl-browser/releases/latest)
 
@@ -177,7 +58,7 @@ Watch the sidebar peek out, then see ⇧⌘U square the corners on a sample gall
 
 Memory use and built-in features
 
-angl browser memory footprint (227 MB vs Safari 287 MB and Search.app 427 MB on Wikipedia), shared WebKit and ephemeral filter-compiler architecture, no-URL-bar tree-tab window layout, and built-in zero-extension capabilities.
+How much memory angl uses on Wikipedia, how it updates the ad blocker, and what comes built in.
 
 memory on wikipedia app + WebKit processes
 
@@ -187,29 +68,29 @@ Safari 287 MB
 
 Search.app 427 MB
 
-- **bundled engines**: 0
+- **engine**: WebKit
 
 - **ProMotion on AC**: 120 Hz
 
 - **signed & notarized**: macOS 15+
 
-why it stays light no Electron · no bundled engine
+updating the ad blocker WebKit on macOS
 
-persistent browser few MB shell
+main process angl browser
 
-Swift 6 / AppKit shell
+Swift 6 and AppKit
 
-System WKWebView (shared w/ macOS) In-process Rust Bitwarden SDK
+WKWebView for web pages Bitwarden SDK for passwords
 
-spawns angl --lists on list updates
+runs angl --lists when filters change
 
-short-lived child process exits & frees RAM
+helper process quits when done
 
 AdGuard rule compiler
 
-Compiles filter lists into WebKit content rules out of process so compile spikes never stay in browser memory.
+The helper converts the filter lists into rules WebKit can use. When it quits, macOS gets that memory back.
 
-distinct layout no URL bar by default
+tabs and shortcuts no URL bar by default
 
 1 2 isolated cookies & proxy
 
@@ -224,7 +105,7 @@ full-height page · no URL bar ⌘K palette / ⌘T tabs
 - > js off site
 - > container work space
 
-built in · zero extensions live-reloaded config
+built in settings reload on save
 
 ~/.config/angl/ theme.json settings.json keys.json \<host\>.css
 
@@ -238,11 +119,11 @@ built in · zero extensions live-reloaded config
 
 winstream · rust · windows
 
-## A lighter Windows streaming app
+## Streaming on Windows
 
 Local build
 
-A lightweight Windows 11 streaming and recording app written in Rust. Uses about a third as much memory as OBS and a lot less CPU. Built directly on Windows Graphics Capture, Direct3D 11, and NVIDIA NVENC, with per-app audio, noise suppression, auto-leveling, and its own FLV muxer.
+I wanted to see how much memory I could save streaming to Twitch on Windows. In my tests winstream used about a third as much as OBS. I ran the same test in both apps with my camera, audio, and chat overlay on.
 
 | Metric (1080p60 NVENC + overlays) | winstream | OBS 32.0.2 |
 | --- | --- | --- |
@@ -252,13 +133,15 @@ A lightweight Windows 11 streaming and recording app written in Rust. Uses about
 | GPU-bound 1% / 0.1% low FPS | 205 / 201 fps | 201 / 185 fps |
 | Uncapped 1% / 0.1% low FPS | 802 / 748 fps | 680 / 621 fps |
 
-Tested on Windows 11 (Ryzen 9 9950X3D, RTX 4090) at 6000 kb/s H.264 across three 60-second synthetic game runs with camera, chat overlay, and audio. Average FPS stays within 1% of OBS across every load, and A/V sync measured -7.9 ms median (within one 60 fps frame, zero discontinuities). Under a 599 Hz cap, 0.1% lows still trail OBS's DirectX game-capture hook because of Windows capture overhead (465-469 fps after idle-wakeup fixes vs. OBS's 563-570 fps). Not on GitHub yet.
+Average frame rates were within 1% of each other. The part I still want to improve is the occasional slow frame. With a 599 Hz cap, winstream’s 0.1% lows were 465–469 fps and OBS’s were 563–570 fps.
+
+Three 60-second synthetic runs on Windows 11 · Ryzen 9 9950X3D · RTX 4090 · H.264 at 6,000 kb/s · median audio offset −7.9 ms
 
 herdwick
 
-## Coding agents on your phone
+## Coding agents on my phone
 
-Introducing Herdwick for iPhone and iPad. Use Herdwick to check on the agents you've deployed on your computer and ask them questions. It's a super simple app that lets you SSH into your computer and talk to your agents. Built for herdr.
+If an agent’s waiting on me, I can see what it needs and answer it from my iPhone or iPad.
 
 ![Seven Herdwick iPhone screenshots: the agent inbox, answering an agent, reading what it did, reviewing diffs, what's new since last time, connecting machines over SSH or Tailscale, and the live terminal.](https://btuckerc.dev/media/herdwick/screenshots-iphone.webp)
 
@@ -270,11 +153,11 @@ dictation
 
 ## Voice typing for Mac
 
-I hold down a shortcut and talk through the code change I want. When I let go, Dictation pastes the prompt at my cursor. It works offline.
+I dictate a lot of what I send to my coding agents. I hold down a shortcut, talk, and let go. Dictation pastes what I said wherever I was typing.
 
 Recording overlay
 
-A preview of the new recording light.
+The light moves as I talk. I can grab the end and drag it around.
 
 - [download for mac](https://github.com/btuckerc/dictation/releases/latest)
 
@@ -282,9 +165,9 @@ A preview of the new recording light.
 
 pace-bar
 
-## AI quotas and local inference
+## How much Codex do I have left?
 
-A macOS menu bar app for tracking Codex and Claude quotas, local model speed, and OpenRouter credit.
+My Mac menu bar shows how much of my Codex and Claude limits I’ve used, how fast my local model is running, and what’s left on OpenRouter.
 
 ![Pace Bar menu bar popover showing sample Codex and Claude quota rings, local llama-server token throughput and GPU usage, and OpenRouter credit balance.](https://btuckerc.dev/media/pace-bar/pace-bar.png)
 
@@ -296,7 +179,7 @@ omalo · prototype
 
 ## Pokémon Emerald on Arduino
 
-omalo is firmware for a small ESP32-S3 handheld. It runs Pokémon Emerald and lets you hand goals off to an AI.
+I’m writing the firmware for this little handheld. I can play Pokémon Emerald, ask the AI to win a battle for me, then take over again.
 
 ![A hand holds a small rounded device running Pokémon Emerald. The screen shows a queued 'Beat the game' goal and asks the player to continue, then say go.](https://btuckerc.dev/media/s3-amoled/device-in-hand-public.jpg)
 
@@ -306,9 +189,9 @@ omalo is firmware for a small ESP32-S3 handheld. It runs Pokémon Emerald and le
 
 inkjoin
 
-## Logic puzzles!
+## A drawing in every puzzle
 
-An iPhone puzzle game where you fill in squares to make one connected shape, using the numbers as clues. Every solved puzzle turns into a drawing.
+Use the numbers to figure out which squares to fill in. All the ink has to connect, and you can’t fill in an entire 2×2 square. When you’re done, you get a drawing.
 
 Solving a puzzle
 
@@ -324,9 +207,9 @@ Dark mode
 
 center-seat
 
-## Movie-seat ranking
+## Where should we sit?
 
-Small personal tool to find the best seat for a movie every time.
+I wanted to know which showing still had two seats together near the middle without opening every seating chart.
 
 - [demo](https://movies.angl.gg)
 
@@ -334,9 +217,9 @@ Small personal tool to find the best seat for a movie every time.
 
 boilerplate
 
-## My opinionated config setup
+## My dotfiles
 
-My macOS and Linux workspace setup, managed with chezmoi and mise.
+I go back and forth between Mac and Linux. This is where I keep my shortcuts, tools, and instructions for my coding agents.
 
 - [browse config](https://github.com/btuckerc/boilerplate)
 

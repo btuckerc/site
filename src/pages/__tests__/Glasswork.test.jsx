@@ -27,7 +27,7 @@ describe('Glasswork page and interactive demo', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Step 3: Layered rendering on Metal' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 2, name: 'Status and source' })).toBeInTheDocument()
 
-    expect(screen.getByText(/58\.04 mm against its 58\.04 mm published figure/)).toBeInTheDocument()
+    expect(screen.getByText(/Biotar I got 58\.04 mm/)).toBeInTheDocument()
     expect(screen.getByText('Real Dist')).toBeInTheDocument()
     expect(screen.getByText('Equiv. Mag')).toBeInTheDocument()
     expect(screen.getByText(/mean difference under 3\/255/i)).toBeInTheDocument()

@@ -9,8 +9,8 @@
 - [Full Site Markdown Export](https://btuckerc.dev/llms-full.txt): Single-file Markdown corpus of all core pages and the complete 30-project catalog.
 
 ## Core Pages
-- [Tucker Craig — Projects, Apps & AI Workflow (btuckerc.dev)](https://btuckerc.dev/) ([Markdown](https://btuckerc.dev/index.md)): Engineering portfolio homepage highlighting flagship macOS, Windows, iOS, and ESP32-S3 hardware projects plus winstream vs OBS benchmarks.
-- [How I build with AI — Tucker Craig](https://btuckerc.dev/workflow) ([Markdown](https://btuckerc.dev/workflow.md)): Technical essay on multi-model director/worker coding-agent orchestration, isolated Git worktrees, blind five-model council reviews, and real-target verification.
+- [Tucker Craig — Projects, Apps & AI Workflow (btuckerc.dev)](https://btuckerc.dev/) ([Markdown](https://btuckerc.dev/index.md)): Apps Tucker uses every day, how he works with Astra and Neon, and how winstream compares with OBS.
+- [How I build with AI — Tucker Craig](https://btuckerc.dev/workflow) ([Markdown](https://btuckerc.dev/workflow.md)): How Tucker builds with Astra, optimizes with Neon, and checks what the council finds.
 - [About — Tucker Craig](https://btuckerc.dev/about) ([Markdown](https://btuckerc.dev/about.md)): Biography, background (Davidson College, The Nuances), current engineering focus, and verified cross-domain identity links.
 - [Projects — Tucker Craig](https://btuckerc.dev/projects) ([Markdown](https://btuckerc.dev/projects.md)): Reviewed catalog of 30 software, systems, iOS, macOS, Windows, and music/hardware projects (open-source repos and local builds).
 - [Contact — Tucker Craig](https://btuckerc.dev/contact) ([Markdown](https://btuckerc.dev/contact.md)): Direct email, contact form, and verified social/developer profiles for Tucker Craig.

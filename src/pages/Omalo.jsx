@@ -74,16 +74,16 @@ const OmaloDeviceCard = () => (
     <div
       className="omalo-identity-card"
       role="img"
-      aria-label="omalo is a pocket companion and ichr is the life inside."
+      aria-label="omalo is the handheld. ichr is the software."
     >
       <div className="omalo-identity-line omalo-identity-device">
         <span className="omalo-identity-name">omalo</span>
-        <span className="omalo-identity-role">a pocket companion</span>
+        <span className="omalo-identity-role">the handheld</span>
       </div>
       <div className="omalo-identity-rule" aria-hidden="true" />
       <div className="omalo-identity-line omalo-identity-software">
         <span className="omalo-identity-name">ichr</span>
-        <span className="omalo-identity-role">the life inside</span>
+        <span className="omalo-identity-role">the software</span>
       </div>
       <div className="omalo-identity-footer">
         <span className="omalo-patina-dot" aria-hidden="true" />
@@ -115,9 +115,9 @@ const Omalo = () => {
                 <div className="omalo-hero-copy">
                   <p className="omalo-kicker">omalo</p>
                   <h1 id="omalo-title" className="omalo-title">omalo</h1>
-                  <p className="omalo-subtitle">a pocket companion running ichr</p>
+                  <p className="omalo-subtitle">a handheld running ichr</p>
                   <p className="omalo-copy">
-                    I&apos;m writing the firmware for it. You can play Pokémon Emerald yourself, or hand off a goal to the AI and let it take a turn.
+                    I wanted to play Pokémon Emerald on this little screen and be able to ask an AI to take over for a bit. I’m writing the firmware for it.
                   </p>
                   <p className="omalo-status">
                     <span aria-hidden="true">●</span> Prototype
@@ -139,7 +139,7 @@ const Omalo = () => {
                   <p className="omalo-kicker">Pokémon Emerald</p>
                   <h2 id="pokemon-title" className="omalo-section-title">Pokémon Emerald on omalo</h2>
                   <p className="omalo-copy">
-                    Here I picked Mudkip, then asked Luna to beat the Zigzagoon. The local battle controller takes over from there, and you can jump back in with the buttons at any time.
+                    I picked Mudkip and asked Luna to beat the Zigzagoon. The handheld takes care of the button presses. I can take over again whenever I want.
                   </p>
                   <p className="omalo-copy omalo-copy-muted">
                     Voice transcription and model calls go out over Wi-Fi.
@@ -153,10 +153,10 @@ const Omalo = () => {
 
               <section id="grain" className="omalo-support-section" aria-labelledby="grain-title">
                 <div className="omalo-support-copy">
-                  <p className="omalo-kicker">Grain</p>
-                  <h2 id="grain-title" className="omalo-section-title">A tiny game you play by moving it</h2>
+                  <p className="omalo-kicker">motion controls</p>
+                  <h2 id="grain-title" className="omalo-section-title">Grain</h2>
                   <p className="omalo-copy">
-                    Tilt omalo to roll a tiny fleck around a rounded play area. This clip compares how it feels with wall bounce off vs. on.
+                    You tilt the handheld to move a seven-pixel dot around. Watch what happens when it hits the wall, first with bounce off and then with it on.
                   </p>
                   <div className="omalo-actions">
                     <Link to="/projects/s3-amoled#grain" className="omalo-action">read the Grain notes</Link>
@@ -167,9 +167,9 @@ const Omalo = () => {
 
               <section id="extensibility" className="omalo-extend-section" aria-labelledby="omalo-extend-title">
                 <p className="omalo-kicker">ichr</p>
-                <h2 id="omalo-extend-title" className="omalo-section-title">Built to be extended</h2>
+                <h2 id="omalo-extend-title" className="omalo-section-title">What else runs on it?</h2>
                 <p className="omalo-copy">
-                  ichr is the software inside omalo. I&apos;m building it with open source in mind, so people can modify it, extend it, and adapt it to their own hardware.
+                  I’ve also been working on chat, lists, and reminders. I’d like to open source ichr so other people can get it running on their own hardware.
                 </p>
                 <AppScreens />
               </section>
@@ -185,7 +185,7 @@ const Omalo = () => {
                   </p>
                   <h3 className="mt-7 font-mono text-lg font-semibold">ichor → ichr</h3>
                   <p className="omalo-copy">
-                    <code>ichr</code> is short for <em>ichor</em>. In the Greek myth of Talos, ichor is the life fluid running through a bronze body. I liked that as a metaphor for a soul: ichr is the software inside omalo that brings it to life.{' '}
+                    <code>ichr</code> is short for <em>ichor</em>. In the myth, that’s what ran through Talos’s bronze body. I liked the idea of keeping a little bit of the original name in the software.{' '}
                     <a href="https://www.greekmythology.com/Myths/Elements/Ichor/ichor.html" className="underline underline-offset-4" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note">More on ichor</a>.
                   </p>
                 </div>
@@ -213,10 +213,10 @@ const Omalo = () => {
                   <p className="omalo-kicker">s3-amoled</p>
                   <h2 id="omalo-technical-title" className="omalo-section-title">How it works</h2>
                   <p className="omalo-copy">
-                    The technical notes walk through how the AI handoff works, how it checks whether a catch actually happened, and how Grain keeps the fleck out of hidden rounded corners.
+                    I wrote up how the handheld plays a battle, how I check that it caught a Pokémon, and why the dot in Grain can disappear in a corner.
                   </p>
                 </div>
-                <Link to="/projects/s3-amoled" className="omalo-action omalo-action-light">open s3-amoled</Link>
+                <Link to="/projects/s3-amoled" className="omalo-action omalo-action-light">read the technical notes</Link>
               </section>
             </div>
           </div>

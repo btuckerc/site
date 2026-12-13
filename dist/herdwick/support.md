@@ -6,7 +6,7 @@ Canonical: https://btuckerc.dev/herdwick/support
 
 ## Coding agents on your phone.
 
-Herdwick shows the coding agents on your own machines as conversations. Read what they did and answer them from your iPhone or iPad.
+If an agent needs an answer while you’re away from your desk, you can read the conversation and reply from your iPhone or iPad.
 
 ## What you need
 

@@ -5,7 +5,7 @@ const defaultVideo = '/media/s3-amoled/pokemon-agent-battle.mp4'
 const defaultPoster = '/media/s3-amoled/pokemon-agent-battle-poster.png'
 const defaultDownload = '/media/s3-amoled/pokemon-agent-battle.gif'
 const defaultAlt = 'Full-panel replay showing manual Mudkip selection, a recorded Luna request in progress, the battle against Zigzagoon, and the completed result, with goal and status rails.'
-const defaultCaption = 'Desktop UI replay of a real Luna request and battle (actual model wait time left in).'
+const defaultCaption = 'I left in the time it took Luna to answer.'
 
 const readReducedMotionPreference = () => (
   typeof window !== 'undefined' &&
@@ -42,7 +42,7 @@ export const GameCapture = ({
   caption = defaultCaption,
   label = 'game capture',
   title = 'Defeat the Zigzagoon',
-  captureNote = "The battle and Luna's response are real, replayed on a computer using the device's actual UI. It's not a camera recording of the hardware or a live mic recording.",
+  captureNote = "I replayed the request, Luna’s response, and the battle on a computer using the handheld’s interface. The clip is a screen capture, with no live mic input.",
   className = '',
   showToggle = true,
   toggleOnly = false,

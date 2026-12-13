@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import PageMeta from '../components/PageMeta'
 import AnglShowcase from '../components/AnglShowcase'
 import { GameCapture } from '../components/StarterSelectionCapture'
-import { AgentWorkbench } from '../components/WorkflowVisuals'
+import ModelStack from '../components/ModelStack'
 import projectsData from '../../data/projects.json'
 import '../styles/home-media.css'
 
@@ -29,12 +29,12 @@ const Home = () => {
             </h1>
 
             <p className="home-masthead-lede">
-              <span className="home-masthead-line">If something I use every day bugs me,</span>{' '}
-              <span className="home-masthead-line">I&apos;ve started putting my free time into fixing it.</span>
+              <span className="home-masthead-line">I keep making my own versions</span>{' '}
+              <span className="home-masthead-line">of things I use every day.</span>
             </p>
 
             <p className="home-masthead-note">
-              Lately that&apos;s meant a Mac browser, a Windows streaming app, and an iPhone app for my coding agents. I like Omarchy&apos;s idea that{' '}
+              I wanted to pick and choose the parts I liked from a few different browsers, so I made my own. I’ve done the same thing with voice-to-text and streaming. I like Omarchy’s idea that{' '}
               <a
                 href="https://wecanfixeverything.com"
                 className="text-accent underline underline-offset-4"
@@ -44,7 +44,7 @@ const Home = () => {
               >
                 we can fix everything
               </a>
-              . Everything is solvable. All it takes right now is someone pointing their tokens in the right place. The tools below are all things I use myself.
+              .
             </p>
 
             <div className="home-masthead-foot">
@@ -66,31 +66,19 @@ const Home = () => {
           </header>
 
           <section className="home-feature mt-7 p-5 sm:p-7" aria-labelledby="workflow-title">
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div className="min-w-0 flex-1 basis-80">
-                <p className="home-kicker">how i build</p>
-                <h2 id="workflow-title" className="mt-2 font-mono text-2xl font-bold text-fg sm:text-3xl leading-tight">
-                  How I use coding agents
-                </h2>
-                <p className="mt-2.5 max-w-3xl text-pretty text-sm leading-6 text-muted sm:text-base sm:leading-7">
-                  I split my work up like this:
-                </p>
-                <ul className="mt-2 max-w-3xl list-disc space-y-1 pl-5 text-sm leading-6 text-muted sm:text-base sm:leading-7">
-                  <li>Neon or Opus for direction</li>
-                  <li>Sol and local Qwen for writing patches</li>
-                  <li>Five models to review big changes (blind)</li>
-                  <li>Me to actually use the app</li>
-                </ul>
-              </div>
-            </div>
-
-            <AgentWorkbench />
-
+            <p className="home-kicker">current model stack</p>
+            <h2 id="workflow-title" className="mt-2 font-mono text-2xl font-bold text-fg sm:text-3xl leading-tight">
+              How I use coding agents
+            </h2>
+            <p className="mt-2.5 max-w-3xl text-pretty text-sm leading-6 text-muted sm:text-base sm:leading-7">
+              I use Astra 6.3 for pretty much everything. Once I have something working, I’ll have Neon take a pass and see if we can make it faster or use less memory.
+            </p>
+            <ModelStack />
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link to="/workflow" className="tui-action tui-home-primary inline-flex items-center px-4 py-2 font-mono text-sm">
                 read the full workflow
               </Link>
-              <Link to="/projects/s3-amoled" className="tui-link-chip">omalo agent notes</Link>
+              <Link to="/workflow#council" className="tui-link-chip">how my council works</Link>
             </div>
           </section>
 
@@ -100,7 +88,7 @@ const Home = () => {
                 <img src="/media/angl-browser/icon.png" alt="" width="128" height="128" loading="lazy" decoding="async" className="home-app-icon home-app-icon-large" />
                 <div>
                   <p className="home-kicker">angl browser</p>
-                  <h2 id="angl-title" className="mt-1 font-mono text-xl font-bold text-fg sm:text-2xl leading-tight">A keyboard-first browser for Mac</h2>
+                  <h2 id="angl-title" className="mt-1 font-mono text-xl font-bold text-fg sm:text-2xl leading-tight">My take on a Mac browser</h2>
                 </div>
               </div>
               <span className="home-status font-mono text-xs text-muted"><span className="text-accent" aria-hidden="true">●</span> macOS · WebKit</span>
@@ -141,13 +129,13 @@ const Home = () => {
               <div className="min-w-0 flex-1 basis-72">
                 <p className="home-kicker">winstream · rust · windows</p>
                 <h2 id="winstream-title" className="mt-1 font-mono text-xl font-bold text-fg sm:text-2xl leading-tight">
-                  A lighter Windows streaming app
+                  Streaming on Windows
                 </h2>
               </div>
               <span className="home-status font-mono text-xs text-muted"><span className="text-accent" aria-hidden="true">●</span> Local build</span>
             </div>
             <p className="mt-3 text-pretty text-sm leading-6 text-muted sm:text-base sm:leading-7">
-              {winstream.blurb} Built directly on Windows Graphics Capture, Direct3D 11, and NVIDIA NVENC, with per-app audio, noise suppression, auto-leveling, and its own FLV muxer.
+              {winstream.blurb} I ran the same test in both apps with my camera, audio, and chat overlay on.
             </p>
             <div className="home-bench-wrap mt-5" role="region" aria-label="winstream vs OBS 32.0.2 benchmarks">
               <table className="home-bench-table">
@@ -188,7 +176,10 @@ const Home = () => {
               </table>
             </div>
             <p className="mt-3 text-sm leading-6 text-muted">
-              Tested on Windows 11 (Ryzen 9 9950X3D, RTX 4090) at 6000 kb/s H.264 across three 60-second synthetic game runs with camera, chat overlay, and audio. Average FPS stays within 1% of OBS across every load, and A/V sync measured -7.9 ms median (within one 60 fps frame, zero discontinuities). Under a 599 Hz cap, 0.1% lows still trail OBS&apos;s DirectX game-capture hook because of Windows capture overhead (465-469 fps after idle-wakeup fixes vs. OBS&apos;s 563-570 fps). Not on GitHub yet.
+              Average frame rates were within 1% of each other. The part I still want to improve is the occasional slow frame. With a 599 Hz cap, winstream’s 0.1% lows were 465–469 fps and OBS’s were 563–570 fps.
+            </p>
+            <p className="mt-2 text-xs leading-5 text-muted">
+              Three 60-second synthetic runs on Windows 11 · Ryzen 9 9950X3D · RTX 4090 · H.264 at 6,000 kb/s · median audio offset −7.9 ms
             </p>
           </section>
 
@@ -198,7 +189,7 @@ const Home = () => {
                 <img src="/media/herdwick/icon.png" alt="" width="256" height="256" loading="lazy" decoding="async" className="home-app-icon" />
                 <div>
                   <p className="home-kicker">herdwick</p>
-                  <h2 id="herdwick-title" className="mt-1 font-mono text-lg font-bold text-fg leading-snug">Coding agents on your phone</h2>
+                  <h2 id="herdwick-title" className="mt-1 font-mono text-lg font-bold text-fg leading-snug">Coding agents on my phone</h2>
                 </div>
               </div>
               <p className="text-sm leading-6 text-muted">{herdwick.blurb}</p>
@@ -227,7 +218,7 @@ const Home = () => {
                   <h2 className="mt-1 font-mono text-lg font-bold text-fg leading-snug">Voice typing for Mac</h2>
                 </div>
               </div>
-              <p className="text-sm leading-6 text-muted">I hold down a shortcut and talk through the code change I want. When I let go, Dictation pastes the prompt at my cursor. It works offline.</p>
+              <p className="text-sm leading-6 text-muted">I dictate a lot of what I send to my coding agents. I hold down a shortcut, talk, and let go. Dictation pastes what I said wherever I was typing.</p>
               <GameCapture
                 className="home-support-capture"
                 src={dictation.media.video}
@@ -253,7 +244,7 @@ const Home = () => {
             <article className="home-support-card home-support-stack p-5 sm:p-7">
               <div>
                 <p className="home-kicker">pace-bar</p>
-                <h2 className="mt-1 font-mono text-lg font-bold text-fg leading-snug">AI quotas and local inference</h2>
+                <h2 className="mt-1 font-mono text-lg font-bold text-fg leading-snug">How much Codex do I have left?</h2>
               </div>
               <p className="text-sm leading-6 text-muted">{paceBar.blurb}</p>
               <div className="home-portrait-frame">
@@ -277,7 +268,7 @@ const Home = () => {
                 <h2 className="mt-1 font-mono text-lg font-bold text-fg leading-snug">Pokémon Emerald on Arduino</h2>
               </div>
               <p className="text-sm leading-6 text-muted">
-                omalo is firmware for a small ESP32-S3 handheld. It runs Pokémon Emerald and lets you hand goals off to an AI.
+                I’m writing the firmware for this little handheld. I can play Pokémon Emerald, ask the AI to win a battle for me, then take over again.
               </p>
               <div className="home-portrait-frame">
                 <img
@@ -302,7 +293,7 @@ const Home = () => {
                 <img src="/media/inkjoin/icon.png" alt="" width="256" height="256" loading="lazy" decoding="async" className="home-app-icon home-app-icon-large" />
                 <div>
                   <p className="home-kicker">inkjoin</p>
-                  <h2 id="inkjoin-title" className="mt-1 font-mono text-xl font-bold text-fg sm:text-2xl leading-tight">Logic puzzles!</h2>
+                  <h2 id="inkjoin-title" className="mt-1 font-mono text-xl font-bold text-fg sm:text-2xl leading-tight">A drawing in every puzzle</h2>
                 </div>
               </div>
               <p className="text-pretty text-sm leading-6 text-muted sm:text-base sm:leading-7">{inkjoin.blurb}</p>
@@ -357,9 +348,9 @@ const Home = () => {
             <article className="home-support-card home-support-stack p-5 sm:p-7">
               <div>
                 <p className="home-kicker">center-seat</p>
-                <h2 className="mt-1 font-mono text-lg font-bold text-fg leading-snug">Movie-seat ranking</h2>
+                <h2 className="mt-1 font-mono text-lg font-bold text-fg leading-snug">Where should we sit?</h2>
               </div>
-              <p className="text-sm leading-6 text-muted">Small personal tool to find the best seat for a movie every time.</p>
+              <p className="text-sm leading-6 text-muted">I wanted to know which showing still had two seats together near the middle without opening every seating chart.</p>
               <div className="flex flex-wrap items-center gap-3">
                 <a href="https://movies.angl.gg" className="tui-link-chip" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note">demo</a>
                 <a href="https://github.com/btuckerc/center-seat" className="tui-link-chip" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note">code and setup</a>
@@ -368,9 +359,9 @@ const Home = () => {
             <article className="home-support-card home-support-stack p-5 sm:p-7">
               <div>
                 <p className="home-kicker">boilerplate</p>
-                <h2 className="mt-1 font-mono text-lg font-bold text-fg leading-snug">My opinionated config setup</h2>
+                <h2 className="mt-1 font-mono text-lg font-bold text-fg leading-snug">My dotfiles</h2>
               </div>
-              <p className="text-sm leading-6 text-muted">My macOS and Linux workspace setup, managed with chezmoi and mise.</p>
+              <p className="text-sm leading-6 text-muted">I go back and forth between Mac and Linux. This is where I keep my shortcuts, tools, and instructions for my coding agents.</p>
               <div className="flex flex-wrap items-center gap-3">
                 <a href="https://github.com/btuckerc/boilerplate" className="tui-link-chip" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note">browse config</a>
               </div>

@@ -1,111 +1,77 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
+import ModelStack from '../ModelStack'
 import {
-  AgentStackDiagram,
-  AgentWorkbench,
+  CouncilExample,
   FinishingGap,
-  FullCouncilDiagram,
   RealCheckCases,
   ToolingSystemMap,
   WorktreeDiagram,
 } from '../WorkflowVisuals'
 
 describe('WorkflowVisuals', () => {
-  it('switches 3D isometric model stack layers with click and keyboard arrows while keeping inactive panels inert', async () => {
+  it.each([false, true])('shows both models without interaction (detailed=%s)', (detailed) => {
+    render(<ModelStack detailed={detailed} />)
+    const stack = screen.getByRole('group', { name: 'Current model stack' })
+    const models = within(stack).getAllByRole('heading')
+    expect(models).toHaveLength(2)
+    expect(models[0]).toHaveTextContent('GPT-6.3 Astra')
+    expect(models[1]).toHaveTextContent('Gemini 4 Neon')
+    expect(stack).toHaveTextContent('sidebar')
+    expect(stack).toHaveTextContent('screenshot')
+    expect(stack).toHaveTextContent('Codex')
+    expect(stack).toHaveTextContent('Antigravity')
+    expect(stack.querySelectorAll('.model-note')).toHaveLength(detailed ? 1 : 0)
+  })
+
+  it('switches both requests and the project detail together by keyboard and pointer', async () => {
     const user = userEvent.setup()
-    const { container } = render(<AgentStackDiagram />)
+    render(<ModelStack detailed />)
+    const stack = screen.getByRole('group', { name: 'Current model stack' })
+    const project = name => within(stack).getByRole('button', { name })
+    expect(project('angl browser')).toHaveAttribute('aria-pressed', 'true')
+    expect(stack).toHaveTextContent(/420\s*ms/)
+    project('Dictation').focus()
+    await user.keyboard('{Enter}')
+    expect(project('Dictation')).toHaveAttribute('aria-pressed', 'true')
+    expect(project('angl browser')).toHaveAttribute('aria-pressed', 'false')
+    expect(stack).toHaveTextContent(/recording light/i)
+    expect(stack).toHaveTextContent(/delay/i)
+    expect(stack).not.toHaveTextContent(/screenshot/)
+    await user.click(project('Herdwick'))
+    expect(stack).toHaveTextContent(/how many times/i)
+    expect(stack).toHaveTextContent(/scrolling back/i)
+    expect(within(stack).getAllByRole('button', { pressed: true })).toHaveLength(1)
+  })
 
-    const directTab = screen.getByRole('tab', { name: /direct/i })
-    const buildTab = screen.getByRole('tab', { name: /build/i })
-    const gateTab = screen.getByRole('tab', { name: /council & audit/i })
+  it('adds independent questions for riskier changes and a full council', async () => {
+    const user = userEvent.setup()
+    render(<MemoryRouter><CouncilExample /></MemoryRouter>)
+    const reviews = screen.getByRole('list', { name: 'Example questions' })
+    const reviewers = () => within(reviews).getAllByRole('listitem').map(item => item.querySelector('strong').textContent)
+    const two = screen.getByRole('radio', { name: 'Council' })
+    expect(two).toBeChecked()
+    expect(reviewers()).toEqual(['Astra', 'Neon'])
+    expect(reviews).toHaveTextContent(/sleeping tab/)
 
-    expect(directTab).toHaveAttribute('aria-selected', 'true')
-    const activePanel = screen.getByRole('tabpanel')
-    expect(activePanel).toHaveAttribute('aria-labelledby', directTab.id)
-    expect(activePanel).toHaveTextContent(/Gemini 4 Neon/)
-    expect(activePanel).toHaveTextContent(/Claude Opus 5.5/)
-
-    const slots = container.querySelectorAll('.wf-layer-panel-stack > .wf-panel-slot')
-    expect(slots).toHaveLength(3)
-    expect(slots[0].hasAttribute('inert')).toBe(false)
-    expect(slots[1].hasAttribute('inert')).toBe(true)
-
-    directTab.focus()
+    two.focus()
     await user.keyboard('{ArrowRight}')
-    expect(buildTab).toHaveAttribute('aria-selected', 'true')
-    const buildPanel = screen.getByRole('tabpanel')
-    expect(buildPanel).toHaveTextContent(/GPT-6\.2 Sol/)
-    expect(buildPanel).toHaveTextContent(/Qwen 3\.8 27B/)
-    expect(buildPanel).toHaveTextContent(/model_ok: true/)
-    expect(slots[0].hasAttribute('inert')).toBe(true)
-    expect(slots[1].hasAttribute('inert')).toBe(false)
+    expect(screen.getByRole('radio', { name: 'Higher risk' })).toBeChecked()
+    expect(reviewers()).toEqual(['Astra', 'Neon', 'Astra'])
 
-    await user.keyboard('{End}')
-    expect(gateTab).toHaveAttribute('aria-selected', 'true')
-    expect(screen.getByRole('tabpanel')).toHaveTextContent(/Full Council/)
-    expect(screen.getByRole('tabpanel')).toHaveTextContent(/PASS \/ BLOCK \/ UNVERIFIED/)
+    await user.click(screen.getByRole('radio', { name: 'Full council' }))
+    expect(screen.getByRole('radio', { name: 'Full council' })).toBeChecked()
+    expect(reviewers()).toEqual(['Astra', 'Neon', 'Astra', 'Neon'])
+    const questions = within(reviews).getAllByRole('listitem').map(item => item.querySelector('span').textContent)
+    expect(new Set(questions).size).toBe(4)
 
-    await user.keyboard('{Home}')
-    expect(directTab).toHaveAttribute('aria-selected', 'true')
+    await user.click(two)
+    expect(reviewers()).toEqual(['Astra', 'Neon'])
   })
 
-  it('switches Full Council seats across all 5 blind reviewers and shows anti-gaming rules', async () => {
-    const user = userEvent.setup()
-    const { container } = render(<FullCouncilDiagram />)
-
-    const solTab = screen.getByRole('tab', { name: /sol/i })
-    const opusTab = screen.getByRole('tab', { name: /opus/i })
-    const fableTab = screen.getByRole('tab', { name: /fable/i })
-    const astraTab = screen.getByRole('tab', { name: /astra/i })
-    const neonTab = screen.getByRole('tab', { name: /neon/i })
-
-    expect(solTab).toHaveAttribute('aria-selected', 'true')
-    expect(screen.getByRole('tabpanel')).toHaveTextContent(/GPT-6\.2 Sol/)
-    expect(screen.getByRole('tabpanel')).toHaveTextContent(/Detail-oriented/)
-
-    solTab.focus()
-    await user.keyboard('{ArrowRight}')
-    expect(opusTab).toHaveAttribute('aria-selected', 'true')
-    expect(screen.getByRole('tabpanel')).toHaveTextContent(/Claude Opus 5\.5/)
-
-    await user.click(fableTab)
-    expect(fableTab).toHaveAttribute('aria-selected', 'true')
-    expect(screen.getByRole('tabpanel')).toHaveTextContent(/Claude Fable/)
-
-    await user.click(astraTab)
-    expect(astraTab).toHaveAttribute('aria-selected', 'true')
-    expect(screen.getByRole('tabpanel')).toHaveTextContent(/GPT-6\.2 Astra/)
-
-    await user.click(neonTab)
-    expect(neonTab).toHaveAttribute('aria-selected', 'true')
-    expect(screen.getByRole('tabpanel')).toHaveTextContent(/Gemini 4 Neon/)
-
-    const seatSlots = container.querySelectorAll('.wf-seat-panel-stack > .wf-panel-slot')
-    expect(seatSlots).toHaveLength(5)
-    expect(seatSlots[4].hasAttribute('inert')).toBe(false)
-    expect(seatSlots[0].hasAttribute('inert')).toBe(true)
-
-    expect(screen.getByText(/Blind Opus tiebreaker/i)).toBeInTheDocument()
-  })
-
-  it('switches the Home AgentWorkbench cleanly between Current model stack and Full council', async () => {
-    const user = userEvent.setup()
-    render(<AgentWorkbench />)
-
-    const stackTab = screen.getByRole('tab', { name: /current model stack/i })
-    const councilTab = screen.getByRole('tab', { name: /full council/i })
-
-    expect(stackTab).toHaveAttribute('aria-selected', 'true')
-    expect(councilTab).toHaveAttribute('aria-selected', 'false')
-
-    await user.click(councilTab)
-    expect(councilTab).toHaveAttribute('aria-selected', 'true')
-    expect(stackTab).toHaveAttribute('aria-selected', 'false')
-  })
-
-  it('switches verification cases with honest range bands, process diagram, memory grid, and SSH topology', async () => {
+  it('switches verification cases with honest range bands, process diagram, transcription benchmark, and SSH topology', async () => {
     const user = userEvent.setup()
     const { container } = render(
       <MemoryRouter>
@@ -132,13 +98,15 @@ describe('WorkflowVisuals', () => {
     expect(anglPanel.querySelector('.wf-bar-fill-win').style.width).toBe('79%')
     expect(anglPanel).toHaveTextContent(/short-lived helper/i)
 
-    const omaloTab = screen.getByRole('tab', { name: /omalo/i })
-    await user.click(omaloTab)
-    expect(omaloTab).toHaveAttribute('aria-selected', 'true')
-    const omaloPanel = screen.getByRole('tabpanel')
-    expect(omaloPanel).toHaveTextContent(/\+ New catch: shows up once/)
-    expect(omaloPanel).toHaveTextContent(/illustrative state diff/i)
-    expect(screen.getByRole('link', { name: /read the omalo catch check/i })).toHaveAttribute('href', '/projects/s3-amoled#catch-check')
+    const dictationTab = screen.getByRole('tab', { name: /dictation/i })
+    await user.click(dictationTab)
+    expect(dictationTab).toHaveAttribute('aria-selected', 'true')
+    const dictationPanel = screen.getByRole('tabpanel')
+    expect(dictationPanel).toHaveTextContent(/Parakeet/)
+    expect(dictationPanel).toHaveTextContent(/419 ms/)
+    expect(dictationPanel).toHaveTextContent(/synthetic clip/)
+    expect(dictationPanel.querySelector('.wf-bar-fill-win').style.width).toBe('22%')
+    expect(screen.getByRole('link', { name: /Dictation benchmark/i })).toHaveAttribute('href', 'https://github.com/btuckerc/dictation/blob/main/docs/benchmark-baseline.md')
 
     const herdwickTab = screen.getByRole('tab', { name: /herdwick/i })
     await user.click(herdwickTab)
@@ -147,8 +115,8 @@ describe('WorkflowVisuals', () => {
     expect(herdwickPanel).toHaveTextContent(/SSH \/ Tailscale/i)
     expect(herdwickPanel).toHaveTextContent(/iOS Keychain/i)
 
-    const omaloSlot = container.querySelector('[id$="-case-panel-omalo"]')
-    expect(omaloSlot.hasAttribute('inert')).toBe(true)
+    const dictationSlot = container.querySelector('[id$="-case-panel-dictation"]')
+    expect(dictationSlot.hasAttribute('inert')).toBe(true)
   })
 
   it('toggles between isolated worktrees and a shared checkout with zero-shift stacked stages', async () => {
@@ -159,7 +127,7 @@ describe('WorkflowVisuals', () => {
     const sharedBtn = screen.getByRole('button', { name: /one shared checkout/i })
 
     expect(isolatedBtn).toHaveAttribute('aria-pressed', 'true')
-    expect(screen.getByRole('status')).toHaveTextContent(/review and test before merging/i)
+    expect(screen.getByRole('status')).toHaveTextContent(/review and test each change/i)
 
     const stageSlots = container.querySelectorAll('.wf-wt-stage > .wf-panel-slot')
     expect(stageSlots).toHaveLength(2)
@@ -177,10 +145,10 @@ describe('WorkflowVisuals', () => {
   it('renders the four stage-wired tooling cards with accessible external links and real stack copy', () => {
     render(<ToolingSystemMap />)
 
-    expect(screen.getByText(/coding session \(mac \+ nous linux gpu\)/i)).toBeInTheDocument()
+    expect(screen.getByText(/^mac and linux$/i)).toBeInTheDocument()
     expect(screen.getByText(/needs input or finishes/i)).toBeInTheDocument()
-    expect(screen.getByText(/feeds 01 direct/i)).toBeInTheDocument()
-    expect(screen.getByText(/local Qwen/i)).toBeInTheDocument()
+    expect(screen.getByText(/01 plan/i)).toBeInTheDocument()
+    expect(screen.getByText(/usage limit/i)).toBeInTheDocument()
 
     const externalLinks = screen.getAllByRole('link')
     expect(externalLinks).toHaveLength(7)
@@ -194,8 +162,7 @@ describe('WorkflowVisuals', () => {
   it('renders every visual figure with an explicit figcaption and paired finishing ledger', () => {
     const { container } = render(
       <MemoryRouter>
-        <AgentStackDiagram />
-        <FullCouncilDiagram />
+        <CouncilExample />
         <RealCheckCases />
         <WorktreeDiagram />
         <ToolingSystemMap />
@@ -203,7 +170,7 @@ describe('WorkflowVisuals', () => {
       </MemoryRouter>
     )
     const figures = container.querySelectorAll('figure')
-    expect(figures).toHaveLength(6)
+    expect(figures).toHaveLength(5)
     figures.forEach((figure) => {
       expect(figure.querySelector('figcaption')).not.toBeNull()
     })
@@ -212,8 +179,8 @@ describe('WorkflowVisuals', () => {
     rows.forEach((row) => {
       const kickers = row.querySelectorAll('.wf-finish-cell-kicker')
       expect(kickers).toHaveLength(2)
-      expect(kickers[0]).toHaveTextContent('Easy place to stop')
-      expect(kickers[1]).toHaveTextContent('What makes it usable')
+      expect(kickers[0]).toHaveTextContent('What I ran into')
+      expect(kickers[1]).toHaveTextContent('What I changed')
       expect(kickers[0]).not.toHaveAttribute('aria-hidden', 'true')
       expect(kickers[1]).not.toHaveAttribute('aria-hidden', 'true')
     })

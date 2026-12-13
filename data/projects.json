@@ -8,7 +8,7 @@
     "source": "GitHub public",
     "activity": "active",
     "visibility": "public",
-    "blurb": "A private iPhone app that re-renders a phone photo as if it had been shot on a real full-frame lens, using on-device depth and ray-traced optics.",
+    "blurb": "What would the same iPhone photo look like through a 50mm Zeiss lens? I made Glasswork so I could try it.",
     "tags": [
       "iOS",
       "Metal",
@@ -20,7 +20,7 @@
       "page": "https://btuckerc.dev/projects/glasswork",
       "github": "https://github.com/btuckerc/glasswork"
     },
-    "overview": "Runs Apple's Depth Pro 2 (B model) with Core ML to estimate per-pixel distance in meters scaled by EXIF focal length, traces real full-frame lens designs from patents and published tables across 7 wavelengths into point-spread functions, and composites depth layers in linear light on Metal. Private TestFlight build for iPhone 17 Pro (iOS 26) exporting up to 12 MP; Depth Pro 2 weights are research-only, so it isn't headed for the App Store.",
+    "overview": "I use Depth Pro 2 to estimate how far away everything is, then trace light through published lens designs to figure out what should be out of focus. It’s a private TestFlight build for iPhone 17 Pro on iOS 26. The model weights are for research only, so I’m keeping it off the App Store.",
     "stack": [
       "iOS",
       "Core ML",
@@ -43,7 +43,7 @@
     "source": "GitHub public",
     "activity": "active",
     "visibility": "public",
-    "blurb": "Hide the sidebar with ⌘S and bring it back with a hover. Group related tabs in a tree, search across Spaces, and choose how each site looks.",
+    "blurb": "I like having all my tabs on the left. I also like being able to hide the whole sidebar with ⌘S and bring it back just by moving my mouse over there.",
     "tags": [
       "macOS",
       "Browser",
@@ -55,7 +55,7 @@
       "github": "https://github.com/btuckerc/angl-browser",
       "download": "https://github.com/btuckerc/angl-browser/releases/latest"
     },
-    "overview": "Signed and notarized for Apple Silicon Macs running macOS 15 or later. Each Space has its own tab tree. Assign separate Containers to keep work and personal logins apart.",
+    "overview": "Each Space has its own tree of tabs. I can give two Spaces separate Containers if I want to be signed into the same site with different accounts. The download is signed and notarized for Apple Silicon Macs running macOS 15 or later.",
     "media": {
       "title": "angl browser walkthrough",
       "video": "/media/angl-browser/walkthrough.mp4",
@@ -64,7 +64,7 @@
       "width": 1280,
       "height": 768,
       "alt": "Hide the sidebar with ⌘S, hover at the left edge to switch tabs, then press ⇧⌘U to square the corners of a print gallery.",
-      "caption": "Watch the sidebar peek out, then see ⇧⌘U square the corners on a sample gallery."
+      "caption": "⌘S hides the sidebar. Move the mouse to the left edge to bring it back. ⇧⌘U squares off the page corners."
     },
     "stack": [
       "Swift",
@@ -88,7 +88,7 @@
     "source": "local",
     "activity": "active",
     "visibility": "public",
-    "blurb": "A lightweight Windows 11 streaming and recording app written in Rust. Uses about a third as much memory as OBS and a lot less CPU.",
+    "blurb": "I wanted to see how much memory I could save streaming to Twitch on Windows. In my tests winstream used about a third as much as OBS.",
     "tags": [
       "Rust",
       "Windows",
@@ -97,7 +97,7 @@
       "Streaming"
     ],
     "links": {},
-    "overview": "StreamApp's Windows counterpart, built in Rust on Windows Graphics Capture, Direct3D 11, direct NVIDIA NVENC 13.0 bindings, per-app WASAPI audio with RNNoise noise suppression and -14 LUFS loudness leveling, and its own FLV muxer. Tested against OBS 32.0.2 at 1080p60 NVENC H.264 (6000 kb/s, Ryzen 9 9950X3D, RTX 4090) with overlays and audio: 262 MB private RAM vs. OBS's 788-931 MB, 150 MB VRAM vs. 233-259 MB, +13% single-core CPU overhead under GPU-bound load vs. +37% for OBS with overlays, and stronger 1% and 0.1% lows under GPU-bound and uncapped loads (-7.9 ms median A/V sync). Under a 599 Hz cap, 0.1% lows still trail OBS's DirectX game-capture hook because of Windows capture overhead. Not on GitHub yet.",
+    "overview": "I wrote this in Rust after building StreamApp for Mac. It records and streams on Windows 11 using Windows Graphics Capture, Direct3D 11 and NVIDIA NVENC. I compared it with OBS 32.0.2 at 1080p60 on a 9950X3D and RTX 4090. OBS still had better 0.1% lows with a 599 Hz cap. I haven’t put the code on GitHub yet.",
     "stack": [
       "Rust",
       "Direct3D 11",
@@ -123,7 +123,7 @@
     "source": "GitHub public",
     "activity": "active",
     "visibility": "public",
-    "blurb": "A macOS menu bar app for tracking Codex and Claude quotas, local model speed, and OpenRouter credit.",
+    "blurb": "My Mac menu bar shows how much of my Codex and Claude limits I’ve used, how fast my local model is running, and what’s left on OpenRouter.",
     "tags": [
       "macOS",
       "Menu Bar",
@@ -134,7 +134,7 @@
       "github": "https://github.com/btuckerc/pace-bar",
       "download": "https://github.com/btuckerc/pace-bar/releases/latest"
     },
-    "overview": "A fork of CodexBar by Peter Steinberger and contributors, built with SwiftUI and AppKit. The Apple Silicon download is signed and notarized for macOS 14 and up (Intel Macs can build from source). Forecasts are rough estimates, and it doesn't switch accounts.",
+    "overview": "I forked CodexBar by Peter Steinberger and contributors. I wanted to see when I was about to leave usage on the table before a reset. The forecast is an estimate. Pace Bar doesn’t switch accounts. The signed download runs on Apple Silicon with macOS 14 or later. Intel users can build from source.",
     "stack": [
       "Swift",
       "SwiftUI",
@@ -156,7 +156,7 @@
     "source": "GitHub public",
     "activity": "active",
     "visibility": "public",
-    "blurb": "An iPhone puzzle game where you fill in squares to make one connected shape, using the numbers as clues. Every solved puzzle turns into a drawing.",
+    "blurb": "Use the numbers to figure out which squares to fill in. All the ink has to connect, and you can’t fill in an entire 2×2 square. When you’re done, you get a drawing.",
     "tags": [
       "iOS",
       "Swift",
@@ -174,9 +174,9 @@
       "height": 1174,
       "title": "preview",
       "alt": "An Inkjoin puzzle being solved with a hint. Empty squares are marked with dots, and the finished shape becomes a drawing with a red stamp.",
-      "caption": "Solving a 7x7 puzzle with one hint. The grid fades out and the finished drawing gets a red stamp."
+      "caption": "I used one hint on this 7×7. Once it’s solved, the grid disappears and I can stamp the drawing."
     },
-    "overview": "Nine chapters introduce one idea at a time, plus a new puzzle each day and practice at four difficulty levels. Every puzzle has one solution and never asks you to guess. Hints are unlimited with no penalty. Works offline on iPhone (requires iOS 26).",
+    "overview": "Each puzzle has one solution. If you get stuck, you can ask for a hint as many times as you want. I kept the daily drawings covered so you can look through the collection without spoiling a puzzle. Requires iOS 26.",
     "stack": [
       "Swift",
       "SwiftUI",
@@ -198,7 +198,7 @@
     "source": "GitHub public",
     "activity": "active",
     "visibility": "public",
-    "blurb": "Introducing Herdwick for iPhone and iPad. Use Herdwick to check on the agents you've deployed on your computer and ask them questions. It's a super simple app that lets you SSH into your computer and talk to your agents. Built for herdr.",
+    "blurb": "If an agent’s waiting on me, I can see what it needs and answer it from my iPhone or iPad.",
     "tags": [
       "iOS",
       "iPadOS",
@@ -210,7 +210,7 @@
       "github": "https://github.com/btuckerc/herdwick",
       "privacy": "https://btuckerc.dev/privacy/herdwick"
     },
-    "overview": "Connects to your own machine over SSH, lists every agent herdr is tracking, and renders their transcripts as chat threads, with a live terminal when you need it. Requires iOS 26 and a Mac or Linux host running herdr. Independent project, not affiliated with herdr or Tailscale.",
+    "overview": "Herdwick connects over SSH and shows the agents herdr is tracking as conversations. You can also open the terminal. You’ll need iOS 26 and a Mac or Linux machine running herdr. I’m independent of herdr and Tailscale.",
     "stack": [
       "Swift",
       "SwiftTerm",
@@ -233,7 +233,7 @@
     "source": "GitHub public",
     "activity": "active",
     "visibility": "public",
-    "blurb": "I built my own version of Handy for Mac. It transcribes speech locally, and I can teach it the names of tools and libraries I use.",
+    "blurb": "My take on Handy for Mac. I can dictate a whole prompt and teach it the names of the tools I use.",
     "tags": [
       "macOS",
       "Dictation",
@@ -251,9 +251,9 @@
       "height": 540,
       "title": "Recording overlay",
       "alt": "Teal and violet light ripples inside a black capsule with each word, then settles in the pauses.",
-      "caption": "A preview of the new recording light."
+      "caption": "The light moves as I talk. I can grab the end and drag it around."
     },
-    "overview": "After the first model download, dictation works offline. The Accurate preset lets you add your own vocabulary. If you turn on text cleanup, the app sends the transcript to the OpenAI-compatible endpoint you choose. The Apple Silicon build is signed and notarized.",
+    "overview": "Speech recognition runs offline once you’ve downloaded a model. I use the Accurate preset for custom vocabulary. If you enable cleanup, your transcript goes to the OpenAI-compatible endpoint you choose. The Apple Silicon build is signed and notarized.",
     "stack": [
       "Rust",
       "Tauri",
@@ -276,7 +276,7 @@
     "source": "GitHub public",
     "activity": "active",
     "visibility": "public",
-    "blurb": "Record your screen or stream to Twitch from your Mac's menu bar.",
+    "blurb": "I can record a window, draw on my screen, or go live on Twitch from the Mac menu bar.",
     "tags": [
       "macOS",
       "Menu Bar",
@@ -287,7 +287,7 @@
       "github": "https://github.com/btuckerc/streamapp",
       "download": "https://github.com/btuckerc/streamapp/releases/latest"
     },
-    "overview": "A Mac menu bar app for capturing your screen or windows, tweaking webcam and audio, streaming to Twitch, using a notch teleprompter, and drawing right on the desktop. Signed and notarized for Apple Silicon Macs on macOS 26 or newer (or build from source without a signing cert). Licensed under GPL-3.0.",
+    "overview": "I can adjust the mic and camera, keep a script up by the notch, and draw over what I’m recording. The signed and notarized build runs on Apple Silicon with macOS 26 or later. You can also build from source without a signing certificate. GPL-3.0.",
     "stack": [
       "Swift",
       "FFmpeg",
@@ -309,7 +309,7 @@
     "source": "GitHub public",
     "activity": "active",
     "visibility": "public",
-    "blurb": "Set up a Wacom tablet and its drawing shortcuts on your Mac.",
+    "blurb": "I use the buttons on my Wacom tablet to switch drawing tools in StreamApp.",
     "tags": [
       "macOS",
       "Wacom",
@@ -320,7 +320,7 @@
       "github": "https://github.com/btuckerc/tablet-companion",
       "download": "https://github.com/btuckerc/tablet-companion/releases/latest"
     },
-    "overview": "A small setup helper for the Wacom Intuos BT S (tested with driver 6.4.14-1). It walks through the Wacom driver install and maps tablet buttons to StreamApp drawing shortcuts without touching your other buttons. Only supports the Intuos BT S for now. Signed and notarized for Apple Silicon Macs on macOS 26 or newer.",
+    "overview": "This walks you through installing the driver and setting up the drawing shortcuts. It leaves the other buttons alone. I’ve only tested the Intuos BT S with driver 6.4.14-1. The signed Mac build requires Apple Silicon and macOS 26 or later.",
     "stack": [
       "Swift",
       "Wacom Driver"
@@ -341,7 +341,7 @@
     "source": "GitHub public",
     "activity": "active",
     "visibility": "public",
-    "blurb": "A movie-seat finder that compares seat maps across showtimes to rank the best seats together.",
+    "blurb": "Which showing still has two seats together near the middle?",
     "tags": [
       "Go",
       "TypeScript",
@@ -352,7 +352,7 @@
       "site": "https://movies.angl.gg",
       "github": "https://github.com/btuckerc/center-seat"
     },
-    "overview": "Compares open seats across nearby showtimes and ranks the best seats together so you don't have to click through every auditorium map yourself. Live searches need a configured data provider.",
+    "overview": "I got tired of opening every seating chart to figure that out. Center Seat compares movie seats across showtimes and ranks the groups that fit where you like to sit. Live searches need a data provider.",
     "stack": [
       "Go",
       "Node.js",
@@ -375,7 +375,7 @@
     "source": "GitHub public",
     "activity": "active",
     "visibility": "public",
-    "blurb": "My macOS and Linux workspace setup, managed with chezmoi and mise.",
+    "blurb": "The dotfiles I use on my Mac and Linux machines.",
     "tags": [
       "Shell",
       "Chezmoi",
@@ -385,7 +385,7 @@
     "links": {
       "github": "https://github.com/btuckerc/boilerplate"
     },
-    "overview": "My shared dotfiles and workspace config for macOS and Linux, managed with chezmoi and mise. Includes bootstrap and recovery notes for bringing up a new machine.",
+    "overview": "I keep my shell setup, dev tools, and coding agent instructions here. I use chezmoi for the files and mise for tool versions. There are notes for setting up a new machine or getting an old one working again.",
     "stack": [
       "Bash/Zsh",
       "Chezmoi",
@@ -409,7 +409,7 @@
     "source": "GitHub public",
     "activity": "active",
     "visibility": "public",
-    "blurb": "A Jeopardy study app for searching clues, drilling categories, and playing full boards.",
+    "blurb": "I can practice a single Jeopardy category or play through a whole board.",
     "tags": [
       "Next.js",
       "TypeScript",
@@ -419,7 +419,7 @@
     "links": {
       "github": "https://github.com/btuckerc/jeopardy"
     },
-    "overview": "Search past Jeopardy clues, drill specific categories, or play through full boards with answer checking and progress tracking.",
+    "overview": "Search past clues, check your answers, and see how you’re doing by category.",
     "stack": [
       "Next.js",
       "TypeScript",
@@ -443,7 +443,7 @@
     "source": "GitHub public",
     "activity": "active",
     "visibility": "public",
-    "blurb": "A small macOS menu bar app for keeping an OpenCode server under control.",
+    "blurb": "Start and stop my OpenCode server from the Mac menu bar.",
     "tags": [
       "Swift",
       "macOS",
@@ -453,7 +453,7 @@
     "links": {
       "github": "https://github.com/btuckerc/opencode-menu"
     },
-    "overview": "Puts OpenCode server status, start and stop controls, logs, updates, and optional idle shutdown right in your macOS menu bar.",
+    "overview": "I can check whether the server’s running, look at the logs, and set it to shut down when I’m not using it.",
     "stack": [
       "Swift",
       "macOS",
@@ -476,7 +476,7 @@
     "source": "GitHub public",
     "activity": "active",
     "visibility": "public",
-    "blurb": "This website. A terminal-style portfolio with keyboard navigation, a command palette, and fuzzy project search.",
+    "blurb": "You’re on it. Press : to see the commands or / to search my projects.",
     "tags": [
       "React",
       "Vite",
@@ -487,7 +487,7 @@
       "site": "https://btuckerc.dev",
       "github": "https://github.com/btuckerc/site"
     },
-    "overview": "Built with React and Vite and styled like a terminal. All the project data lives in one JSON file, and every route prerenders to static HTML at build time.",
+    "overview": "I built this site with React and Vite. I keep the project list in one JSON file and generate the HTML for each page at build time.",
     "stack": [
       "React",
       "Vite",
@@ -511,7 +511,7 @@
     "source": "GitHub public",
     "activity": "maintained",
     "visibility": "public",
-    "blurb": "A local audiobook player with synced captions generated with Whisper.",
+    "blurb": "An audiobook player that lets me read along as I listen.",
     "tags": [
       "Python",
       "Flask",
@@ -521,7 +521,7 @@
     "links": {
       "github": "https://github.com/btuckerc/audioreader"
     },
-    "overview": "Plays local audiobooks in the browser alongside synced VTT captions generated locally with Whisper.",
+    "overview": "Whisper generates the captions locally. The browser keeps them in sync with the audio using a VTT file.",
     "stack": [
       "Python",
       "Flask",
@@ -545,7 +545,7 @@
     "source": "GitHub public",
     "activity": "recent",
     "visibility": "public",
-    "blurb": "An offline iOS scorekeeper for Farkle with tap-to-score dice and some nearby multiplayer experiments.",
+    "blurb": "Tap the dice you rolled and let your iPhone keep score for Farkle.",
     "tags": [
       "Swift",
       "SwiftUI",
@@ -556,7 +556,7 @@
       "app store": "https://apps.apple.com/us/app/farkle-scorer/id6756927115",
       "github": "https://github.com/btuckerc/farkle"
     },
-    "overview": "Tap the dice you rolled or enter scores manually if you're using physical dice. Supports custom house rules and an experimental nearby multiplayer mode.",
+    "overview": "I added house rules and manual scoring for when we’re playing with real dice. It works offline. I also experimented with nearby multiplayer.",
     "stack": [
       "Swift",
       "SwiftUI",
@@ -579,7 +579,7 @@
     "source": "GitHub public",
     "activity": "active",
     "visibility": "public",
-    "blurb": "An iOS scorekeeper for Flip 7 with round history and undo.",
+    "blurb": "A scorekeeper for Flip 7 on iPhone and iPad.",
     "tags": [
       "Swift",
       "SwiftUI",
@@ -591,7 +591,7 @@
       "github": "https://github.com/btuckerc/flip7calculator",
       "privacy": "https://btuckerc.dev/privacy/flipping-seven-calculator"
     },
-    "overview": "Keeps score for Flip 7 on iPhone and iPad. Tap cards to tally rounds and bonuses, check round history, undo mistakes, and pick up where you left off.",
+    "overview": "Tap the cards you drew to total up the round, including bonuses. You can undo a mistake or pick up a game where you left off.",
     "stack": [
       "Swift",
       "SwiftUI",
@@ -614,7 +614,7 @@
     "source": "GitHub public",
     "activity": "earlier experiment",
     "visibility": "public",
-    "blurb": "An older experiment that orders Spotify playlists by BPM, key, and danceability.",
+    "blurb": "An experiment in sorting a Spotify playlist by tempo, key, and how danceable the songs are.",
     "tags": [
       "Python",
       "Spotify API",
@@ -624,7 +624,7 @@
     "links": {
       "github": "https://github.com/btuckerc/spotify-dj"
     },
-    "overview": "Pulls audio features from Spotify and suggests a track order based on BPM, key, danceability, and energy. It's an older project, so check the repo setup notes before running it.",
+    "overview": "I tried weighting Spotify’s audio features to see which songs would sound good next to each other. This one’s older, so check the setup notes first.",
     "stack": [
       "Python",
       "Spotipy",
@@ -647,7 +647,7 @@
     "source": "GitHub public",
     "activity": "historical",
     "visibility": "public",
-    "blurb": "A college physical computing project: a plastic garden owl rigged with a Pi camera, mic, and light sensor.",
+    "blurb": "For a class at Davidson, I put a Raspberry Pi, a camera, a mic, and a light sensor in a plastic garden owl.",
     "tags": [
       "Python",
       "OpenCV",
@@ -657,7 +657,7 @@
     "links": {
       "github": "https://github.com/btuckerc/phys-comp-final"
     },
-    "overview": "Built for DIG333 at Davidson. A fake garden owl watches a walkway with a Raspberry Pi camera, microphone, and light sensor to count foot traffic, track noise levels, spot average shirt colors, and tweet updates about how busy it is.",
+    "overview": "The owl counted people on a walkway, measured how loud it was, and tweeted about how busy it was. It also kept track of the average shirt color. This was my final project for DIG333.",
     "stack": [
       "Python",
       "OpenCV",
@@ -680,7 +680,7 @@
     "source": "GitHub public",
     "activity": "legacy",
     "visibility": "public",
-    "blurb": "My first take on a comic cataloging tool, using barcode scanning and image matching.",
+    "blurb": "My first attempt at cataloging comics by scanning a barcode or matching a cover.",
     "tags": [
       "Python",
       "Computer Vision",
@@ -690,7 +690,7 @@
     "links": {
       "github": "https://github.com/btuckerc/ComicScanner"
     },
-    "overview": "An earlier Flask app for cataloging comics with barcode scanning, cover matching, metadata lookup, and collection import and export.",
+    "overview": "I used Flask for the web app. It looks up issue details and lets you import or export a collection.",
     "stack": [
       "Python",
       "Flask",
@@ -713,7 +713,7 @@
     "source": "GitHub public",
     "activity": "legacy",
     "visibility": "public",
-    "blurb": "A small web app experiment that pulls RSS feeds and writes short summaries.",
+    "blurb": "A way to skim several RSS feeds at once.",
     "tags": [
       "Python",
       "RSS",
@@ -723,7 +723,7 @@
     "links": {
       "github": "https://github.com/btuckerc/rss-summarizer"
     },
-    "overview": "Parses RSS feeds from multiple sources and generates short markdown summaries in a simple web UI.",
+    "overview": "It pulls in the latest posts and writes a short Markdown summary of each one.",
     "stack": [
       "Python",
       "RSS Parser",
@@ -745,7 +745,7 @@
     "source": "GitHub public",
     "activity": "legacy",
     "visibility": "public",
-    "blurb": "An older Python project that uses Spotify audio features and Euclidean distance to map out music taste.",
+    "blurb": "I used my Spotify history to see how similar the songs I listen to are.",
     "tags": [
       "Python",
       "Linear Algebra",
@@ -755,7 +755,7 @@
     "links": {
       "github": "https://github.com/btuckerc/spotify-analyst"
     },
-    "overview": "Uses linear algebra (Euclidean distance on Spotify's audio features) to analyze listening history, chart genres, and experiment with track recommendations.",
+    "overview": "I compared tracks using the distance between their Spotify audio features, charted the genres, and tried recommending similar songs.",
     "stack": [
       "Python",
       "Spotipy",
@@ -777,7 +777,7 @@
     "source": "local",
     "activity": "active",
     "visibility": "public",
-    "blurb": "Drop in a finished electronic track to pull out each distinct sound as its own stem, plus a matching Serum 2 patch.",
+    "blurb": "I’ll hear a sound in a song and wonder how to make it in Serum. earcandy isolates it and looks for a similar preset.",
     "tags": [
       "Music Production",
       "Sound Design",
@@ -785,7 +785,7 @@
       "macOS"
     ],
     "links": {},
-    "overview": "A local macOS tool that splits a song into sound families (plucks, basses, leads, chops, risers, drum hits), exports each one as a stem, and searches Serum 2's factory presets for a matching patch. Separation runs locally on Apple silicon.",
+    "overview": "It separates sounds like basses, plucks, and drum hits locally on an Apple Silicon Mac. I can listen to the stem next to a Serum 2 factory preset and see where else the sound comes up in the song.",
     "stack": [
       "Python",
       "Audio source separation",
@@ -806,7 +806,7 @@
     "source": "local",
     "activity": "active",
     "visibility": "public",
-    "blurb": "A small browser workspace for coding-agent sessions running on my own server.",
+    "blurb": "A browser client for the OMP sessions on my server.",
     "tags": [
       "Coding Agents",
       "Self-hosted",
@@ -814,7 +814,7 @@
       "Bun"
     ],
     "links": {},
-    "overview": "A single-user web client for OMP agent sessions running on my own server. The agent, files, and shell commands stay on the server, and the browser just connects over a private network with no extra middleware or copies of the conversation.",
+    "overview": "I can start a conversation, pick one back up, or look at a diff. The agent, files, and shell all stay on the server. I connect over a private network.",
     "stack": [
       "TypeScript",
       "Bun"
@@ -833,7 +833,7 @@
     "source": "local",
     "activity": "recent",
     "visibility": "public",
-    "blurb": "An offline iPhone app for tracking food, workouts, and sleep, without streaks or scores.",
+    "blurb": "I wanted to track meals, workouts, and sleep on my iPhone without getting a grade every day.",
     "tags": [
       "iOS",
       "Health",
@@ -841,7 +841,7 @@
       "Offline-first"
     ],
     "links": {},
-    "overview": "An iPhone app built around four tabs: Today, Eat, Move, and Sleep. No streaks, daily grades, or confetti. Optional AI planning goes through a server broker so no API keys ship in the app.",
+    "overview": "The log works offline. I can scan a menu or a nutrition label and bring in sleep data from Apple Health. Optional AI planning goes through a server that keeps the API keys off the phone.",
     "stack": [
       "Swift",
       "SwiftUI",
@@ -863,7 +863,7 @@
     "source": "local",
     "activity": "prototype",
     "visibility": "public",
-    "blurb": "A self-hosted DJ tool for managing my music library, planning sets, and syncing with Rekordbox.",
+    "blurb": "I’m working on a way to organize my music and plan DJ sets.",
     "tags": [
       "DJ",
       "Music",
@@ -871,7 +871,7 @@
       "Self-hosted"
     ],
     "links": {},
-    "overview": "Still early. Built with a FastAPI backend, background worker, React frontend, PostgreSQL, Redis, and Qdrant vector search. So far it has sign-in, a library dashboard, and health checks.",
+    "overview": "So far I have sign-in, the library view, and checks for the background services. I’d like to sync it with Rekordbox.",
     "stack": [
       "Python",
       "FastAPI",
@@ -892,7 +892,7 @@
     "source": "GitHub public",
     "activity": "earlier experiment",
     "visibility": "public",
-    "blurb": "An experimental Python ML trading project with return forecasting, risk limits, and paper trading.",
+    "blurb": "A paper-trading experiment in Python. I wanted to see how well a model’s forecasts held up over different lengths of time.",
     "tags": [
       "Python",
       "Trading",
@@ -902,7 +902,7 @@
     "links": {
       "github": "https://github.com/btuckerc/py-trading"
     },
-    "overview": "Forecasts returns across multiple time horizons and turns them into portfolio weights, using point-in-time market data in DuckDB and Parquet so backtests don't cheat with future data. Strictly an experiment, not investment advice.",
+    "overview": "I store market data in DuckDB and Parquet and limit each backtest to information available on that date. This is a research project, not investment advice.",
     "stack": [
       "Python",
       "DuckDB",
@@ -923,7 +923,7 @@
     "source": "local",
     "activity": "earlier experiment",
     "visibility": "public",
-    "blurb": "Point an iPhone at a comic cover to identify the series and issue, on-device and offline.",
+    "blurb": "I can point my iPhone at a comic cover and look up the issue without an internet connection.",
     "tags": [
       "iOS",
       "Computer Vision",
@@ -931,7 +931,7 @@
       "Offline"
     ],
     "links": {},
-    "overview": "The follow-up to my earlier comic scanner. A Python script packs a CLZ Comics export into a compressed bundle of cover thumbnails and image features, and the iOS app matches live camera frames on-device using Apple Vision first and OpenCV to double-check.",
+    "overview": "For my second attempt, I used a CLZ Comics export to build a library of cover thumbnails. Apple Vision finds likely matches and OpenCV double-checks them on the phone.",
     "stack": [
       "Swift",
       "SwiftUI",
@@ -952,7 +952,7 @@
     "source": "SoundCloud",
     "activity": "active",
     "visibility": "public",
-    "blurb": "I make music too. My tracks are on SoundCloud.",
+    "blurb": "I make music too.",
     "tags": [
       "Music",
       "Production"
@@ -960,7 +960,7 @@
     "links": {
       "soundcloud": "https://soundcloud.com/tuxix"
     },
-    "overview": "Original tracks and experiments, published on SoundCloud as tux.",
+    "overview": "I post tracks and experiments on SoundCloud as tux.",
     "stack": []
   },
   {
@@ -971,7 +971,7 @@
     "source": "GitHub public",
     "activity": "historical",
     "visibility": "public",
-    "blurb": "A Twitter bot that posted clips of the quiet, ambient moments from Bob Ross's painting shows.",
+    "blurb": "A Twitter bot that posted the quiet parts of Bob Ross episodes.",
     "tags": [
       "Python",
       "Twitter Bot",
@@ -980,7 +980,7 @@
     "links": {
       "github": "https://github.com/btuckerc/JustBobThoughts"
     },
-    "overview": "A weekend Python bot built on Tweepy that uploaded short clips of the ambient sections of Bob Ross's episodes to Twitter.",
+    "overview": "I spent a weekend writing a Python script to pick out clips and post them with Tweepy.",
     "stack": [
       "Python",
       "Tweepy"

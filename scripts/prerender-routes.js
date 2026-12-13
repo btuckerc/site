@@ -176,6 +176,7 @@ const htmlMainToMarkdown = (ssrHtml) => {
     .replace(/<form\b[^>]*>[\s\S]*?<\/form>/gi, '')
     .replace(/<video\b[^>]*>[\s\S]*?<\/video>/gi, '')
     .replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, '')
+    .replace(/<div\b[^>]*role="radiogroup"[^>]*>[\s\S]*?<\/div>/gi, '')
     .replace(/<button\b[^>]*>[\s\S]*?<\/button>/gi, '')
     .replace(/<([a-z0-9]+)\b[^>]*aria-hidden="true"[^>]*>[^<]*<\/\1>/gi, '')
     .replace(/<p\b[^>]*class="[^"]*(?:case-study-kicker|case-study-eyebrow|omalo-kicker|starter-capture-label)[^"]*"[^>]*>[\s\S]*?<\/p>/gi, '')

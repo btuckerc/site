@@ -1,12 +1,12 @@
 # Glasswork: Ray-Traced Full-Frame Lens Emulation on iPhone — Tucker Craig
 
-> Glasswork is a private iPhone app by Tucker Craig that re-renders photos as if shot on real full-frame lenses using Depth Pro 2 depth maps, ray-traced point-spread functions, and layered Metal rendering.
+> Compare the same iPhone photo through four simulated lenses. Tucker Craig explains how he built Glasswork with Depth Pro 2, ray tracing, and Metal.
 
 Canonical: https://btuckerc.dev/projects/glasswork
 
 ## Glasswork
 
-A private iPhone app (TestFlight on iPhone 17 Pro, iOS 26) that re-renders a photo as if it had been shot on a real full-frame lens. Inspired by [a post from @1umsensor](https://x.com/1umsensor/status/2127771192794976368) showing the same idea.
+I wanted to take a picture on my iPhone and see what it would’ve looked like through a few different full-frame lenses. I got the idea from [a post from @1umsensor](https://x.com/1umsensor/status/2127771192794976368).
 
 - [code](https://github.com/btuckerc/glasswork)
 
@@ -14,7 +14,7 @@ Private TestFlight build · iPhone 17 Pro (iOS 26) · Export up to 12 MP
 
 ## Compare the renders
 
-Each image below starts from the same iPhone 16 Pro photo, focused on the lamp post at 2.2 meters. Pick a lens, stop the Planar down from f/1.4 to f/4, or switch to the Depth Pro 2 depth map, then drag the divider or slider against the original.
+These all start with the same iPhone 16 Pro photo. Try switching the Planar from f/1.4 to f/4 and look at the leaves behind the lamp. Drag the divider to compare either one with the original.
 
 ![Glasswork render of the Bari street lamp through a ray-traced Zeiss Planar 50mm at f/1.4, keeping the lamp post sharp at 2.2 m while softening the foliage and stone facade behind it.](https://btuckerc.dev/media/glasswork/planar-50-f1.4-1200.jpg)
 
@@ -26,7 +26,7 @@ Lens or depth view
 
 **Zeiss Planar 50mm f/1.4**
 
-Wide open at f/1.4, focused on the lamp post at 2.2 m. The foliage and stone facade fall into soft blur behind the sharp metal post.
+At f/1.4, look at where the leaves meet the edge of the lamp post.
 
 - **Focus distance**: 2.2 m (lamp post)
 
@@ -36,15 +36,15 @@ Photo: [“Lampadaire Lungomare Araldo Crollalanza, Bari”](https://commons.wik
 
 ## Why phone photos look like phone photos
 
-A phone camera has a tiny sensor and a short physical focal length, so almost everything from a few feet away to the background lands in focus at once. In the original Bari shot above, the cast-iron lamp post, the tree behind it, and the stone windows across the street are all sharp together.
+The thing that stands out to me in the original is how well you can see the windows across the street. The lamp, the tree, and the building are all pretty much in focus.
 
-A full-frame lens pulls light through a much wider physical opening and several curved pieces of glass. Focus on a subject two meters away at f/1.4 and only a thin slice stays crisp; everything in front or behind spreads into distinct shapes that change across the frame and across colors of light.
+The iPhone’s small sensor and short focal length give it a lot of depth of field. With a 50mm lens at f/1.4 on a full-frame camera, you can focus on the lamp and lose most of the detail in those windows. I wanted to see how close I could get to that after the fact.
 
 ## Step 1: Distance in meters from one photo
 
-To know how out of focus each part of a flat picture should be, Glasswork first needs distances. It runs Apple's Depth Pro 2 (the B model) on the phone with Core ML to estimate the distance of every pixel in meters from the single photo.
+First I need to know how far away the lamp is, and how much farther back the tree and the building are. I use Apple’s Depth Pro 2 (the B model) through Core ML to estimate that for every pixel on the phone.
 
-The photo's EXIF focal length sets the metric scale, so the depth map is in real meters rather than arbitrary near-to-far numbers. On this photo (iPhone 16 Pro, 48 mm equivalent), that puts the lamp post at 2.2 m and separates it cleanly from the foliage, wall, and night sky behind it.
+I use the focal length in the photo’s EXIF data to get distances in meters. That puts the lamp about 2.2 meters away.
 
 ![Colorized Depth Pro 2 metric depth map of the Bari lamp post photo: bright green foreground lamp post, blue mid-ground tree and facade, dark purple sky.](https://btuckerc.dev/media/glasswork/depth-1200.jpg)
 
@@ -54,24 +54,24 @@ The photo's EXIF focal length sets the metric scale, so the depth map is in real
 
 - **Dark purple (far distance)**: The open night sky behind the roof line.
 
-Depth Pro 2 (B model) metric depth output from the single Bari photo, scaled with its 48 mm equivalent EXIF focal length.
+I use the green lamp post as the focus point for all four lenses.
 
 ## Step 2: Real lenses, traced ray by ray
 
-Each lens in Glasswork comes from its patent or a published optical table, which lists the exact curvatures, spacings, and glass of every element. A ray tracer sends light through those surfaces and checks the math against each lens's published focal length (for example, tracing the Biotar to 58.04 mm against its 58.04 mm published figure).
+I used patents and published optical tables to get the curvature, spacing, and type of glass for each element. As a sanity check, I compared the focal lengths I got from tracing rays with the published numbers. For the Biotar I got 58.04 mm, exactly what the table lists.
 
 | Lens | Aperture | Notes |
 | --- | --- | --- |
 | Zeiss Planar 50mm f/1.4 | f/1.4 (also shown at f/4) | Seven-element prescription traced from its published optical design. |
 | Leica Summilux 35mm f/1.4 ASPH | f/1.4 | Wider 35mm focal length with gentler background separation at the same f-stop. |
 | Nikon 85mm f/1.4D | f/1.4 | Longest focal length in the set, producing the deepest background blur. |
-| Zeiss Biotar 58mm f/2 | f/2 | Ancestor of the swirly Helios 44; ray tracer matches its 58.04 mm published focal length. |
+| Zeiss Biotar 58mm f/2 | f/2 | The design that inspired the Helios 44. |
 
 ![Optical cross-section ray trace of the Zeiss Planar 50mm f/1.4 at f/1.4: cyan on-axis rays, yellow mid-field rays, and red edge-of-field rays bend through seven curved glass elements and a central aperture stop onto the sensor plane on the right.](https://btuckerc.dev/media/glasswork/planar-50-layout.png)
 
 Ray trace of the Zeiss Planar 50mm f/1.4's seven glass elements and aperture stop, showing on-axis (cyan), mid-field (yellow), and edge-of-field (red) rays converging on the sensor.
 
-From those ray traces, Glasswork computes each lens's point-spread function (PSF), the shape a single point of light turns into on the sensor. It does this for every aperture, amount of defocus, and position from the center of the frame to the corner, across 7 wavelengths of light. That is where lens character comes from:
+What does one little point of light look like through each lens? The shape it makes on the sensor is called the point-spread function, or PSF. I calculate it at seven wavelengths and vary the aperture, focus, and position in the frame.
 
 - **Round discs wide open** near the center of the frame.
 - **Cat's-eye shapes toward the corners** caused by mechanical vignetting inside the lens barrel.
@@ -81,27 +81,27 @@ From those ray traces, Glasswork computes each lens's point-spread function (PSF
 
 ![Five-by-five point-spread function gallery for the Zeiss Planar 50mm at f/1.4. Columns move from frame center (H=0.00) to corner (H=1.00) and rows step through defocus (-2.40, -0.30, +0.00, +0.30, +2.40), showing round discs and soap-bubble rings at center, purple and green color fringes across focus, and cat's-eye clipping toward the corner.](https://btuckerc.dev/media/glasswork/planar-50-psf-f1.4.png)
 
-Zeiss Planar 50mm f/1.4 PSF gallery: rows step across defocus (in front of focus through +0.00 to behind focus), and columns move from frame center (H=0.00) to corner (H=1.00). Notice the soap-bubble ring and purple/green fringes around focus, and the cat's-eye clipping at H=0.85 and H=1.00.
+Read left to right to move from the center of the Planar to the corner. Read top to bottom to go from in front of the subject to behind it. The middle row is in focus.
 
 ## Step 3: Layered rendering on Metal
 
-With a depth map in meters and a PSF table for the chosen lens and aperture, Glasswork splits the photo into depth layers grouped by how blurred each part should be. Each layer is blurred with the lens's PSF on the GPU using Metal in linear light, so bright highlights keep their real energy instead of turning gray.
+I split the photo into layers by distance and use Metal to blur each layer according to the lens. I do the math in linear light so the bright spots don’t turn gray.
 
-The blurred layers are composited back to front so closer objects blur cleanly over distant backgrounds rather than leaking the wrong way. The app supports two distance modes for placing the virtual full-frame camera:
+I put the layers back together starting with the background and working toward the camera. There are two ways to compare lenses.
 
 ### Real Dist
 
-The virtual full-frame lens stands right where the phone stood. Switching from 35mm to 85mm changes defocus at that exact shooting distance.
+Stay where you took the photo and switch lenses.
 
 ### Equiv. Mag
 
-The virtual camera steps back so the subject keeps its size in the frame, the way a photographer moves back when switching to a longer lens.
+Move the camera back as the lens gets longer so the lamp stays the same size.
 
-To verify that the GPU shader matches the underlying optical math, the Metal renderer is checked against a slow, simple CPU reference renderer on a real photo, staying within a mean difference under 3/255.
+I also wrote a slower CPU version to check my work. Comparing the two renders of a real photo, I got a mean difference under 3/255.
 
 ## Status and source
 
-Glasswork is currently a private TestFlight build targeting iPhone 17 Pro on iOS 26, with exports up to 12 MP. On-device rendering speed has not been measured yet. Because Apple's Depth Pro 2 weights are research-only, the app is not headed for the App Store.
+I’m keeping Glasswork on private TestFlight because the Depth Pro 2 weights are for research only. I haven’t measured render times on the phone yet.
 
 - [code on github](https://github.com/btuckerc/glasswork)
 

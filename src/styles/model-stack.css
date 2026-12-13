@@ -1,0 +1,204 @@
+:root {
+  --astra: #67d6ae;
+  --neon: #82b7ff;
+}
+
+.light {
+  --astra: #087362;
+  --neon: #205bc1;
+}
+
+.amber {
+  --astra: #a7cf78;
+  --neon: #88c8c3;
+}
+
+.model-astra { --ink: var(--astra); }
+.model-neon { --ink: var(--neon); }
+
+.model-stack {
+  container-type: inline-size;
+  margin-block: 1.25rem;
+}
+
+.model-projects {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.model-projects button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.4rem;
+  min-width: 0;
+  min-height: 2.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.model-projects button span {
+  visibility: hidden;
+}
+
+.model-projects button:hover,
+.model-projects button:focus-visible {
+  color: var(--fg);
+  border-color: var(--accent);
+}
+
+.model-projects button[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.model-projects button[aria-pressed='true'] span {
+  visibility: visible;
+}
+
+/* Square branches run from the selected project to each agent. */
+.model-branches {
+  position: relative;
+  height: 2rem;
+  background: linear-gradient(var(--line-strong) 50%, transparent 50%) var(--source) top / 1px 100% no-repeat;
+}
+
+.model-branches::before,
+.model-branches::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  bottom: 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.model-branches::before {
+  left: 25%;
+  right: 25%;
+  border-inline: 1px solid var(--line-strong);
+}
+
+.model-branches::after {
+  left: min(var(--source), 25%);
+  right: min(100% - var(--source), 25%);
+}
+
+.model-requests {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.model-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  align-items: baseline;
+  gap: 0.45rem 0.75rem;
+  padding: clamp(1rem, 2cqi, 1.25rem);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--ink);
+}
+
+.model-item h3 {
+  color: var(--ink);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.model-item span {
+  margin-left: auto;
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.model-item p {
+  flex-basis: 100%;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.model-note {
+  grid-column: 1 / -1;
+  max-width: 47rem;
+  color: var(--muted);
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+@container (max-width: 37rem) {
+  .model-projects {
+    gap: 0.25rem;
+  }
+
+  .model-projects button {
+    padding: 0.3rem 0.2rem;
+    gap: 0.25em;
+    font-size: var(--text-xs);
+  }
+
+  .model-branches {
+    height: 1.5rem;
+  }
+
+  .model-branches::before {
+    left: 0.5rem;
+    right: calc(100% - var(--source));
+    border-right: 0;
+  }
+
+  .model-branches::after { display: none; }
+
+  .model-requests {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .model-item {
+    position: relative;
+    margin-left: 1.375rem;
+    padding: 0.875rem;
+  }
+
+  .model-item::before,
+  .model-astra.model-item::after {
+    position: absolute;
+    content: '';
+    left: calc(-0.875rem - 2px);
+    top: -1px;
+    border-left: 1px solid var(--line-strong);
+  }
+
+  .model-item::before {
+    width: 0.875rem;
+    height: 1.625rem;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .model-astra.model-item::after {
+    bottom: calc(-0.75rem - 1px);
+  }
+
+  .model-item h3 { font-size: var(--text-base); }
+}
+
+/* Keep the project names intact with the site’s monospace fonts. */
+@container (max-width: 19rem) {
+  .model-projects button span { display: none; }
+}
+
+@container (max-width: 16rem) {
+  .model-item span { flex-basis: 100%; }
+}

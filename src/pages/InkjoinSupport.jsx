@@ -10,9 +10,8 @@ const sections = [
     content: (
       <ul className="space-y-2" role="list">
         <li>Fill squares to make one connected shape, joined side to side.</li>
-        <li>A number counts filled squares in the eight squares around it, split into separate groups. For example, &quot;3 1&quot; means a group of three and a group of one.</li>
+        <li>Look at the eight squares around a clue. If it says “3 1”, fill three consecutive squares around the clue and one more on its own. Leave a gap between the two groups.</li>
         <li>You can&apos;t have a solid 2x2 block of filled squares.</li>
-        <li>The early chapters walk through each rule one at a time.</li>
       </ul>
     ),
   },
@@ -44,7 +43,7 @@ const InkjoinSupport = () => (
           <p className="case-study-eyebrow">Inkjoin / Support</p>
           <h1 className="tui-page-title mt-3 text-2xl font-bold leading-tight text-fg sm:text-4xl">A little help with Inkjoin.</h1>
           <p className="mt-4 max-w-3xl text-sm leading-7 text-muted sm:text-base">
-            Fill squares to draw one connected shape. These notes explain the rules and answer a few common questions.
+            If you’re getting stuck, try the first few chapters. They introduce one rule at a time.
           </p>
         </header>
 

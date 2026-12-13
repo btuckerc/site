@@ -6,7 +6,7 @@ Canonical: https://btuckerc.dev/projects/s3-amoled
 
 ## What happens when you hand Pokémon to an AI?
 
-Back in 2017, I wrote a college post about OpenAI's bot learning to play Dota. Now I'm building a pocket companion that lets me play Pokémon Emerald and hand off goals to an AI. It's a totally different setup, but it keeps pulling me back to the same question: how does a computer turn what it knows about a game into actions it can actually pull off?
+In 2017 I wrote a post for a class at Davidson about OpenAI’s Dota bot. Now I’m working on a little handheld that plays Pokémon Emerald. I wanted to see how much of a battle I could hand off to an AI and still be able to take over whenever I felt like it.
 
 - [read my 2017 post on AI and Dota](https://tuckercraig.com/DIG101/the-future-of-ai-is-openai/)
 
@@ -14,9 +14,9 @@ Prototype · Waveshare ESP32-S3 touch AMOLED
 
 ## I asked it to win a battle
 
-I picked Mudkip, then asked Luna to beat the Zigzagoon. From there, the local battle controller took over. The replay below shows the whole loop, from my request through the fight to the result.
+I picked Mudkip and asked Luna to beat the Zigzagoon. The battle controller on the handheld did the rest.
 
-You can also play normally and grab control back with the device buttons whenever you want. The handoff lives right inside the game instead of in some separate demo you can only watch.
+I can go right back to playing with the buttons.
 
 - 1. My request
 - 2. The battle
@@ -24,17 +24,17 @@ You can also play normally and grab control back with the device buttons wheneve
 
 Defeat the Zigzagoon
 
-Desktop UI replay of a real Luna request and battle (actual model wait time left in). [download GIF](https://btuckerc.dev/media/s3-amoled/pokemon-agent-battle.gif)
+I left in the time it took Luna to answer. [download GIF](https://btuckerc.dev/media/s3-amoled/pokemon-agent-battle.gif)
 
 about this capture
 
-The battle and Luna's response are real, replayed on a computer using the device's actual UI. It's not a camera recording of the hardware or a live mic recording.
+I replayed the request, Luna’s response, and the battle on a computer using the handheld’s interface. The clip is a screen capture, with no live mic input.
 
 ## What does the AI actually control?
 
-Pokémon Emerald runs directly on the handheld, while speech transcription and model calls go out over Wi-Fi. The AI gets a structured summary of what's happening in the game, and local code on the device handles the actual movement and battle buttons.
+The handheld runs Emerald. It sends a summary of the game over Wi-Fi, and the model picks from the actions the device supports. The code on the handheld figures out which buttons to press.
 
-The model isn't running locally on the chip, and asking it for a goal doesn't guarantee it will finish every time.
+Speech transcription also uses Wi-Fi. The model can ask the device to try something, but it can still lose a battle.
 
 ### On the device
 
@@ -48,21 +48,19 @@ Game state → agent Supported actions → local controllers → game
 
 Game state goes out over Wi-Fi. Local controllers handle the actual inputs.
 
-## Getting there is part of the goal
+## Which way across Route 102?
 
-Walking from one town to the next sounds easy until there's a trainer looking right at the path and tall grass in the way.
+Sometimes I’d rather walk a few extra steps than fight another wild Pokémon.
 
-I can ask for fewer steps, less tall grass, or a route that dodges trainers, and those don't always line up. The pathfinder can cut down on grass tiles first and break ties by distance, or skip trainer sightlines altogether.
-
-Try switching the task below. The map is Route 102 from Pokémon Emerald. The overlay just shows how those tradeoffs change the route, not a live recording of Luna playing.
+Try changing the route below. You can prioritize fewer steps, less grass, or staying out of a trainer’s line of sight. The map shows the pathfinder’s plan.
 
 Interactive Route 102 map loads as you scroll here.
 
 ## Did it actually catch anything?
 
-Before the controller reports a catch, it has to show up in the actual game state. Once the game settles, it diffs your party and PC storage boxes against how they looked before, looking for one new Pokémon that wasn't there earlier.
+Say I already have a Zigzagoon in storage. How do I know I caught another one?
 
-Just checking the species name wouldn't cut it. If you already had a Zigzagoon sitting in storage, seeing a Zigzagoon afterward wouldn't prove this attempt was the one that caught it.
+I save a copy of my party and PC boxes before the battle. Once the game settles, I compare the two sets. There should be exactly one new Pokémon.
 
 ### Before
 
@@ -84,9 +82,7 @@ Example state diff, not a recording of an actual catch.
 
 ## Sometimes I just want to ask a question
 
-Asking 'Who's in my party?' is a different kind of request from 'Win this battle.' To answer a question, the app just reads the current party state without sending any movement or battle inputs.
-
-Keeping read-only questions separate from actions that change the game keeps things predictable.
+If I ask “Who’s in my party?” I don’t want the game to move at all. The handheld can read the answer straight out of memory without pressing a button.
 
 ### "Who's in my party?"
 
@@ -100,11 +96,11 @@ Hands off to the local controllers.
 
 Actually changes the game.
 
-## The other game starts when you move it
+## How should Grain feel?
 
-Grain is a tiny motion game on the same handheld. You tilt the device to steer a little fleck around a rounded play area. Because the fleck is only seven pixels wide, tiny tweaks to how it moves make a big difference in how it feels.
+In Grain, you tilt the handheld to roll a seven-pixel fleck around. At that size even a small change in how it bounces is pretty noticeable.
 
-The motion simulation ticks at 240 Hz under the hood. That's the internal physics rate, separate from how fast the screen refreshes.
+The game updates the physics 240 times a second. The display refreshes separately.
 
 Grain
 
@@ -112,7 +108,7 @@ Bounce off, then on (with simulated taps and tilt). [download GIF](https://btuck
 
 about this capture
 
-This demo runs the device's real settings screen and game code on a computer. Each run starts from the same spot with the same simulated tilt, first with bounce off and then on. The bubble pop and score change come straight from the game.
+I ran the game and its settings screen on a computer. Both runs start in the same spot with the same simulated tilt. The only setting I changed was bounce.
 
 Look closer at the play area
 
@@ -122,9 +118,9 @@ Zoomed-in still from the same desktop capture. Scroll around to inspect the pixe
 
 ## Where does it go when it hits a corner?
 
-The screen has rounded corners, but the image buffer underneath is still a rectangle. That leaves a small problem: the game can draw into corners you can't actually see.
+The screen has rounded corners. The rectangle I’m drawing into doesn’t. If I let the fleck go all the way into a corner, I can lose sight of it.
 
-Grain uses a rounded collision tray to keep the fleck inside the visible screen. The drawing area and the collision boundary have to agree, or the fleck can slide right into a clipped corner and vanish.
+I rounded the edges of the play area to match the screen. Try moving the fleck into the corner and turning off the collision boundary.
 
 Explore the layers Framebuffer Visible screen Collision boundary Move toward the corner
 

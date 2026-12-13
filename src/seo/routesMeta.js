@@ -67,30 +67,30 @@ export const ROUTES_META = [
     imageAlt: 'Tucker Craig, software engineer. Building my own tools with coding agents.',
     type: 'website',
     schemaType: 'ProfilePage',
-    updated: '2026-11-27',
+    updated: '2026-12-13',
     llmsSection: 'Core Pages',
     llmsSummary:
-      'Engineering portfolio homepage highlighting flagship macOS, Windows, iOS, and ESP32-S3 hardware projects plus winstream vs OBS benchmarks.',
+      'Apps Tucker uses every day, how he works with Astra and Neon, and how winstream compares with OBS.',
   },
   {
     route: '/workflow',
     mdPath: '/workflow.md',
     title: 'How I build with AI — Tucker Craig',
     description:
-      'How Tucker Craig splits work across Gemini 4 Neon, Claude Opus 5.5, GPT-6.2 Sol, local Qwen 3.8, and a five-model blind council to build and test his own apps.',
+      'How Tucker Craig builds apps with GPT-6.3 Astra, optimizes them with Gemini 4 Neon, and uses a council for independent reviews.',
     image: `${SITE_URL}/og/workflow.jpg`,
     imageAlt: 'Tucker Craig, workflow: how I build with AI.',
     type: 'article',
     schemaType: 'TechArticle',
     datePublished: '2026-09-12',
-    updated: '2026-11-26',
+    updated: '2026-12-13',
     breadcrumbs: [
       { label: 'Home', route: '/' },
       { label: 'Workflow', route: '/workflow' },
     ],
     llmsSection: 'Core Pages',
     llmsSummary:
-      'Technical essay on multi-model director/worker coding-agent orchestration, isolated Git worktrees, blind five-model council reviews, and real-target verification.',
+      'How Tucker builds with Astra, optimizes with Neon, and checks what the council finds.',
   },
   {
     route: '/about',
@@ -121,21 +121,21 @@ export const ROUTES_META = [
     imageAlt: 'Tucker Craig, projects: angl browser, winstream, Herdwick, Inkjoin, Pace Bar, and more.',
     type: 'website',
     schemaType: 'CollectionPage',
-    updated: '2026-12-06',
+    updated: '2026-12-13',
     breadcrumbs: [
       { label: 'Home', route: '/' },
       { label: 'Projects', route: '/projects' },
     ],
     llmsSection: 'Core Pages',
     llmsSummary:
-      'Complete reviewed catalog of software, systems, iOS, macOS, Windows, and music/hardware projects (open-source repos and local builds).',
+      'Tucker’s apps, hardware, and music projects, with links to downloads and source code where available.',
   },
   {
     route: '/projects/glasswork',
     mdPath: '/projects/glasswork.md',
     title: 'Glasswork: Ray-Traced Full-Frame Lens Emulation on iPhone — Tucker Craig',
     description:
-      'Glasswork is a private iPhone app by Tucker Craig that re-renders photos as if shot on real full-frame lenses using Depth Pro 2 depth maps, ray-traced point-spread functions, and layered Metal rendering.',
+      'Compare the same iPhone photo through four simulated lenses. Tucker Craig explains how he built Glasswork with Depth Pro 2, ray tracing, and Metal.',
     image: `${SITE_URL}/media/glasswork/planar-50-layout.png`,
     imageWidth: 1000,
     imageHeight: 560,
@@ -143,7 +143,7 @@ export const ROUTES_META = [
     type: 'article',
     schemaType: 'TechArticle',
     datePublished: '2026-12-06',
-    updated: '2026-12-06',
+    updated: '2026-12-13',
     breadcrumbs: [
       { label: 'Home', route: '/' },
       { label: 'Projects', route: '/projects' },
@@ -172,7 +172,7 @@ export const ROUTES_META = [
     type: 'article',
     schemaType: 'TechArticle',
     datePublished: '2026-09-12',
-    updated: '2026-11-27',
+    updated: '2026-12-13',
     breadcrumbs: [
       { label: 'Home', route: '/' },
       { label: 'Projects', route: '/projects' },
@@ -183,7 +183,7 @@ export const ROUTES_META = [
       operatingSystem: 'ESP32-S3 / Arduino',
       applicationCategory: 'GameApplication',
       description:
-        'Open-source-minded firmware and pocket companion prototype running Pokémon Emerald with AI goal handoffs and motion-controlled Grain.',
+        'A handheld prototype running Pokémon Emerald and Grain, a game controlled by tilting the device.',
     },
     llmsSection: 'Case Studies',
     llmsSummary:
@@ -200,7 +200,7 @@ export const ROUTES_META = [
     type: 'article',
     schemaType: 'TechArticle',
     datePublished: '2026-09-12',
-    updated: '2026-11-27',
+    updated: '2026-12-13',
     breadcrumbs: [
       { label: 'Home', route: '/' },
       { label: 'omalo', route: '/projects/omalo' },
@@ -293,7 +293,7 @@ export const ROUTES_META = [
     imageAlt: 'Herdwick support: coding agents on your phone.',
     type: 'website',
     schemaType: 'WebPage',
-    updated: '2026-09-30',
+    updated: '2026-12-13',
     breadcrumbs: [
       { label: 'Home', route: '/' },
       { label: 'Herdwick Support', route: '/herdwick/support' },
@@ -346,7 +346,7 @@ export const ROUTES_META = [
     imageAlt: 'Inkjoin support.',
     type: 'website',
     schemaType: 'WebPage',
-    updated: '2026-10-06',
+    updated: '2026-12-13',
     breadcrumbs: [
       { label: 'Home', route: '/' },
       { label: 'Inkjoin Support', route: '/inkjoin/support' },

@@ -6,14 +6,13 @@ Canonical: https://btuckerc.dev/inkjoin/support
 
 ## A little help with Inkjoin.
 
-Fill squares to draw one connected shape. These notes explain the rules and answer a few common questions.
+If you’re getting stuck, try the first few chapters. They introduce one rule at a time.
 
 ## How to play
 
 - Fill squares to make one connected shape, joined side to side.
-- A number counts filled squares in the eight squares around it, split into separate groups. For example, "3 1" means a group of three and a group of one.
+- Look at the eight squares around a clue. If it says “3 1”, fill three consecutive squares around the clue and one more on its own. Leave a gap between the two groups.
 - You can't have a solid 2x2 block of filled squares.
-- The early chapters walk through each rule one at a time.
 
 ## Common questions
 

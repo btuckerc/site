@@ -15,7 +15,7 @@ export const COMPARISON_OPTIONS = [
     title: 'Zeiss Planar 50mm f/1.4',
     base: '/media/glasswork/planar-50-f1.4',
     kind: 'lens',
-    note: 'Wide open at f/1.4, focused on the lamp post at 2.2 m. The foliage and stone facade fall into soft blur behind the sharp metal post.',
+    note: 'At f/1.4, look at where the leaves meet the edge of the lamp post.',
     alt: 'Glasswork render of the Bari street lamp through a ray-traced Zeiss Planar 50mm at f/1.4, keeping the lamp post sharp at 2.2 m while softening the foliage and stone facade behind it.',
   },
   {
@@ -26,7 +26,7 @@ export const COMPARISON_OPTIONS = [
     title: 'Zeiss Planar 50mm f/4',
     base: '/media/glasswork/planar-50-f4',
     kind: 'lens',
-    note: 'Same Zeiss Planar 50mm stopped down to f/4. A smaller aperture keeps more of the tree leaves and facade detail readable.',
+    note: 'Same lens at f/4. You can make out more of the leaves and the stonework behind them.',
     alt: 'Glasswork render of the Bari street lamp through a ray-traced Zeiss Planar 50mm stopped down to f/4, showing deeper depth of field with milder blur on the foliage and building facade.',
   },
   {
@@ -37,7 +37,7 @@ export const COMPARISON_OPTIONS = [
     title: 'Leica Summilux 35mm f/1.4 ASPH',
     base: '/media/glasswork/summilux-35-f1.4',
     kind: 'lens',
-    note: 'Leica Summilux 35mm f/1.4 ASPH. A wider focal length gives gentler background blur at f/1.4 than the 50mm or 85mm lenses.',
+    note: 'At 35mm, more of the background stays in focus than with the 50mm or 85mm at f/1.4.',
     alt: 'Glasswork render of the Bari street lamp through a ray-traced Leica Summilux 35mm f/1.4 ASPH, with gentler background blur than the longer focal lengths while keeping the lamp post sharp.',
   },
   {
@@ -48,7 +48,7 @@ export const COMPARISON_OPTIONS = [
     title: 'Nikon 85mm f/1.4D',
     base: '/media/glasswork/nikkor-85-f1.4',
     kind: 'lens',
-    note: 'Nikon 85mm f/1.4D. The longest focal length in the set produces the heaviest blur across the tree and building wall behind the lamp post.',
+    note: 'The 85mm blurs the tree and building the most.',
     alt: 'Glasswork render of the Bari street lamp through a ray-traced Nikon 85mm f/1.4D, producing the strongest background blur across the tree and stone facade behind the sharp lamp post.',
   },
   {
@@ -59,7 +59,7 @@ export const COMPARISON_OPTIONS = [
     title: 'Zeiss Biotar 58mm f/2',
     base: '/media/glasswork/biotar-58-f2',
     kind: 'lens',
-    note: 'Zeiss Biotar 58mm f/2, ancestor of the swirly Helios 44, traced directly from its published optical table.',
+    note: 'I used the published optical design of the Biotar, the predecessor to the Helios 44.',
     alt: 'Glasswork render of the Bari street lamp through a ray-traced Zeiss Biotar 58mm f/2, keeping the lamp post sharp with distinct off-axis blur toward the edges.',
   },
   {
@@ -70,7 +70,7 @@ export const COMPARISON_OPTIONS = [
     title: 'Apple Depth Pro 2 (B model)',
     base: '/media/glasswork/depth',
     kind: 'depth',
-    note: 'Metric distance estimated on-device from the single photo: bright green marks the lamp post at 2.2 m, blue marks the foliage and wall behind it, and dark tones mark the sky.',
+    note: 'The green lamp is about 2.2 meters away. The tree and wall are blue, and the sky is almost black.',
     alt: 'Colorized Depth Pro 2 metric depth map of the Bari street lamp photo: the close lamp post stands out in bright green, the tree and facade behind it appear in blue, and the night sky is dark.',
   },
 ]

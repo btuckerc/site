@@ -229,7 +229,7 @@ const Projects = () => {
             <div className="tui-panel px-5 py-10 text-center mb-12 font-mono tui-enter">
               <div className="text-muted">
                 <div className="text-sm">No projects found for &quot;{deferredSearchQuery}&quot;.</div>
-                <div className="mt-2 text-xs">Try fewer words or a different stack.</div>
+                <div className="mt-2 text-xs">Try a project name, language, or platform.</div>
                 {searchQuery && (
                   <div className="mt-5 flex justify-center">
                     <button

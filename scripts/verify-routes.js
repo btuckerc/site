@@ -152,12 +152,10 @@ try {
       failed++
     }
     if (
-      meta.route === '/workflow' &&
-      !['GPT-6.2 Sol', 'Claude Opus 5.5', 'Claude Fable', 'GPT-6.2 Astra', 'Gemini 4 Neon'].every((seat) =>
-        mdText.includes(seat)
-      )
+      (meta.route === '/' || meta.route === '/workflow') &&
+      !['GPT-6.3 Astra', 'Gemini 4 Neon'].every((model) => mdText.includes(model))
     ) {
-      console.error('✗ /workflow.md missing one or more council seat descriptions')
+      console.error(`✗ ${meta.mdPath} missing the current model stack`)
       failed++
     }
   }

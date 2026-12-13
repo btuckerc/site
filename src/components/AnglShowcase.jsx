@@ -9,7 +9,7 @@ const FOOTPRINT_ROWS = [
 const MAX_MB = 427
 
 const ARCH_STATS = [
-  { value: '0', label: 'bundled engines' },
+  { value: 'WebKit', label: 'engine' },
   { value: '120 Hz', label: 'ProMotion on AC' },
   { value: 'macOS 15+', label: 'signed & notarized' },
 ]
@@ -31,7 +31,7 @@ export default function AnglShowcase() {
   return (
     <figure className="angl-showcase">
       <figcaption className="sr-only">
-        angl browser memory footprint (227 MB vs Safari 287 MB and Search.app 427 MB on Wikipedia), shared WebKit and ephemeral filter-compiler architecture, no-URL-bar tree-tab window layout, and built-in zero-extension capabilities.
+        How much memory angl uses on Wikipedia, how it updates the ad blocker, and what comes built in.
       </figcaption>
 
       <div className="angl-grid">
@@ -77,36 +77,36 @@ export default function AnglShowcase() {
         {/* 2. Why RAM stays low: shared OS WebKit + ephemeral angl --lists helper */}
         <div className="angl-panel">
           <div className="angl-panel-head">
-            <span className="angl-kicker">why it stays light</span>
-            <span className="angl-meta">no Electron · no bundled engine</span>
+            <span className="angl-kicker">updating the ad blocker</span>
+            <span className="angl-meta">WebKit on macOS</span>
           </div>
 
           <div className="angl-arch" role="group" aria-label="angl browser process architecture">
             <div className="angl-arch-box angl-arch-main">
               <div className="angl-arch-box-top">
-                <span className="angl-arch-tag">persistent browser</span>
-                <span className="angl-arch-size">few MB shell</span>
+                <span className="angl-arch-tag">main process</span>
+                <span className="angl-arch-size">angl browser</span>
               </div>
-              <p className="angl-arch-title">Swift 6 / AppKit shell</p>
+              <p className="angl-arch-title">Swift 6 and AppKit</p>
               <div className="angl-arch-parts">
-                <span>System WKWebView (shared w/ macOS)</span>
-                <span>In-process Rust Bitwarden SDK</span>
+                <span>WKWebView for web pages</span>
+                <span>Bitwarden SDK for passwords</span>
               </div>
             </div>
 
             <div className="angl-arch-stem" aria-hidden="true">
               <span className="angl-arch-arrow" />
-              <span className="angl-arch-stem-label">spawns angl --lists on list updates</span>
+              <span className="angl-arch-stem-label">runs angl --lists when filters change</span>
             </div>
 
             <div className="angl-arch-box angl-arch-helper">
               <div className="angl-arch-box-top">
-                <span className="angl-arch-tag">short-lived child process</span>
-                <span className="angl-arch-size">exits &amp; frees RAM</span>
+                <span className="angl-arch-tag">helper process</span>
+                <span className="angl-arch-size">quits when done</span>
               </div>
               <p className="angl-arch-title">AdGuard rule compiler</p>
               <p className="angl-arch-desc">
-                Compiles filter lists into WebKit content rules out of process so compile spikes never stay in browser memory.
+                The helper converts the filter lists into rules WebKit can use. When it quits, macOS gets that memory back.
               </p>
             </div>
           </div>
@@ -115,7 +115,7 @@ export default function AnglShowcase() {
         {/* 3. Distinctive UI wireframe: no URL bar, Spaces + tree tabs, floating palette */}
         <div className="angl-panel">
           <div className="angl-panel-head">
-            <span className="angl-kicker">distinct layout</span>
+            <span className="angl-kicker">tabs and shortcuts</span>
             <span className="angl-meta">no URL bar by default</span>
           </div>
 
@@ -151,11 +151,11 @@ export default function AnglShowcase() {
           </div>
         </div>
 
-        {/* 4. Zero extensions + plain-file live-reloaded config */}
+        {/* 4. Zero extensions + plain-file settings reload on save */}
         <div className="angl-panel">
           <div className="angl-panel-head">
-            <span className="angl-kicker">built in · zero extensions</span>
-            <span className="angl-meta">live-reloaded config</span>
+            <span className="angl-kicker">built in</span>
+            <span className="angl-meta">settings reload on save</span>
           </div>
 
           <div className="angl-config-strip">

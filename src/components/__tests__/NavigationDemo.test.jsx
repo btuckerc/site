@@ -55,7 +55,7 @@ describe('Route 102 illustrative routing', () => {
 describe('word-by-word editorial JSON', () => {
   it('unfolds words without changing punctuation or structural arrays', () => {
     expect(unfoldWords({ paragraphs: [['Hard', 'to', 'explain.'], ['Let’s', 'try.']] })).toEqual({ paragraphs: ['Hard to explain.', 'Let’s try.'] })
-    expect(story.sections.find(s => s.id === 'navigation').title).toBe('03 / Getting there is part of the goal')
+    expect(story.sections.find(s => s.id === 'navigation').title).toBe('03 / Which way across Route 102?')
     expect(story.sections.every(s => s.paragraphs.every(p => typeof p === 'string'))).toBe(true)
   })
 })
