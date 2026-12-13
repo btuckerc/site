@@ -6,7 +6,7 @@ Canonical: https://btuckerc.dev/projects
 
 ## Glasswork (2026)
 
-What would the same iPhone photo look like through a 50mm Zeiss lens? I made Glasswork so I could try it.
+I’m using ray tracing to simulate four different full-frame lenses on photos I’ve taken with my iPhone.
 
 I use Depth Pro 2 to estimate how far away everything is, then trace light through published lens designs to figure out what should be out of focus. It’s a private TestFlight build for iPhone 17 Pro on iOS 26. The model weights are for research only, so I’m keeping it off the App Store.
 
@@ -20,7 +20,7 @@ I use Depth Pro 2 to estimate how far away everything is, then trace light throu
 
 ## angl browser (2026)
 
-I like having all my tabs on the left. I also like being able to hide the whole sidebar with ⌘S and bring it back just by moving my mouse over there.
+I wanted the lightest possible browser that still had all the features I like.
 
 Each Space has its own tree of tabs. I can give two Spaces separate Containers if I want to be signed into the same site with different accounts. The download is signed and notarized for Apple Silicon Macs running macOS 15 or later.
 

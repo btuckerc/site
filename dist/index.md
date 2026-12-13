@@ -10,7 +10,7 @@ Software Engineer
 
 I keep making my own versions of things I use every day.
 
-I wanted to pick and choose the parts I liked from a few different browsers, so I made my own. I’ve done the same thing with voice-to-text and streaming. I like Omarchy’s idea that [we can fix everything](https://wecanfixeverything.com).
+That includes my browser, the app I use to dictate prompts, and the software I use to stream on Windows. I like Omarchy’s idea that [we can fix everything](https://wecanfixeverything.com).
 
 I also sang a cappella in [The Nuances](https://open.spotify.com/track/5CV2w2PIbKouRr2jNKjJIR) at Davidson.
 
@@ -42,11 +42,11 @@ If I move my mouse down the sidebar, are we taking a screenshot of every tab I p
 
 angl browser
 
-## My take on a Mac browser
+## A lightweight browser for Mac
 
 macOS · WebKit
 
-I like having all my tabs on the left. I also like being able to hide the whole sidebar with ⌘S and bring it back just by moving my mouse over there.
+I wanted the lightest possible browser that still had all the features I like.
 
 angl browser walkthrough
 

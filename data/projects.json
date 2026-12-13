@@ -8,7 +8,7 @@
     "source": "GitHub public",
     "activity": "active",
     "visibility": "public",
-    "blurb": "What would the same iPhone photo look like through a 50mm Zeiss lens? I made Glasswork so I could try it.",
+    "blurb": "I’m using ray tracing to simulate four different full-frame lenses on photos I’ve taken with my iPhone.",
     "tags": [
       "iOS",
       "Metal",
@@ -43,7 +43,7 @@
     "source": "GitHub public",
     "activity": "active",
     "visibility": "public",
-    "blurb": "I like having all my tabs on the left. I also like being able to hide the whole sidebar with ⌘S and bring it back just by moving my mouse over there.",
+    "blurb": "I wanted the lightest possible browser that still had all the features I like.",
     "tags": [
       "macOS",
       "Browser",

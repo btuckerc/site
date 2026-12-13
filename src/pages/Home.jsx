@@ -34,7 +34,7 @@ const Home = () => {
             </p>
 
             <p className="home-masthead-note">
-              I wanted to pick and choose the parts I liked from a few different browsers, so I made my own. I’ve done the same thing with voice-to-text and streaming. I like Omarchy’s idea that{' '}
+              That includes my browser, the app I use to dictate prompts, and the software I use to stream on Windows. I like Omarchy’s idea that{' '}
               <a
                 href="https://wecanfixeverything.com"
                 className="text-accent underline underline-offset-4"
@@ -88,7 +88,7 @@ const Home = () => {
                 <img src="/media/angl-browser/icon.png" alt="" width="128" height="128" loading="lazy" decoding="async" className="home-app-icon home-app-icon-large" />
                 <div>
                   <p className="home-kicker">angl browser</p>
-                  <h2 id="angl-title" className="mt-1 font-mono text-xl font-bold text-fg sm:text-2xl leading-tight">My take on a Mac browser</h2>
+                  <h2 id="angl-title" className="mt-1 font-mono text-xl font-bold text-fg sm:text-2xl leading-tight">A lightweight browser for Mac</h2>
                 </div>
               </div>
               <span className="home-status font-mono text-xs text-muted"><span className="text-accent" aria-hidden="true">●</span> macOS · WebKit</span>
