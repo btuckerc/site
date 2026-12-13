@@ -94,25 +94,46 @@ const Home = () => {
             </div>
           </section>
 
-          <section className="home-support-card mt-6 p-5 sm:p-7" aria-labelledby="angl-title">
+          <section id="angl" className="home-support-card mt-6 p-5 sm:p-7" aria-labelledby="angl-title">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="home-app-heading min-w-0 flex-1 basis-72">
                 <img src="/media/angl-browser/icon.png" alt="" width="128" height="128" loading="lazy" decoding="async" className="home-app-icon home-app-icon-large" />
                 <div>
                   <p className="home-kicker">angl browser</p>
-                  <h2 id="angl-title" className="mt-1 font-mono text-xl font-bold text-fg sm:text-2xl leading-tight">A lighter macOS browser that still has features</h2>
+                  <h2 id="angl-title" className="mt-1 font-mono text-xl font-bold text-fg sm:text-2xl leading-tight">A keyboard-first browser for Mac</h2>
                 </div>
               </div>
               <span className="home-status font-mono text-xs text-muted"><span className="text-accent" aria-hidden="true">●</span> macOS · WebKit</span>
             </div>
             <p className="mt-3 text-pretty text-sm leading-6 text-muted sm:text-base sm:leading-7">{angl.blurb}</p>
-            <AnglShowcase />
+            <div className="mt-5">
+              <GameCapture
+                className="home-support-capture"
+                src={angl.media.video}
+                poster={angl.media.poster}
+                downloadSrc={angl.media.gif}
+                width={angl.media.width}
+                height={angl.media.height}
+                label="walkthrough"
+                title={angl.media.title}
+                alt={angl.media.alt}
+                caption={angl.media.caption}
+                captureNote={null}
+              />
+            </div>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a href={angl.links.download} className="tui-action tui-home-primary inline-flex items-center px-4 py-2 font-mono text-sm" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note">
                 download for mac
               </a>
               <a href={angl.links.github} className="tui-link-chip" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note">code</a>
             </div>
+            <details className="mt-5">
+              <summary className="tui-summary">
+                <span className="tui-disclosure" aria-hidden="true" />
+                Memory use and built-in features
+              </summary>
+              <AnglShowcase />
+            </details>
           </section>
 
           <section className="home-support-card mt-6 p-5 sm:p-7" aria-labelledby="winstream-title">

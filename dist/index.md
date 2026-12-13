@@ -161,11 +161,21 @@ If a seat still disagrees after counter-evidence, a fresh Opus session rules on 
 
 angl browser
 
-## A lighter macOS browser that still has features
+## A keyboard-first browser for Mac
 
 macOS · WebKit
 
-Everything I've ever liked in browsers, bundled into a macOS browser lighter than Safari that still has real features: tree tabs, Spaces with separate Containers, per-site controls, and plain config files.
+Open a link beneath its parent tab, search across Spaces with ⌘T, or put two pages side by side. Built with Swift, AppKit and the WebKit engine that ships with macOS.
+
+angl browser walkthrough
+
+Find a tab and open it in Split View. The guide and timetable are sample pages. [download GIF](https://btuckerc.dev/media/angl-browser/walkthrough.gif)
+
+- [download for mac](https://github.com/btuckerc/angl-browser/releases/latest)
+
+- [code](https://github.com/btuckerc/angl-browser)
+
+Memory use and built-in features
 
 angl browser memory footprint (227 MB vs Safari 287 MB and Search.app 427 MB on Wikipedia), shared WebKit and ephemeral filter-compiler architecture, no-URL-bar tree-tab window layout, and built-in zero-extension capabilities.
 
@@ -225,10 +235,6 @@ built in · zero extensions live-reloaded config
 - **Per-site**: JS, dark mode, volume, noJIT & Lockdown (⇧⌘I)
 
 - **Media**: Night audio compressor, instant fullscreen & YouTube stills
-
-- [download for mac](https://github.com/btuckerc/angl-browser/releases/latest)
-
-- [code](https://github.com/btuckerc/angl-browser)
 
 winstream · rust · windows
 

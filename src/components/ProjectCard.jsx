@@ -101,12 +101,12 @@ const ProjectCardComponent = ({ project, focusProps = {}, searchMeta = null, sea
               className={`project-capture${project.media.height > project.media.width ? ' project-capture-portrait' : ''}`}
               src={project.media.video}
               poster={project.media.poster}
-              downloadSrc={null}
+              downloadSrc={project.media.gif ?? null}
               width={project.media.width}
               height={project.media.height}
               label="preview"
               title={project.media.title}
-              toggleOnly={project.id === 'dictation'}
+              toggleOnly={project.id === 'dictation' || project.id === 'angl-browser'}
               alt={project.media.alt}
               caption={project.media.caption}
               captureNote={null}
