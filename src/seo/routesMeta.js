@@ -116,12 +116,12 @@ export const ROUTES_META = [
     mdPath: '/projects.md',
     title: 'Projects — Tucker Craig',
     description:
-      'Public software and hardware projects by Tucker Craig: Glasswork, angl browser, winstream, Herdwick, Inkjoin, Pace Bar, Dictation, CenterSeat, StreamApp, and more.',
+      'Public software and hardware projects by Tucker Craig: Spawn Park, Glasswork, angl browser, winstream, Herdwick, Inkjoin, Pace Bar, Dictation, CenterSeat, StreamApp, and more.',
     image: `${SITE_URL}/og/projects.jpg`,
     imageAlt: 'Tucker Craig, projects: angl browser, winstream, Herdwick, Inkjoin, Pace Bar, and more.',
     type: 'website',
     schemaType: 'CollectionPage',
-    updated: '2026-12-13',
+    updated: '2026-12-15',
     breadcrumbs: [
       { label: 'Home', route: '/' },
       { label: 'Projects', route: '/projects' },
@@ -129,6 +129,31 @@ export const ROUTES_META = [
     llmsSection: 'Core Pages',
     llmsSummary:
       'Tucker’s apps, hardware, and music projects, with links to downloads and source code where available.',
+  },
+  {
+    route: '/projects/spawn-park',
+    mdPath: '/projects/spawn-park.md',
+    title: 'Spawn Park — Multiplayer Browser Game and Build Report — Tucker Craig',
+    description: 'Play Spawn Park and explore the first 56 hours of development through interactive charts of maps, features, prompts, parallel coding agents and cost.',
+    image: SITE_URL + '/og/spawn-park.jpg',
+    imageAlt: 'Spawn Park build report by Tucker Craig. 56 hours on the clock, 178 hours of agent work.',
+    type: 'article',
+    schemaType: 'TechArticle',
+    datePublished: '2026-12-15',
+    updated: '2026-12-15',
+    breadcrumbs: [
+      { label: 'Home', route: '/' },
+      { label: 'Projects', route: '/projects' },
+      { label: 'Spawn Park', route: '/projects/spawn-park' },
+    ],
+    appInfo: {
+      name: 'Spawn Park',
+      operatingSystem: 'Web',
+      applicationCategory: 'GameApplication',
+      description: 'A multiplayer browser game with shared practice, board games, snowball fights and sledding.',
+    },
+    llmsSection: 'Case Studies',
+    llmsSummary: 'Play Spawn Park and explore how Tucker Craig built a multiplayer browser game with coding agents.',
   },
   {
     route: '/projects/glasswork',

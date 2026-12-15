@@ -31,6 +31,9 @@ https://:version.:project.pages.dev/*
 /projects.md
   Link: <https://btuckerc.dev/projects>; rel="canonical"
 
+/projects/spawn-park.md
+  Link: <https://btuckerc.dev/projects/spawn-park>; rel="canonical"
+
 /projects/glasswork.md
   Link: <https://btuckerc.dev/projects/glasswork>; rel="canonical"
 

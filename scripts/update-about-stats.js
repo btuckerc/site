@@ -13,11 +13,11 @@ for (const key of allowed) {
 const projects = JSON.parse(readFileSync(new URL('../data/projects.json', import.meta.url), 'utf8'))
 // "GitHub public" records link to a public repository. "local" records describe
 // unpublished work by name, blurb and stack only; "SoundCloud" records link
-// published music. Neither may link a repository.
+// published music. Website records link to live projects. Only GitHub records may link a repository.
 const isReviewedRecord = project =>
   project.visibility === 'public' &&
   !Object.hasOwn(project, 'verified') &&
-  (project.source === 'GitHub public' || (['local', 'SoundCloud'].includes(project.source) && !project.links?.github))
+  (project.source === 'GitHub public' || (['local', 'SoundCloud', 'Website'].includes(project.source) && !project.links?.github))
 if (!projects.every(isReviewedRecord)) {
   throw new Error('Project data must contain reviewed records without raw verification notes; only "GitHub public" records may link a repository.')
 }

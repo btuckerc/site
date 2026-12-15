@@ -83,6 +83,18 @@ const cards = [
     hint: 'get in touch →'
   },
   {
+    slug: 'spawn-park',
+    path: '/projects/spawn-park',
+    eyebrow: 'Tucker Craig',
+    title: 'Spawn Park',
+    bracket: 'build report',
+    context: [
+      { text: '56 hours on the clock. 178 hours of agent work.', strong: true },
+      { text: 'How I built a multiplayer playground in the browser.' }
+    ],
+    hint: 'explore'
+  },
+  {
     slug: 's3-amoled',
     path: '/projects/s3-amoled',
     eyebrow: 'Tucker Craig',

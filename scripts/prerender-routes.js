@@ -27,6 +27,7 @@ const ROUTE_PAGE_ENTRIES = {
   '/workflow': 'src/pages/Workflow.jsx',
   '/about': 'src/pages/About.jsx',
   '/projects': 'src/pages/Projects.jsx',
+  '/projects/spawn-park': 'src/pages/SpawnPark.jsx',
   '/projects/glasswork': 'src/pages/Glasswork.jsx',
   '/projects/omalo': 'src/pages/Omalo.jsx',
   '/projects/s3-amoled': 'src/pages/S3Amoled.jsx',

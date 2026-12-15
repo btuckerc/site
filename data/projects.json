@@ -1,5 +1,23 @@
 [
   {
+    "id": "spawn-park",
+    "title": "Spawn Park",
+    "year": "2026",
+    "date": "2026-12-13",
+    "featured": 23,
+    "source": "Website",
+    "activity": "active",
+    "visibility": "public",
+    "blurb": "A multiplayer playground in your browser. Race down a mountain, play a board game or start a snowball fight.",
+    "tags": ["Web", "Game", "Multiplayer", "Coding agents"],
+    "links": {
+      "build report": "https://btuckerc.dev/projects/spawn-park",
+      "play": "https://spawnpark.com/"
+    },
+    "overview": "I started with a question about how responsive a multiplayer game could feel in a browser. I tracked the first 56 hours of development, from the first playable link to the details that took dozens of follow-ups.",
+    "stack": ["Rust", "WebAssembly", "WebGL", "WebTransport"]
+  },
+  {
     "id": "glasswork",
     "title": "Glasswork",
     "year": "2026",

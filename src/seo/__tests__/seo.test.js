@@ -47,8 +47,8 @@ describe('wantsMarkdown Accept negotiation (RFC 9110)', () => {
 })
 
 describe('Structured data entity graph', () => {
-  it('connects all 13 routes to the shared canonical Person @id and WebSite @id', () => {
-    expect(ROUTES_META).toHaveLength(13)
+  it('connects all 14 routes to the shared canonical Person @id and WebSite @id', () => {
+    expect(ROUTES_META).toHaveLength(14)
     for (const meta of ROUTES_META) {
       const data = buildStructuredData(meta.route)
       expect(data['@context']).toBe('https://schema.org')
@@ -104,7 +104,7 @@ describe('Cloudflare Pages config hygiene', () => {
     }
   })
 
-  it('defines a single Markdown Content-Type rule and canonical Link headers for all 13 .md routes', () => {
+  it('defines a single Markdown Content-Type rule and canonical Link headers for all 14 .md routes', () => {
     const headersFile = readFileSync(join(repoRoot, 'public', '_headers'), 'utf8')
     const mdContentTypeMatches = headersFile.match(/^\/.*\*\.md$/gm) || []
     expect(mdContentTypeMatches).toEqual(['/*.md'])

@@ -19,7 +19,7 @@ const StatusBar = () => {
 
   const pathname = location.pathname.replace(/\/+$/, '') || '/'
   const isOmaloSection = pathname === '/projects/omalo' || pathname === '/projects/s3-amoled'
-  const isProjectsSubpage = pathname === '/projects/glasswork'
+  const isProjectsSubpage = pathname === '/projects/glasswork' || pathname === '/projects/spawn-park'
 
   const updateOverflowHints = useCallback(() => {
     const nav = navRef.current

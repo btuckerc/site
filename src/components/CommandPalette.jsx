@@ -60,6 +60,14 @@ const CommandPalette = ({ isOpen, onClose, returnFocusRef = null }) => {
       keywords: ['projects', 'portfolio', 'work', 'code', 'repos']
     },
     {
+      id: 'spawn-park',
+      title: 'open Spawn Park',
+      description: 'multiplayer browser game and interactive build report',
+      action: () => navigate('/projects/spawn-park'),
+      focusTarget: '#main-content',
+      keywords: ['spawnpark', 'game', 'multiplayer', 'agents', 'report']
+    },
+    {
       id: 'glasswork',
       title: 'open glasswork',
       description: 'full-frame lens emulation on iPhone',

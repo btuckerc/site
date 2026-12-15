@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, useDeferredValue } from 'react'
-import { useLocation } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import Breadcrumb from '../components/Breadcrumb'
 import ProjectCard from '../components/ProjectCard'
 import { useRovingFocus } from '../hooks/useRovingFocus.jsx'
@@ -139,10 +139,11 @@ const Projects = () => {
         <div className="tui-rail">
           <Breadcrumb items={[{ label: 'home', to: '/' }, { label: 'projects' }]} />
 
-          <header className="mb-6">
+          <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <h1 className="tui-page-title text-3xl font-bold leading-tight text-fg sm:text-4xl">
               Projects
             </h1>
+            <Link className="tui-link-chip" to="/projects/spawn-park">Spawn Park build report</Link>
           </header>
 
           <search className="tui-control-panel mb-6 block p-3.5 font-mono" aria-label="Projects">

@@ -1,8 +1,17 @@
 # Projects — Tucker Craig
 
-> Complete reviewed catalog of 30 software, systems, iOS, macOS, Windows, and hardware projects by Tucker Craig.
+> Complete reviewed catalog of 31 software, systems, iOS, macOS, Windows, and hardware projects by Tucker Craig.
 
 Canonical: https://btuckerc.dev/projects
+
+## Spawn Park (2026)
+
+A multiplayer playground in your browser. Race down a mountain, play a board game or start a snowball fight.
+
+I started with a question about how responsive a multiplayer game could feel in a browser. I tracked the first 56 hours of development, from the first playable link to the details that took dozens of follow-ups.
+
+- **Stack**: Rust, WebAssembly, WebGL, WebTransport
+- **Links**: [build report](https://btuckerc.dev/projects/spawn-park) · [play](https://spawnpark.com/)
 
 ## Glasswork (2026)
 
