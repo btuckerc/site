@@ -74,6 +74,8 @@ const AboutCard = () => (
       .
     </p>
     <nav aria-label="Explore Tucker's work" className="flex flex-wrap gap-3 mt-6">
+      <Link className="tui-link-chip" to="/projects/kinfolio">Kinfolio</Link>
+      <Link className="tui-link-chip" to="/projects/blood">Rust and Blood</Link>
       <Link className="tui-link-chip" to="/workflow">How I build</Link>
       <Link className="tui-link-chip" to="/projects">Projects</Link>
       <Link className="tui-link-chip" to="/contact">Say hello</Link>

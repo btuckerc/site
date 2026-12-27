@@ -31,6 +31,12 @@ https://:version.:project.pages.dev/*
 /projects.md
   Link: <https://btuckerc.dev/projects>; rel="canonical"
 
+/projects/kinfolio.md
+  Link: <https://btuckerc.dev/projects/kinfolio>; rel="canonical"
+
+/projects/blood.md
+  Link: <https://btuckerc.dev/projects/blood>; rel="canonical"
+
 /projects/spawn-park.md
   Link: <https://btuckerc.dev/projects/spawn-park>; rel="canonical"
 

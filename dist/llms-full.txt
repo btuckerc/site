@@ -11,7 +11,7 @@
 
 # Tucker Craig — Projects, Apps & AI Workflow (btuckerc.dev)
 
-> Software engineering portfolio of Tucker Craig: angl browser, winstream, Herdwick, Pace Bar, Dictation, Inkjoin, omalo, and how he builds with coding agents.
+> Tucker Craig’s software projects, including Kinfolio, angl browser and Dictation, with benchmarks from moving parts of his apps to Rust and Blood.
 
 Canonical: https://btuckerc.dev/
 
@@ -27,11 +27,33 @@ I also sang a cappella in [The Nuances](https://open.spotify.com/track/5CV2w2PIb
 
 - [more about me](https://btuckerc.dev/about)
 
+Kinfolio
+
+## A question in the family tree
+
+One faint word in a will could move a whole branch of Ada’s family tree. Compare the records in this fictional example.
+
+- [follow the records](https://btuckerc.dev/projects/kinfolio)
+
+Rust and Blood
+
+## One file, three languages
+
+- **Python**: 1,525 ms
+
+- **Rust**: 316 ms
+
+- **Blood**: 212 ms
+
+I gave each reader the same 200,001 lines of synthetic transcripts. Rust used the least memory.
+
+- [compare the runs](https://btuckerc.dev/projects/blood)
+
 current model stack
 
 ## How I use coding agents
 
-I use Astra 6.3 for pretty much everything. Once I have something working, I’ll have Neon take a pass and see if we can make it faster or use less memory.
+I build with Astra 6.3. Once it works, I ask Neon where I’m wasting time or memory.
 
 Example requests for angl browser
 
@@ -55,9 +77,9 @@ angl browser
 
 ## A lightweight browser for Mac
 
-macOS · WebKit
+Mac ZIP · 10.6 MB · v0.7.0
 
-I wanted the lightest possible browser that still had all the features I like.
+I wanted a browser where I could hide every toolbar, find a tab by typing a few letters and open two pages side by side.
 
 angl browser walkthrough
 
@@ -65,19 +87,23 @@ angl browser walkthrough
 
 - [download for mac](https://github.com/btuckerc/angl-browser/releases/latest)
 
+- [how I shrank the scripts](https://btuckerc.dev/projects/blood#packing)
+
 - [code](https://github.com/btuckerc/angl-browser)
 
-Memory use and built-in features
+Memory, file sizes and built-in features
 
 How much memory angl uses on Wikipedia, how it updates the ad blocker, and what comes built in.
 
-memory on wikipedia app + WebKit processes
+one Wikipedia page app + WebKit processes
 
-angl browser 227 MB ( −21% vs Safari )
+angl browser 227 MB (−21% vs Safari)
 
 Safari 287 MB
 
 Search.app 427 MB
+
+In an earlier Mac test, I opened Wikipedia’s WebKit article in each browser. On that page angl used 60 MB less memory than Safari.
 
 - **engine**: WebKit
 
@@ -103,14 +129,14 @@ The helper converts the filter lists into rules WebKit can use. When it quits, m
 
 tabs and shortcuts no URL bar by default
 
-1 2 isolated cookies & proxy
+1 2 separate Containers
 
 - WebKit
 - Content Rules
 - WKWebView
 - Release notes
 
-full-height page · no URL bar ⌘K palette / ⌘T tabs
+full-height page · no URL bar ⌘K commands / ⌘T search
 
 - > dark force site
 - > js off site
@@ -120,13 +146,17 @@ built in settings reload on save
 
 ~/.config/angl/ theme.json settings.json keys.json \<host\>.css
 
-- **Passwords**: Bitwarden Rust SDK + Touch ID passkeys & Apple Passwords
+- **Passwords**: Bitwarden logins and passkeys, plus the Apple Passwords picker
 
 - **Blocker**: AdGuard WebKit content rules + scriptlets
 
-- **Per-site**: JS, dark mode, volume, noJIT & Lockdown (⇧⌘I)
+- **Per-site**: JavaScript, dark mode, volume and Lockdown Mode
 
-- **Media**: Night audio compressor, instant fullscreen & YouTube stills
+- **Media**: Night audio, YouTube stills and custom Twitch emotes
+
+In development for Mac after 0.7.0
+
+I’m using Blood to pull an article out of a page so I can read it on its own or copy it as Markdown. I also used Blood to compress the AdGuard and Dark Reader scripts. Together they went from 946,227 to 163,402 bytes, an 83% saving on those two files.
 
 winstream · rust · windows
 
@@ -134,19 +164,19 @@ winstream · rust · windows
 
 Local build
 
-I wanted to see how much memory I could save streaming to Twitch on Windows. In my tests winstream used about a third as much as OBS. I ran the same test in both apps with my camera, audio, and chat overlay on.
+I built a Windows app for recording games and streaming to Twitch. In my 1080p60 recording test, the engine used about a third as much private memory as OBS. I recorded a synthetic game with desktop audio, a camera stand-in and a chat overlay.
 
 | Metric (1080p60 NVENC + overlays) | winstream | OBS 32.0.2 |
 | --- | --- | --- |
-| Private RAM (active / idle) | 262 MB / 67 MB | 788-931 MB |
-| VRAM footprint | 150 MB | 233-259 MB |
-| GPU-bound CPU overhead (1 core) | +13% | +37% (+25% no overlays) |
+| Private RAM while recording | 262 MB | 788–931 MB |
+| VRAM footprint | 150 MB | 233–259 MB |
+| GPU-bound CPU overhead (1 core) | +13% | +37% |
 | GPU-bound 1% / 0.1% low FPS | 205 / 201 fps | 201 / 185 fps |
 | Uncapped 1% / 0.1% low FPS | 802 / 748 fps | 680 / 621 fps |
 
-Average frame rates were within 1% of each other. The part I still want to improve is the occasional slow frame. With a 599 Hz cap, winstream’s 0.1% lows were 465–469 fps and OBS’s were 563–570 fps.
+Average frame rates were within 1%. At a 599 fps cap, the slowest frames told a different story. The 0.1% low was 392 fps in winstream and 563 in OBS with overlays. I got winstream up to 465–469 fps in a later test.
 
-Three 60-second synthetic runs on Windows 11 · Ryzen 9 9950X3D · RTX 4090 · H.264 at 6,000 kb/s · median audio offset −7.9 ms
+Three 60-second synthetic runs on Windows 11 · Ryzen 9 9950X3D · RTX 4090 · H.264 at 6,000 kb/s
 
 herdwick
 
@@ -164,7 +194,7 @@ dictation
 
 ## Voice typing for Mac
 
-I dictate a lot of what I send to my coding agents. I hold down a shortcut, talk, and let go. Dictation pastes what I said wherever I was typing.
+I hold a shortcut, say what I want my coding agents to do, then let go. Dictation types the prompt where I left the cursor.
 
 Recording overlay
 
@@ -212,9 +242,9 @@ Dark mode
 
 ![Seven Inkjoin iPhone screenshots: a partly filled puzzle, the home screen with today's puzzle, the chapter list, drawings from one chapter, the Drawings collection, practice difficulty levels, and a puzzle in dark mode.](https://btuckerc.dev/media/inkjoin/screenshots-iphone.webp)
 
-- [![Download Inkjoin on the App Store](https://btuckerc.dev/media/app-store-badge.svg)](https://apps.apple.com/app/id6819489546)
+- [![Download Inkjoin on the App Store](https://btuckerc.dev/media/app-store-badge.svg)](https://apps.apple.com/us/app/inkjoin-daily-logic-puzzles/id6819753465)
 
-- [code](https://github.com/btuckerc/inkjoin)
+- [how to play](https://btuckerc.dev/inkjoin/support)
 
 center-seat
 
@@ -345,7 +375,7 @@ What I found
 
 winstream used about a third of the memory OBS did.
 
-I ran the same synthetic game three times for a minute each, streaming at 1080p60 with NVENC and overlays on Windows 11. Average frame rates were within 1%.
+I ran the same synthetic game three times for a minute each, recording at 1080p60 with NVENC and overlays on Windows 11. Average frame rates were within 1%.
 
 Active private RAM (lower is better) winstream
 
@@ -371,7 +401,7 @@ OBS + overlays
 
 +37%
 
-OBS still did better with a 599 Hz cap. Its 0.1% lows were 563–570 fps, compared with 465–469 fps for winstream.
+At a 599 fps cap, OBS with overlays had a 0.1% low of 563 fps. I measured 392 fps in winstream and 465–469 fps in a later run.
 
 Starting point Memory use jumped whenever angl rebuilt the ad blocking rules.
 
@@ -521,13 +551,17 @@ Software Engineer
 
 Hello, world! I'm Tucker. A lot of what I build starts with something small that bugs me. I wanted a browser with the features I like and none of the usual bloat, so I built angl browser. I wanted to keep track of my AI usage, so I built Pace Bar. I didn't want to keep paying for voice-to-text, so I made my own. I wanted my coding agents with me away from my desk, so now they're on my phone. Even something to help me get the right movie seat. There's a bunch more on my [projects page](https://btuckerc.dev/projects). Feel free to check it out.
 
-Right now I'm building tools for myself across Mac, Windows, and iOS, plus writing firmware for a little Arduino handheld called [omalo](https://btuckerc.dev/projects/omalo). Most problems feel solvable lately if someone just decides to point their tokens at them.
+Lately I’ve been tracing my family tree in Kinfolio and timing parts of my apps in Rust and Blood. I also write firmware for a little handheld called [omalo](https://btuckerc.dev/projects/omalo).
 
 I stream builds on [Twitch](https://www.twitch.tv/itux) and share demos at [tuxmakes.dev](https://tuxmakes.dev/).
 
 I also sang a cappella in [The Nuances](https://open.spotify.com/track/5CV2w2PIbKouRr2jNKjJIR) at Davidson.
 
 My main site and older web archives live at [tuckercraig.com](https://tuckercraig.com/).
+
+- [Kinfolio](https://btuckerc.dev/projects/kinfolio)
+
+- [Rust and Blood](https://btuckerc.dev/projects/blood)
 
 - [How I build](https://btuckerc.dev/workflow)
 
@@ -539,9 +573,25 @@ My main site and older web archives live at [tuckercraig.com](https://tuckercrai
 
 # Projects — Tucker Craig
 
-> Complete reviewed catalog of 31 software, systems, iOS, macOS, Windows, and hardware projects by Tucker Craig.
+> Complete reviewed catalog of 34 software, systems, iOS, macOS, Windows, and hardware projects by Tucker Craig.
 
 Canonical: https://btuckerc.dev/projects
+
+## Kinfolio (2026)
+
+A family tree where I can follow each branch back to the records behind it.
+
+I built Kinfolio so my family could share stories, photos and questions. I use AI to find leads, then check the scans myself.
+
+- **Stack**: Rust, SQLite, Tesseract, HTML
+- **Links**: [how it works](https://btuckerc.dev/projects/kinfolio)
+
+## Rust and Blood (2026)
+
+I timed the same jobs in several languages and measured what they cost in memory and disk space.
+
+One transcript reader went from 1.53 seconds in Python to 316 milliseconds in Rust and 212 in Blood. The fastest version used more memory.
+- **Links**: [compare results](https://btuckerc.dev/projects/blood)
 
 ## Spawn Park (2026)
 
@@ -568,45 +618,44 @@ I use Depth Pro 2 to estimate how far away everything is, then trace light throu
 
 ## angl browser (2026)
 
-I wanted the lightest possible browser that still had all the features I like.
+I wanted a browser where I could hide every toolbar, find a tab by typing a few letters and open two pages side by side.
 
-Each Space has its own tree of tabs. I can give two Spaces separate Containers if I want to be signed into the same site with different accounts. The download is signed and notarized for Apple Silicon Macs running macOS 15 or later.
+I keep related tabs in a tree and use separate Containers to sign into the same site twice. The signed, notarized Mac download for angl 0.7.0 is a 10.6 MB ZIP for Apple Silicon on macOS 15 or later. The unsigned Windows 11 x64 beta comes as a 260 kB portable ZIP and uses Microsoft’s WebView2 runtime.
 
-- **Stack**: Swift, AppKit, WebKit, Rust
+- **Stack**: Swift, AppKit, WebKit, Rust, Blood, WebView2
 - **Highlights**:
-  - No URL bar by default, with floating tab switching and commands on Cmd+T and Cmd+K
-  - Tree tabs, Spaces with separate Containers, and live-reloaded JSON/CSS config
-  - Per-site JavaScript, content blocker, dark mode, and volume controls
-  - Bitwarden passkeys and login autofill via a Rust bridge, plus Apple Passwords
+  - ⌘T searches tabs, bookmarks, history and the archive. ⌘K opens commands.
+  - Site controls for JavaScript, ad blocking, dark mode and volume
+  - Bitwarden autofill and passkeys, plus the Apple Passwords picker
+  - In development for Mac, Reader and Copy Page as Markdown use sandboxed Blood tools. Packing the AdGuard and Dark Reader scripts with Blood cut their combined size from 946,227 to 163,402 bytes.
 - **Links**: [github](https://github.com/btuckerc/angl-browser) · [download](https://github.com/btuckerc/angl-browser/releases/latest)
 
 ## winstream (2026)
 
-I wanted to see how much memory I could save streaming to Twitch on Windows. In my tests winstream used about a third as much as OBS.
+I built a Windows app for recording games and streaming to Twitch. In my 1080p60 recording test, the engine used about a third as much private memory as OBS.
 
-I wrote this in Rust after building StreamApp for Mac. It records and streams on Windows 11 using Windows Graphics Capture, Direct3D 11 and NVIDIA NVENC. I compared it with OBS 32.0.2 at 1080p60 on a 9950X3D and RTX 4090. OBS still had better 0.1% lows with a 599 Hz cap. I haven’t put the code on GitHub yet.
+After building StreamApp for Mac, I wrote a Windows 11 version in Rust. I compared it with OBS 32.0.2 on a 9950X3D and RTX 4090 using a simulated game, a camera placeholder, chat and desktop audio. Average frame rates were within 1%, though OBS handled the slowest frames better at the 599 fps cap. I haven’t released winstream publicly.
 
 - **Stack**: Rust, Direct3D 11, WGC, NVENC, WASAPI
 - **Highlights**:
-  - ~262 MB active RAM (67 MB idle) and 150 MB VRAM vs. OBS's 788-931 MB RAM and 233-259 MB VRAM
-  - GPU-bound load: +13% single-core CPU and 205/201 fps (1%/0.1% low) vs. OBS + overlays at +37% CPU and 201/185 fps
-  - Uncapped load: 802/748 fps (1%/0.1% low) vs. OBS + overlays at 680/621 fps
-  - Per-app audio capture, RNNoise mic cleanup, -14 LUFS loudness leveling, and a separate VOD track
-  - TOML scenes with cut/morph/wipe transitions, camera low-light shadow lift and denoise, and Twitch chat/alert overlays
+  - In November’s recording test, winstream used 262 MB of private memory against 788–931 MB for OBS, a saving of 526–669 MB. Video memory was 150 MB against 233–259 MB.
+  - Per-app audio, RNNoise microphone cleanup, loudness leveling and a separate VOD track
+  - Camera denoising, scene transitions and Twitch chat and alert overlays
+  - In a December test, decoding 480 frames of generated stereo audio took 0.23 µs per buffer, down from 2.30 µs.
 
 ## Inkjoin (2026)
 
 Use the numbers to figure out which squares to fill in. All the ink has to connect, and you can’t fill in an entire 2×2 square. When you’re done, you get a drawing.
 
-Each puzzle has one solution. If you get stuck, you can ask for a hint as many times as you want. I kept the daily drawings covered so you can look through the collection without spoiling a puzzle. Requires iOS 26.
+Each daily puzzle earns a postmark. Today and yesterday are free. In Studio you can draw a puzzle and send it to a friend. Ribbon turns linked 6×6 boards into one long puzzle. Requires iOS 26.
 
 - **Stack**: Swift, SwiftUI, Cloudflare Workers
 - **Highlights**:
-  - 74 puzzles across nine chapters
+  - Nine chapters and seven special modes
   - Daily puzzles that get harder through the week
   - Hints that show where to look, explain a step, and can fill it in
   - Solved puzzles saved as drawings
-- **Links**: [app store](https://apps.apple.com/app/id6819489546) · [github](https://github.com/btuckerc/inkjoin)
+- **Links**: [app store](https://apps.apple.com/us/app/inkjoin-daily-logic-puzzles/id6819753465) · [support](https://btuckerc.dev/inkjoin/support)
 
 ## Herdwick (2026)
 
@@ -626,14 +675,13 @@ Herdwick connects over SSH and shows the agents herdr is tracking as conversatio
 
 My take on Handy for Mac. I can dictate a whole prompt and teach it the names of the tools I use.
 
-Speech recognition runs offline once you’ve downloaded a model. I use the Accurate preset for custom vocabulary. If you enable cleanup, your transcript goes to the OpenAI-compatible endpoint you choose. The Apple Silicon build is signed and notarized.
+⌥Space starts offline dictation once I’ve downloaded a model. Only the cleanup shortcut sends text to the OpenAI-compatible server I choose. If it times out after three seconds, I still get the original transcript. The signed, notarized Apple Silicon ZIP for 0.1.4 is 18.3 MB. You can download either model separately or get both for about 1.6 GB.
 
 - **Stack**: Rust, Tauri, Parakeet, Whisper
 - **Highlights**:
-  - Local speech recognition with Fast and Accurate presets
-  - Custom vocabulary for the Accurate preset
-  - Configurable dictation shortcuts
-  - Optional transcript cleanup with a plain-text fallback
+  - Fast uses Parakeet. Accurate gives Whisper my project names and technical terms during recognition.
+  - Whole-word replacements after transcription, plus separate controls for the overlay and live transcript
+  - In my development build, caching a 507-word dictionary cut median matching time from 378 to 94.5 µs on a Mac. All 240 generated examples matched the old results.
 - **Links**: [github](https://github.com/btuckerc/dictation) · [download](https://github.com/btuckerc/dictation/releases/latest)
 
 ## CenterSeat (2026)
@@ -667,7 +715,7 @@ Tap the cards you drew to total up the round, including bonuses. You can undo a 
 
 I can practice a single Jeopardy category or play through a whole board.
 
-Search past clues, check your answers, and see how you’re doing by category.
+Check your answers and see which categories need more practice.
 
 - **Stack**: Next.js, TypeScript, Tailwind CSS, PostgreSQL, Prisma
 - **Highlights**:
@@ -681,7 +729,7 @@ Search past clues, check your answers, and see how you’re doing by category.
 
 My Mac menu bar shows how much of my Codex and Claude limits I’ve used, how fast my local model is running, and what’s left on OpenRouter.
 
-I forked CodexBar by Peter Steinberger and contributors. I wanted to see when I was about to leave usage on the table before a reset. The forecast is an estimate. Pace Bar doesn’t switch accounts. The signed download runs on Apple Silicon with macOS 14 or later. Intel users can build from source.
+I forked CodexBar by Peter Steinberger and contributors because I kept leaving quota unused at reset. Pace Bar estimates how much I’ll leave on the table across accounts, including the 30-day Free allowance. I switch accounts myself. The signed, notarized 0.6.1 ZIP is 2.05 MB for Apple Silicon on macOS 14 or later.
 
 - **Stack**: Swift, SwiftUI, AppKit
 - **Highlights**:
@@ -695,21 +743,22 @@ I forked CodexBar by Peter Steinberger and contributors. I wanted to see when I 
 
 I can record a window, draw on my screen, or go live on Twitch from the Mac menu bar.
 
-I can adjust the mic and camera, keep a script up by the notch, and draw over what I’m recording. The signed and notarized build runs on Apple Silicon with macOS 26 or later. You can also build from source without a signing certificate. GPL-3.0.
+I switch between my desktop, a split view and the camera with keyboard shortcuts. If I step away, a fourth scene puts up a message and mutes my mic. StreamApp 1.4.0 includes FFmpeg in a 5.2 MB signed, notarized ZIP for Apple Silicon on macOS 26 or later.
 
 - **Stack**: Swift, FFmpeg, WebRTC
 - **Highlights**:
-  - Crash-recoverable screen and window recording
-  - Desktop and Full Camera layouts with webcam punch-in
-  - Twitch streaming with a confirmation step before going live
-  - Desktop drawing and live loudness meters
+  - Recoverable screen and window recordings, with a confirmation before going live on Twitch
+  - Webcam positioning, a teleprompter by the notch and drawing tools
+  - Optional privacy shield that delays output by half a second to cover detected credentials. It can miss things.
+  - Adjustable audio sync and automatic recovery when the mic reconnects
+  - In my development build, I used Swift SIMD to speed up the privacy shield. Checking a 512 × 48 pixel match took 11.84 µs, down from 21.91 µs.
 - **Links**: [github](https://github.com/btuckerc/streamapp) · [download](https://github.com/btuckerc/streamapp/releases/latest)
 
 ## Tablet Companion (2026)
 
 I use the buttons on my Wacom tablet to switch drawing tools in StreamApp.
 
-This walks you through installing the driver and setting up the drawing shortcuts. It leaves the other buttons alone. I’ve only tested the Intuos BT S with driver 6.4.14-1. The signed Mac build requires Apple Silicon and macOS 26 or later.
+This walks you through installing the driver and setting up the drawing shortcuts. It leaves the other buttons alone. I’ve only tested the Intuos BT S with driver 6.4.14-1. The signed 1.0.1 ZIP is 1.25 MB for Apple Silicon on macOS 26 or later.
 
 - **Stack**: Swift, Wacom Driver
 - **Highlights**:
@@ -859,6 +908,13 @@ I compared tracks using the distance between their Spotify audio features, chart
   - Recommendation experiments
 - **Links**: [github](https://github.com/btuckerc/spotify-analyst)
 
+## Paper Brutal (2026)
+
+An Obsidian theme with thick ink lines, pink accents and a warm paper background.
+
+I gave pane dividers the heaviest lines and saved the thinnest ones for tables. The light and dark palettes share a layout.
+- **Links**: [github](https://github.com/btuckerc/obsidian-paper-brutal)
+
 ## earcandy (2026)
 
 I’ll hear a sound in a song and wonder how to make it in Serum. earcandy isolates it and looks for a similar preset.
@@ -948,6 +1004,212 @@ I spent a weekend writing a Python script to pick out clips and post them with T
 
 - **Stack**: Python, Tweepy
 - **Links**: [github](https://github.com/btuckerc/JustBobThoughts)
+
+---
+
+# Kinfolio — How I Research My Family Tree — Tucker Craig
+
+> Follow a family history question through Kinfolio. See how Tucker Craig uses AI to find leads, checks original records and keeps uncertainty visible in the tree.
+
+Canonical: https://btuckerc.dev/projects/kinfolio
+
+## Kinfolio
+
+I built Kinfolio to research my family history. Relatives can add what they remember. I can trace a relationship to a particular page and see what changes if I misread one word.
+
+## Was Ruth Ada’s mother?
+
+Fictional family · Ada’s ancestors
+
+Nell Silas June Amos
+
+Ruth John
+
+Ada
+
+6 ancestors. Ada’s father is John, son of June and Amos. The dashed link to Ruth adds her parents, Nell and Silas.
+
+Kinfolio builds a standalone HTML book from a research file. In the book I can remove a link to preview the tree. The source pages and profiles stay intact.
+
+Each relationship is a claim with a citation and my reasoning. If I withdraw a claim, the Rust validator flags any reviewed conclusion I marked as depending on it.
+
+## One will, three readings
+
+I tell the search agent who I’m looking for. I give a second AI agent just the scan and an entry number. That way my guess about Ruth can’t influence how it reads the handwriting.
+
+- **Search agent** Look for evidence that Ruth was Ada’s mother or her grandmother. Follow index entry 82 to the will, then log the volume, page and image number.
+- **Independent reader** Read line 8 in the original scan. Keep the spelling and mark doubtful letters in brackets before seeing anyone else’s transcript.
+- **My review** Compare the readings against the scan. When a disagreement changes the generation, keep both claims open and name the next record to check.
+
+Fictional excerpts · compare the wording
+
+Probate index · entry 82
+
+Ada, daughter of Ruth
+
+The index points to a page in Ruth’s will. I keep the page number so I can check what the clerk actually wrote.
+
+Notebook · leaf 7
+
+Ruth left her daughter Ada the clock.
+
+The footnote cites entry 82. Both mentions of “daughter” trace back to the same index.
+
+Will book B · p. 41 · line 8
+
+To my [grand?]daughter Ada I give my clock.
+
+Those faint letters could make Ruth Ada’s grandmother. I’d compare the clerk’s handwriting on nearby pages and look for Ada’s baptism record.
+
+To find other mentions, Kinfolio runs Tesseract on images and indexes pages locally with SQLite FTS5. A search for names and aliases ranks pages by how many distinct phrases match. If two people share a name, both stay on the list.
+
+## How uncertainty adds up
+
+Where the evidence runs out, I can sketch a possible line. I assign odds to each candidate and leave room for someone I haven’t found.
+
+Illustrative estimates · one possible line
+
+Chance Ruth is Ada’s mother 70%
+
+Ada → Ruth? **70%**
+
+Ada → Ruth? → Nell? **56%**
+
+Given that Ruth is the right person, put the chance of Nell being her mother at 80%. For both links to hold, that gives 70% × 80% = 56%.
+
+The tree shows the odds for the whole line beside a rival explanation. Opening a name reveals the evidence for and against it and the record that could settle it. Estimates stay out of family counts and exported books.
+
+## When did a second reader change my mind?
+
+36 real relationships under review · one dot per estimate
+
+Started at 40–84%
+
+**7 of 15** moved to another range
+
+Started at 85–99%
+
+**0 of 21** moved to another range
+
+I asked independent readers to assess the evidence before seeing the first estimate. All seven changes came from the less certain group. That’s where I start now. An unchanged estimate can still be wrong.
+
+- [how I packed Kinfolio’s pages](https://btuckerc.dev/projects/blood#kinfolio)
+
+- [all projects](https://btuckerc.dev/projects)
+
+---
+
+# Rust and Blood — Migration Benchmarks — Tucker Craig
+
+> Compare runtime, memory and file sizes from Tucker Craig’s experiments moving individual tasks to Rust and Blood, including cases where the original code won.
+
+Canonical: https://btuckerc.dev/projects/blood
+
+## Rust and Blood
+
+I rewrote parts of my Python and Swift projects in Rust, then tried the same jobs in [Blood](https://blood-lang.org/). I kept the inputs fixed and checked the answers.
+
+## Reading 200,001 lines of transcripts
+
+**104 ms** saved moving from Rust to Blood
+
+- **Python**: 1,525.1 ms
+
+- **Rust**: 316.1 ms
+
+- **Blood**: 212.1 ms
+
+**11.5 MiB** extra moving from Rust to Blood
+
+- **Python**: 76.9 MiB
+
+- **Rust**: 54.6 MiB
+
+- **Blood**: 66.1 MiB
+
+61.49 MiB of generated data · median of nine runs · one AMD EPYC core
+
+Rust cut 1.21 seconds off a single pass. Blood saved another 104 ms and used 11.5 MiB more memory than Rust. All three produced identical usage records. I use a Blood reader for large files in Year in Code. For small files, Python often finishes before the helper can start.
+
+## 2,000 games in five seconds
+
+- **Python**: 134.4 s
+
+- **Rust**: 5.07 s
+
+Catan bot evaluation · 20 workers · median of three runs
+
+The Rust port saved just over two minutes per batch. Winners, scores and turn counts matched in all 2,000 games.
+
+Why I kept the longest road search in Rust
+
+I tried a smaller road graph in both languages. In a separate test with four identical bots, the median CPU time per game was 5.40 ms with Blood and 5.72 ms with compact Rust. After a rebuild, Rust came in at 4.32 ms and Blood at 4.99 ms. I kept the smaller graph and the single-language engine.
+
+## Does this puzzle have just one solution?
+
+- **Swift**: 31.84 ms
+
+- **Rust**: 5.62 ms
+
+- **Blood**: 6.11 ms
+
+Inkjoin · 2,851 recorded checks · median of nine runs
+
+Rust saved 26 ms over Swift in a batch. Blood took about half a millisecond longer than Rust. But Inkjoin needs each answer before it can decide which clue to remove next. Even feeding it all the answers in advance only cut generation from 46 to 24 ms. I kept the generator in Swift.
+
+## Checking audio and transcripts on my Mac
+
+### StreamApp
+
+- **Python**: 6.8111 ms
+
+- **Blood**: 0.185 ms
+
+Verify one second of generated audio
+
+### Dictation
+
+- **Python**: 56.2761 ms
+
+- **Blood**: 4.5716 ms
+
+Score a 1,000-word test transcript
+
+Both test tools now call Blood. I alternated the Python and Blood versions for nine timed runs and got identical results every time. These medians measure verification after recording and transcription.
+
+Inside Dictation, I kept RustFFT for the live visualizer. It processed a 1,024-sample frame in 3.89 µs. The Blood version took 9.87 µs.
+
+## Smaller files in the app bundle
+
+### angl scripts · 83% smaller
+
+- **Scripts**: 946,227 B
+
+- **Packed**: 163,402 B
+
+AdGuard and Dark Reader scripts
+
+### Inkjoin data · 91% smaller
+
+- **JSON**: 537,757 B
+
+- **Packed**: 50,431 B
+
+Full puzzle collection
+
+I run Blood’s compressor when I update these files. In Inkjoin I also changed how I store clues, so the savings include both changes. I measured these files in development builds before packaging either app for download.
+
+## Sharing code across Kinfolio’s 15 pages
+
+- **Before**: 14.474 MB
+
+- **Shared**: 14.156 MB
+
+Linux release build · Rust 1.98.1 · Blood 0.0.23 · decimal MB
+
+In the compact build of [Kinfolio](https://btuckerc.dev/projects/kinfolio), I pack common HTML, styles and scripts once. That shaved 318 kB off the executable. Median time to assemble the tree page on first use rose to 3.12 ms from 2.64 ms. Rust caches the result. With all 15 pages and both maps loaded, the cache held 133 kB more text.
+
+- [all projects](https://btuckerc.dev/projects)
 
 ---
 
@@ -1133,9 +1395,9 @@ For each $200 plan I multiplied 14.54 days of fees by the share of recorded toke
 
 | Plan | Usage share | Allocated | API ≈ |
 | --- | --- | --- | --- |
-| ChatGPT | 64.5 % | $ 60.57 | $ 3,753.73 |
-| Claude | 10.0 % | $ 9.39 | $ 293.22 |
-| Google AI | 18.7 % | $ 17.59 | $ 267.45 |
+| ChatGPT | 64.5% | $60.57 | $3,753.73 |
+| Claude | 10.0% | $9.39 | $293.22 |
+| Google AI | 18.7% | $17.59 | $267.45 |
 | All three | | $87.56 | $4,314.40 |
 
 7.28 billion tokens, 97.7% cache reads. Excluding reads from the allocation gives $94.26.
@@ -1844,9 +2106,9 @@ If you’re getting stuck, try the first few chapters. They introduce one rule a
 
 **A daily puzzle won't load.** It needs an internet connection the first time to download. After that, you can play it offline.
 
-**Why are daily drawings covered?** Finished drawings for daily puzzles stay hidden until you tap to reveal them.
+**Why are daily drawings covered?** Today’s drawing stays covered until you choose to reveal it. You can also hide past solutions.
 
-**What does Inkjoin Full unlock?** One purchase unlocks all 1,600 practice puzzles and every past daily. Today's daily, every chapter, unlimited hints, and 10 practice puzzles per level are free.
+**What does Inkjoin Full unlock?** It includes both packs. Practice & Archive unlocks all 1,600 practice puzzles and the daily archive. Special Modes unlocks all seven modes. You can play today’s and yesterday’s daily puzzles for free.
 
 **I bought Inkjoin Full on another device.** Open Settings and tap Restore Purchases. Family Sharing works too.
 

@@ -17,10 +17,10 @@ const ARCH_STATS = [
 const CONFIG_FILES = ['theme.json', 'settings.json', 'keys.json', '<host>.css']
 
 const BUILT_IN_ROWS = [
-  { label: 'Passwords', detail: 'Bitwarden Rust SDK + Touch ID passkeys & Apple Passwords' },
+  { label: 'Passwords', detail: 'Bitwarden logins and passkeys, plus the Apple Passwords picker' },
   { label: 'Blocker', detail: 'AdGuard WebKit content rules + scriptlets' },
-  { label: 'Per-site', detail: 'JS, dark mode, volume, noJIT & Lockdown (⇧⌘I)' },
-  { label: 'Media', detail: 'Night audio compressor, instant fullscreen & YouTube stills' },
+  { label: 'Per-site', detail: 'JavaScript, dark mode, volume and Lockdown Mode' },
+  { label: 'Media', detail: 'Night audio, YouTube stills and custom Twitch emotes' },
 ]
 
 function pct(value, max) {
@@ -38,7 +38,7 @@ export default function AnglShowcase() {
         {/* 1. Measured memory graph + evergreen lightweight facts */}
         <div className="angl-panel">
           <div className="angl-panel-head">
-            <span className="angl-kicker">memory on wikipedia</span>
+            <span className="angl-kicker">one Wikipedia page</span>
             <span className="angl-meta">app + WebKit processes</span>
           </div>
 
@@ -64,6 +64,10 @@ export default function AnglShowcase() {
             ))}
           </div>
 
+          <p className="angl-arch-desc">
+            In an earlier Mac test, I opened Wikipedia’s WebKit article in each browser.
+            On that page angl used 60 MB less memory than Safari.
+          </p>
           <dl className="angl-stats">
             {ARCH_STATS.map((stat) => (
               <div key={stat.label} className="angl-stat">
@@ -124,7 +128,7 @@ export default function AnglShowcase() {
               <div className="angl-wf-spaces">
                 <span className="angl-wf-space angl-wf-space-active">1</span>
                 <span className="angl-wf-space">2</span>
-                <span className="angl-wf-space-note">isolated cookies &amp; proxy</span>
+                <span className="angl-wf-space-note">separate Containers</span>
               </div>
               <ul className="angl-wf-tree">
                 <li className="angl-wf-tab angl-wf-tab-active">WebKit</li>
@@ -139,7 +143,7 @@ export default function AnglShowcase() {
               <div className="angl-wf-palette">
                 <div className="angl-wf-palette-input">
                   <span className="angl-wf-prompt" aria-hidden="true">&gt;</span>
-                  <span>⌘K palette / ⌘T tabs</span>
+                  <span>⌘K commands / ⌘T search</span>
                 </div>
                 <ul className="angl-wf-cmds">
                   <li><span>&gt; dark force</span><span>site</span></li>
@@ -176,6 +180,17 @@ export default function AnglShowcase() {
             ))}
           </dl>
         </div>
+      </div>
+      <div className="angl-panel mt-3">
+        <div className="angl-panel-head">
+          <span className="angl-kicker">In development for Mac</span>
+          <span className="angl-meta">after 0.7.0</span>
+        </div>
+        <p className="text-sm leading-6 text-muted">
+          I’m using Blood to pull an article out of a page so I can read it on its own or copy it as Markdown.
+          I also used Blood to compress the AdGuard and Dark Reader scripts. Together they went from
+          946,227 to 163,402 bytes, an 83% saving on those two files.
+        </p>
       </div>
     </figure>
   )

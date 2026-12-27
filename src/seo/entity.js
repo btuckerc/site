@@ -1,4 +1,3 @@
-import projectsData from '../../data/projects.json'
 import {
   HUB_URL,
   PERSON_ENTITY,
@@ -85,9 +84,9 @@ const inferApplicationCategory = (project) => {
 }
 
 const projectToSchemaItem = (project) => {
-  const isSoftware = project.id !== 'music'
+  const isSoftware = project.id !== 'music' && project.id !== 'blood'
   const item = {
-    '@type': isSoftware ? 'SoftwareApplication' : 'CreativeWork',
+    '@type': isSoftware ? 'SoftwareApplication' : project.id === 'blood' ? 'TechArticle' : 'CreativeWork',
     name: project.title,
     description: project.blurb,
     author: { '@id': PERSON_ID },
@@ -109,7 +108,7 @@ const projectToSchemaItem = (project) => {
   return item
 }
 
-export const buildStructuredData = (route) => {
+export const buildStructuredData = (route, projectsData = []) => {
   const meta = getRouteMeta(route)
   if (!meta) return null
 
@@ -170,6 +169,8 @@ export const buildStructuredData = (route) => {
 
   if (route === '/') {
     const featuredIds = [
+      'kinfolio',
+      'blood',
       'angl-browser',
       'winstream',
       'herdwick',

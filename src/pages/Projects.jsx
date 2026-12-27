@@ -134,7 +134,7 @@ const Projects = () => {
 
   return (
     <>
-      <PageMeta route="/projects" />
+      <PageMeta projects={projectsData} route="/projects" />
       <div className="projects-page tui-page-shell min-h-svh">
         <div className="tui-rail">
           <Breadcrumb items={[{ label: 'home', to: '/' }, { label: 'projects' }]} />
@@ -143,7 +143,11 @@ const Projects = () => {
             <h1 className="tui-page-title text-3xl font-bold leading-tight text-fg sm:text-4xl">
               Projects
             </h1>
-            <Link className="tui-link-chip" to="/projects/spawn-park">Spawn Park build report</Link>
+            <nav aria-label="Project reports" className="flex flex-wrap gap-3">
+              <Link className="tui-link-chip" to="/projects/kinfolio">Kinfolio</Link>
+              <Link className="tui-link-chip" to="/projects/blood">Rust and Blood</Link>
+              <Link className="tui-link-chip" to="/projects/spawn-park">Spawn Park build report</Link>
+            </nav>
           </header>
 
           <search className="tui-control-panel mb-6 block p-3.5 font-mono" aria-label="Projects">

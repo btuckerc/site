@@ -1,6 +1,6 @@
 # Tucker Craig — Projects, Apps & AI Workflow (btuckerc.dev)
 
-> Software engineering portfolio of Tucker Craig: angl browser, winstream, Herdwick, Pace Bar, Dictation, Inkjoin, omalo, and how he builds with coding agents.
+> Tucker Craig’s software projects, including Kinfolio, angl browser and Dictation, with benchmarks from moving parts of his apps to Rust and Blood.
 
 Canonical: https://btuckerc.dev/
 
@@ -16,11 +16,33 @@ I also sang a cappella in [The Nuances](https://open.spotify.com/track/5CV2w2PIb
 
 - [more about me](https://btuckerc.dev/about)
 
+Kinfolio
+
+## A question in the family tree
+
+One faint word in a will could move a whole branch of Ada’s family tree. Compare the records in this fictional example.
+
+- [follow the records](https://btuckerc.dev/projects/kinfolio)
+
+Rust and Blood
+
+## One file, three languages
+
+- **Python**: 1,525 ms
+
+- **Rust**: 316 ms
+
+- **Blood**: 212 ms
+
+I gave each reader the same 200,001 lines of synthetic transcripts. Rust used the least memory.
+
+- [compare the runs](https://btuckerc.dev/projects/blood)
+
 current model stack
 
 ## How I use coding agents
 
-I use Astra 6.3 for pretty much everything. Once I have something working, I’ll have Neon take a pass and see if we can make it faster or use less memory.
+I build with Astra 6.3. Once it works, I ask Neon where I’m wasting time or memory.
 
 Example requests for angl browser
 
@@ -44,9 +66,9 @@ angl browser
 
 ## A lightweight browser for Mac
 
-macOS · WebKit
+Mac ZIP · 10.6 MB · v0.7.0
 
-I wanted the lightest possible browser that still had all the features I like.
+I wanted a browser where I could hide every toolbar, find a tab by typing a few letters and open two pages side by side.
 
 angl browser walkthrough
 
@@ -54,19 +76,23 @@ angl browser walkthrough
 
 - [download for mac](https://github.com/btuckerc/angl-browser/releases/latest)
 
+- [how I shrank the scripts](https://btuckerc.dev/projects/blood#packing)
+
 - [code](https://github.com/btuckerc/angl-browser)
 
-Memory use and built-in features
+Memory, file sizes and built-in features
 
 How much memory angl uses on Wikipedia, how it updates the ad blocker, and what comes built in.
 
-memory on wikipedia app + WebKit processes
+one Wikipedia page app + WebKit processes
 
-angl browser 227 MB ( −21% vs Safari )
+angl browser 227 MB (−21% vs Safari)
 
 Safari 287 MB
 
 Search.app 427 MB
+
+In an earlier Mac test, I opened Wikipedia’s WebKit article in each browser. On that page angl used 60 MB less memory than Safari.
 
 - **engine**: WebKit
 
@@ -92,14 +118,14 @@ The helper converts the filter lists into rules WebKit can use. When it quits, m
 
 tabs and shortcuts no URL bar by default
 
-1 2 isolated cookies & proxy
+1 2 separate Containers
 
 - WebKit
 - Content Rules
 - WKWebView
 - Release notes
 
-full-height page · no URL bar ⌘K palette / ⌘T tabs
+full-height page · no URL bar ⌘K commands / ⌘T search
 
 - > dark force site
 - > js off site
@@ -109,13 +135,17 @@ built in settings reload on save
 
 ~/.config/angl/ theme.json settings.json keys.json \<host\>.css
 
-- **Passwords**: Bitwarden Rust SDK + Touch ID passkeys & Apple Passwords
+- **Passwords**: Bitwarden logins and passkeys, plus the Apple Passwords picker
 
 - **Blocker**: AdGuard WebKit content rules + scriptlets
 
-- **Per-site**: JS, dark mode, volume, noJIT & Lockdown (⇧⌘I)
+- **Per-site**: JavaScript, dark mode, volume and Lockdown Mode
 
-- **Media**: Night audio compressor, instant fullscreen & YouTube stills
+- **Media**: Night audio, YouTube stills and custom Twitch emotes
+
+In development for Mac after 0.7.0
+
+I’m using Blood to pull an article out of a page so I can read it on its own or copy it as Markdown. I also used Blood to compress the AdGuard and Dark Reader scripts. Together they went from 946,227 to 163,402 bytes, an 83% saving on those two files.
 
 winstream · rust · windows
 
@@ -123,19 +153,19 @@ winstream · rust · windows
 
 Local build
 
-I wanted to see how much memory I could save streaming to Twitch on Windows. In my tests winstream used about a third as much as OBS. I ran the same test in both apps with my camera, audio, and chat overlay on.
+I built a Windows app for recording games and streaming to Twitch. In my 1080p60 recording test, the engine used about a third as much private memory as OBS. I recorded a synthetic game with desktop audio, a camera stand-in and a chat overlay.
 
 | Metric (1080p60 NVENC + overlays) | winstream | OBS 32.0.2 |
 | --- | --- | --- |
-| Private RAM (active / idle) | 262 MB / 67 MB | 788-931 MB |
-| VRAM footprint | 150 MB | 233-259 MB |
-| GPU-bound CPU overhead (1 core) | +13% | +37% (+25% no overlays) |
+| Private RAM while recording | 262 MB | 788–931 MB |
+| VRAM footprint | 150 MB | 233–259 MB |
+| GPU-bound CPU overhead (1 core) | +13% | +37% |
 | GPU-bound 1% / 0.1% low FPS | 205 / 201 fps | 201 / 185 fps |
 | Uncapped 1% / 0.1% low FPS | 802 / 748 fps | 680 / 621 fps |
 
-Average frame rates were within 1% of each other. The part I still want to improve is the occasional slow frame. With a 599 Hz cap, winstream’s 0.1% lows were 465–469 fps and OBS’s were 563–570 fps.
+Average frame rates were within 1%. At a 599 fps cap, the slowest frames told a different story. The 0.1% low was 392 fps in winstream and 563 in OBS with overlays. I got winstream up to 465–469 fps in a later test.
 
-Three 60-second synthetic runs on Windows 11 · Ryzen 9 9950X3D · RTX 4090 · H.264 at 6,000 kb/s · median audio offset −7.9 ms
+Three 60-second synthetic runs on Windows 11 · Ryzen 9 9950X3D · RTX 4090 · H.264 at 6,000 kb/s
 
 herdwick
 
@@ -153,7 +183,7 @@ dictation
 
 ## Voice typing for Mac
 
-I dictate a lot of what I send to my coding agents. I hold down a shortcut, talk, and let go. Dictation pastes what I said wherever I was typing.
+I hold a shortcut, say what I want my coding agents to do, then let go. Dictation types the prompt where I left the cursor.
 
 Recording overlay
 
@@ -201,9 +231,9 @@ Dark mode
 
 ![Seven Inkjoin iPhone screenshots: a partly filled puzzle, the home screen with today's puzzle, the chapter list, drawings from one chapter, the Drawings collection, practice difficulty levels, and a puzzle in dark mode.](https://btuckerc.dev/media/inkjoin/screenshots-iphone.webp)
 
-- [![Download Inkjoin on the App Store](https://btuckerc.dev/media/app-store-badge.svg)](https://apps.apple.com/app/id6819489546)
+- [![Download Inkjoin on the App Store](https://btuckerc.dev/media/app-store-badge.svg)](https://apps.apple.com/us/app/inkjoin-daily-logic-puzzles/id6819753465)
 
-- [code](https://github.com/btuckerc/inkjoin)
+- [how to play](https://btuckerc.dev/inkjoin/support)
 
 center-seat
 

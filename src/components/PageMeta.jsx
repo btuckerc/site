@@ -13,6 +13,7 @@ const defaultImageAlt =
 
 const PageMeta = ({
   route,
+  projects,
   title: titleProp,
   description: descriptionProp,
   url: urlProp,
@@ -35,7 +36,7 @@ const PageMeta = ({
     openGraphDescriptionProp ?? meta?.openGraphDescription ?? description
   const mdUrl = route ? getMarkdownUrl(route) : null
   const structuredData =
-    structuredDataProp ?? (route ? buildStructuredData(route) : null)
+    structuredDataProp ?? (route ? buildStructuredData(route, projects) : null)
 
   return (
     <Helmet>

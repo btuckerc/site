@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import PageMeta from '../components/PageMeta'
+import RecentWork from '../components/RecentWork'
 import AnglShowcase from '../components/AnglShowcase'
 import { GameCapture } from '../components/StarterSelectionCapture'
 import ModelStack from '../components/ModelStack'
@@ -16,7 +17,7 @@ const dictation = projectsData.find((project) => project.id === 'dictation')
 const Home = () => {
   return (
     <>
-      <PageMeta route="/" />
+      <PageMeta projects={projectsData} route="/" />
 
       <div className="home-page tui-page-shell min-h-svh">
         <div className="tui-rail tui-enter">
@@ -65,13 +66,15 @@ const Home = () => {
             </div>
           </header>
 
+          <RecentWork />
+
           <section className="home-feature mt-7 p-5 sm:p-7" aria-labelledby="workflow-title">
             <p className="home-kicker">current model stack</p>
             <h2 id="workflow-title" className="mt-2 font-mono text-2xl font-bold text-fg sm:text-3xl leading-tight">
               How I use coding agents
             </h2>
             <p className="mt-2.5 max-w-3xl text-pretty text-sm leading-6 text-muted sm:text-base sm:leading-7">
-              I use Astra 6.3 for pretty much everything. Once I have something working, I’ll have Neon take a pass and see if we can make it faster or use less memory.
+              I build with Astra 6.3. Once it works, I ask Neon where I’m wasting time or memory.
             </p>
             <ModelStack />
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -91,7 +94,7 @@ const Home = () => {
                   <h2 id="angl-title" className="mt-1 font-mono text-xl font-bold text-fg sm:text-2xl leading-tight">A lightweight browser for Mac</h2>
                 </div>
               </div>
-              <span className="home-status font-mono text-xs text-muted"><span className="text-accent" aria-hidden="true">●</span> macOS · WebKit</span>
+              <span className="home-status font-mono text-xs text-muted"><span className="text-accent" aria-hidden="true">●</span> Mac ZIP · 10.6 MB · v0.7.0</span>
             </div>
             <p className="mt-3 text-pretty text-sm leading-6 text-muted sm:text-base sm:leading-7">{angl.blurb}</p>
             <div className="mt-5">
@@ -113,12 +116,13 @@ const Home = () => {
               <a href={angl.links.download} className="tui-action tui-home-primary inline-flex items-center px-4 py-2 font-mono text-sm" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note">
                 download for mac
               </a>
+              <Link to="/projects/blood#packing" className="tui-link-chip">how I shrank the scripts</Link>
               <a href={angl.links.github} className="tui-link-chip" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note">code</a>
             </div>
             <details className="mt-5">
               <summary className="tui-summary">
                 <span className="tui-disclosure" aria-hidden="true" />
-                Memory use and built-in features
+                Memory, file sizes and built-in features
               </summary>
               <AnglShowcase />
             </details>
@@ -135,7 +139,7 @@ const Home = () => {
               <span className="home-status font-mono text-xs text-muted"><span className="text-accent" aria-hidden="true">●</span> Local build</span>
             </div>
             <p className="mt-3 text-pretty text-sm leading-6 text-muted sm:text-base sm:leading-7">
-              {winstream.blurb} I ran the same test in both apps with my camera, audio, and chat overlay on.
+              {winstream.blurb} I recorded a synthetic game with desktop audio, a camera stand-in and a chat overlay.
             </p>
             <div className="home-bench-wrap mt-5" role="region" aria-label="winstream vs OBS 32.0.2 benchmarks">
               <table className="home-bench-table">
@@ -148,19 +152,19 @@ const Home = () => {
                 </thead>
                 <tbody>
                   <tr>
-                    <td>Private RAM (active / idle)</td>
-                    <td className="home-bench-win">262 MB / 67 MB</td>
-                    <td>788-931 MB</td>
+                    <td>Private RAM while recording</td>
+                    <td className="home-bench-win">262 MB</td>
+                    <td>788–931 MB</td>
                   </tr>
                   <tr>
                     <td>VRAM footprint</td>
                     <td className="home-bench-win">150 MB</td>
-                    <td>233-259 MB</td>
+                    <td>233–259 MB</td>
                   </tr>
                   <tr>
                     <td>GPU-bound CPU overhead (1 core)</td>
                     <td className="home-bench-win">+13%</td>
-                    <td>+37% (+25% no overlays)</td>
+                    <td>+37%</td>
                   </tr>
                   <tr>
                     <td>GPU-bound 1% / 0.1% low FPS</td>
@@ -176,10 +180,10 @@ const Home = () => {
               </table>
             </div>
             <p className="mt-3 text-sm leading-6 text-muted">
-              Average frame rates were within 1% of each other. The part I still want to improve is the occasional slow frame. With a 599 Hz cap, winstream’s 0.1% lows were 465–469 fps and OBS’s were 563–570 fps.
+              Average frame rates were within 1%. At a 599 fps cap, the slowest frames told a different story. The 0.1% low was 392 fps in winstream and 563 in OBS with overlays. I got winstream up to 465–469 fps in a later test.
             </p>
             <p className="mt-2 text-xs leading-5 text-muted">
-              Three 60-second synthetic runs on Windows 11 · Ryzen 9 9950X3D · RTX 4090 · H.264 at 6,000 kb/s · median audio offset −7.9 ms
+              Three 60-second synthetic runs on Windows 11 · Ryzen 9 9950X3D · RTX 4090 · H.264 at 6,000 kb/s
             </p>
           </section>
 
@@ -218,7 +222,7 @@ const Home = () => {
                   <h2 className="mt-1 font-mono text-lg font-bold text-fg leading-snug">Voice typing for Mac</h2>
                 </div>
               </div>
-              <p className="text-sm leading-6 text-muted">I dictate a lot of what I send to my coding agents. I hold down a shortcut, talk, and let go. Dictation pastes what I said wherever I was typing.</p>
+              <p className="text-sm leading-6 text-muted">I hold a shortcut, say what I want my coding agents to do, then let go. Dictation types the prompt where I left the cursor.</p>
               <GameCapture
                 className="home-support-capture"
                 src={dictation.media.video}
@@ -340,7 +344,7 @@ const Home = () => {
               <a href={inkjoin.links['app store']} className="home-app-store-badge" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note">
                 <img src="/media/app-store-badge.svg" alt="Download Inkjoin on the App Store" width="120" height="40" />
               </a>
-              <a href={inkjoin.links.github} className="tui-link-chip" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note">code</a>
+              <Link to="/inkjoin/support" className="tui-link-chip">how to play</Link>
             </div>
           </section>
 

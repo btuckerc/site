@@ -1,8 +1,24 @@
 # Projects — Tucker Craig
 
-> Complete reviewed catalog of 31 software, systems, iOS, macOS, Windows, and hardware projects by Tucker Craig.
+> Complete reviewed catalog of 34 software, systems, iOS, macOS, Windows, and hardware projects by Tucker Craig.
 
 Canonical: https://btuckerc.dev/projects
+
+## Kinfolio (2026)
+
+A family tree where I can follow each branch back to the records behind it.
+
+I built Kinfolio so my family could share stories, photos and questions. I use AI to find leads, then check the scans myself.
+
+- **Stack**: Rust, SQLite, Tesseract, HTML
+- **Links**: [how it works](https://btuckerc.dev/projects/kinfolio)
+
+## Rust and Blood (2026)
+
+I timed the same jobs in several languages and measured what they cost in memory and disk space.
+
+One transcript reader went from 1.53 seconds in Python to 316 milliseconds in Rust and 212 in Blood. The fastest version used more memory.
+- **Links**: [compare results](https://btuckerc.dev/projects/blood)
 
 ## Spawn Park (2026)
 
@@ -29,45 +45,44 @@ I use Depth Pro 2 to estimate how far away everything is, then trace light throu
 
 ## angl browser (2026)
 
-I wanted the lightest possible browser that still had all the features I like.
+I wanted a browser where I could hide every toolbar, find a tab by typing a few letters and open two pages side by side.
 
-Each Space has its own tree of tabs. I can give two Spaces separate Containers if I want to be signed into the same site with different accounts. The download is signed and notarized for Apple Silicon Macs running macOS 15 or later.
+I keep related tabs in a tree and use separate Containers to sign into the same site twice. The signed, notarized Mac download for angl 0.7.0 is a 10.6 MB ZIP for Apple Silicon on macOS 15 or later. The unsigned Windows 11 x64 beta comes as a 260 kB portable ZIP and uses Microsoft’s WebView2 runtime.
 
-- **Stack**: Swift, AppKit, WebKit, Rust
+- **Stack**: Swift, AppKit, WebKit, Rust, Blood, WebView2
 - **Highlights**:
-  - No URL bar by default, with floating tab switching and commands on Cmd+T and Cmd+K
-  - Tree tabs, Spaces with separate Containers, and live-reloaded JSON/CSS config
-  - Per-site JavaScript, content blocker, dark mode, and volume controls
-  - Bitwarden passkeys and login autofill via a Rust bridge, plus Apple Passwords
+  - ⌘T searches tabs, bookmarks, history and the archive. ⌘K opens commands.
+  - Site controls for JavaScript, ad blocking, dark mode and volume
+  - Bitwarden autofill and passkeys, plus the Apple Passwords picker
+  - In development for Mac, Reader and Copy Page as Markdown use sandboxed Blood tools. Packing the AdGuard and Dark Reader scripts with Blood cut their combined size from 946,227 to 163,402 bytes.
 - **Links**: [github](https://github.com/btuckerc/angl-browser) · [download](https://github.com/btuckerc/angl-browser/releases/latest)
 
 ## winstream (2026)
 
-I wanted to see how much memory I could save streaming to Twitch on Windows. In my tests winstream used about a third as much as OBS.
+I built a Windows app for recording games and streaming to Twitch. In my 1080p60 recording test, the engine used about a third as much private memory as OBS.
 
-I wrote this in Rust after building StreamApp for Mac. It records and streams on Windows 11 using Windows Graphics Capture, Direct3D 11 and NVIDIA NVENC. I compared it with OBS 32.0.2 at 1080p60 on a 9950X3D and RTX 4090. OBS still had better 0.1% lows with a 599 Hz cap. I haven’t put the code on GitHub yet.
+After building StreamApp for Mac, I wrote a Windows 11 version in Rust. I compared it with OBS 32.0.2 on a 9950X3D and RTX 4090 using a simulated game, a camera placeholder, chat and desktop audio. Average frame rates were within 1%, though OBS handled the slowest frames better at the 599 fps cap. I haven’t released winstream publicly.
 
 - **Stack**: Rust, Direct3D 11, WGC, NVENC, WASAPI
 - **Highlights**:
-  - ~262 MB active RAM (67 MB idle) and 150 MB VRAM vs. OBS's 788-931 MB RAM and 233-259 MB VRAM
-  - GPU-bound load: +13% single-core CPU and 205/201 fps (1%/0.1% low) vs. OBS + overlays at +37% CPU and 201/185 fps
-  - Uncapped load: 802/748 fps (1%/0.1% low) vs. OBS + overlays at 680/621 fps
-  - Per-app audio capture, RNNoise mic cleanup, -14 LUFS loudness leveling, and a separate VOD track
-  - TOML scenes with cut/morph/wipe transitions, camera low-light shadow lift and denoise, and Twitch chat/alert overlays
+  - In November’s recording test, winstream used 262 MB of private memory against 788–931 MB for OBS, a saving of 526–669 MB. Video memory was 150 MB against 233–259 MB.
+  - Per-app audio, RNNoise microphone cleanup, loudness leveling and a separate VOD track
+  - Camera denoising, scene transitions and Twitch chat and alert overlays
+  - In a December test, decoding 480 frames of generated stereo audio took 0.23 µs per buffer, down from 2.30 µs.
 
 ## Inkjoin (2026)
 
 Use the numbers to figure out which squares to fill in. All the ink has to connect, and you can’t fill in an entire 2×2 square. When you’re done, you get a drawing.
 
-Each puzzle has one solution. If you get stuck, you can ask for a hint as many times as you want. I kept the daily drawings covered so you can look through the collection without spoiling a puzzle. Requires iOS 26.
+Each daily puzzle earns a postmark. Today and yesterday are free. In Studio you can draw a puzzle and send it to a friend. Ribbon turns linked 6×6 boards into one long puzzle. Requires iOS 26.
 
 - **Stack**: Swift, SwiftUI, Cloudflare Workers
 - **Highlights**:
-  - 74 puzzles across nine chapters
+  - Nine chapters and seven special modes
   - Daily puzzles that get harder through the week
   - Hints that show where to look, explain a step, and can fill it in
   - Solved puzzles saved as drawings
-- **Links**: [app store](https://apps.apple.com/app/id6819489546) · [github](https://github.com/btuckerc/inkjoin)
+- **Links**: [app store](https://apps.apple.com/us/app/inkjoin-daily-logic-puzzles/id6819753465) · [support](https://btuckerc.dev/inkjoin/support)
 
 ## Herdwick (2026)
 
@@ -87,14 +102,13 @@ Herdwick connects over SSH and shows the agents herdr is tracking as conversatio
 
 My take on Handy for Mac. I can dictate a whole prompt and teach it the names of the tools I use.
 
-Speech recognition runs offline once you’ve downloaded a model. I use the Accurate preset for custom vocabulary. If you enable cleanup, your transcript goes to the OpenAI-compatible endpoint you choose. The Apple Silicon build is signed and notarized.
+⌥Space starts offline dictation once I’ve downloaded a model. Only the cleanup shortcut sends text to the OpenAI-compatible server I choose. If it times out after three seconds, I still get the original transcript. The signed, notarized Apple Silicon ZIP for 0.1.4 is 18.3 MB. You can download either model separately or get both for about 1.6 GB.
 
 - **Stack**: Rust, Tauri, Parakeet, Whisper
 - **Highlights**:
-  - Local speech recognition with Fast and Accurate presets
-  - Custom vocabulary for the Accurate preset
-  - Configurable dictation shortcuts
-  - Optional transcript cleanup with a plain-text fallback
+  - Fast uses Parakeet. Accurate gives Whisper my project names and technical terms during recognition.
+  - Whole-word replacements after transcription, plus separate controls for the overlay and live transcript
+  - In my development build, caching a 507-word dictionary cut median matching time from 378 to 94.5 µs on a Mac. All 240 generated examples matched the old results.
 - **Links**: [github](https://github.com/btuckerc/dictation) · [download](https://github.com/btuckerc/dictation/releases/latest)
 
 ## CenterSeat (2026)
@@ -128,7 +142,7 @@ Tap the cards you drew to total up the round, including bonuses. You can undo a 
 
 I can practice a single Jeopardy category or play through a whole board.
 
-Search past clues, check your answers, and see how you’re doing by category.
+Check your answers and see which categories need more practice.
 
 - **Stack**: Next.js, TypeScript, Tailwind CSS, PostgreSQL, Prisma
 - **Highlights**:
@@ -142,7 +156,7 @@ Search past clues, check your answers, and see how you’re doing by category.
 
 My Mac menu bar shows how much of my Codex and Claude limits I’ve used, how fast my local model is running, and what’s left on OpenRouter.
 
-I forked CodexBar by Peter Steinberger and contributors. I wanted to see when I was about to leave usage on the table before a reset. The forecast is an estimate. Pace Bar doesn’t switch accounts. The signed download runs on Apple Silicon with macOS 14 or later. Intel users can build from source.
+I forked CodexBar by Peter Steinberger and contributors because I kept leaving quota unused at reset. Pace Bar estimates how much I’ll leave on the table across accounts, including the 30-day Free allowance. I switch accounts myself. The signed, notarized 0.6.1 ZIP is 2.05 MB for Apple Silicon on macOS 14 or later.
 
 - **Stack**: Swift, SwiftUI, AppKit
 - **Highlights**:
@@ -156,21 +170,22 @@ I forked CodexBar by Peter Steinberger and contributors. I wanted to see when I 
 
 I can record a window, draw on my screen, or go live on Twitch from the Mac menu bar.
 
-I can adjust the mic and camera, keep a script up by the notch, and draw over what I’m recording. The signed and notarized build runs on Apple Silicon with macOS 26 or later. You can also build from source without a signing certificate. GPL-3.0.
+I switch between my desktop, a split view and the camera with keyboard shortcuts. If I step away, a fourth scene puts up a message and mutes my mic. StreamApp 1.4.0 includes FFmpeg in a 5.2 MB signed, notarized ZIP for Apple Silicon on macOS 26 or later.
 
 - **Stack**: Swift, FFmpeg, WebRTC
 - **Highlights**:
-  - Crash-recoverable screen and window recording
-  - Desktop and Full Camera layouts with webcam punch-in
-  - Twitch streaming with a confirmation step before going live
-  - Desktop drawing and live loudness meters
+  - Recoverable screen and window recordings, with a confirmation before going live on Twitch
+  - Webcam positioning, a teleprompter by the notch and drawing tools
+  - Optional privacy shield that delays output by half a second to cover detected credentials. It can miss things.
+  - Adjustable audio sync and automatic recovery when the mic reconnects
+  - In my development build, I used Swift SIMD to speed up the privacy shield. Checking a 512 × 48 pixel match took 11.84 µs, down from 21.91 µs.
 - **Links**: [github](https://github.com/btuckerc/streamapp) · [download](https://github.com/btuckerc/streamapp/releases/latest)
 
 ## Tablet Companion (2026)
 
 I use the buttons on my Wacom tablet to switch drawing tools in StreamApp.
 
-This walks you through installing the driver and setting up the drawing shortcuts. It leaves the other buttons alone. I’ve only tested the Intuos BT S with driver 6.4.14-1. The signed Mac build requires Apple Silicon and macOS 26 or later.
+This walks you through installing the driver and setting up the drawing shortcuts. It leaves the other buttons alone. I’ve only tested the Intuos BT S with driver 6.4.14-1. The signed 1.0.1 ZIP is 1.25 MB for Apple Silicon on macOS 26 or later.
 
 - **Stack**: Swift, Wacom Driver
 - **Highlights**:
@@ -319,6 +334,13 @@ I compared tracks using the distance between their Spotify audio features, chart
   - Genre charts
   - Recommendation experiments
 - **Links**: [github](https://github.com/btuckerc/spotify-analyst)
+
+## Paper Brutal (2026)
+
+An Obsidian theme with thick ink lines, pink accents and a warm paper background.
+
+I gave pane dividers the heaviest lines and saved the thinnest ones for tables. The light and dark palettes share a layout.
+- **Links**: [github](https://github.com/btuckerc/obsidian-paper-brutal)
 
 ## earcandy (2026)
 

@@ -20,8 +20,8 @@ const sections = [
     content: (
       <div className="space-y-4">
         <p><strong className="text-fg">A daily puzzle won&apos;t load.</strong> It needs an internet connection the first time to download. After that, you can play it offline.</p>
-        <p><strong className="text-fg">Why are daily drawings covered?</strong> Finished drawings for daily puzzles stay hidden until you tap to reveal them.</p>
-        <p><strong className="text-fg">What does Inkjoin Full unlock?</strong> One purchase unlocks all 1,600 practice puzzles and every past daily. Today&apos;s daily, every chapter, unlimited hints, and 10 practice puzzles per level are free.</p>
+        <p><strong className="text-fg">Why are daily drawings covered?</strong> Today’s drawing stays covered until you choose to reveal it. You can also hide past solutions.</p>
+        <p><strong className="text-fg">What does Inkjoin Full unlock?</strong> It includes both packs. Practice &amp; Archive unlocks all 1,600 practice puzzles and the daily archive. Special Modes unlocks all seven modes. You can play today’s and yesterday’s daily puzzles for free.</p>
         <p><strong className="text-fg">I bought Inkjoin Full on another device.</strong> Open Settings and tap Restore Purchases. Family Sharing works too.</p>
         <p><strong className="text-fg">How do I turn analytics off?</strong> Open Settings and turn off &quot;Send anonymous analytics&quot;.</p>
         <p><strong className="text-fg">Where is my progress?</strong> Progress is saved only on this iPhone.</p>

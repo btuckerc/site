@@ -18,9 +18,9 @@ If you’re getting stuck, try the first few chapters. They introduce one rule a
 
 **A daily puzzle won't load.** It needs an internet connection the first time to download. After that, you can play it offline.
 
-**Why are daily drawings covered?** Finished drawings for daily puzzles stay hidden until you tap to reveal them.
+**Why are daily drawings covered?** Today’s drawing stays covered until you choose to reveal it. You can also hide past solutions.
 
-**What does Inkjoin Full unlock?** One purchase unlocks all 1,600 practice puzzles and every past daily. Today's daily, every chapter, unlimited hints, and 10 practice puzzles per level are free.
+**What does Inkjoin Full unlock?** It includes both packs. Practice & Archive unlocks all 1,600 practice puzzles and the daily archive. Special Modes unlocks all seven modes. You can play today’s and yesterday’s daily puzzles for free.
 
 **I bought Inkjoin Full on another device.** Open Settings and tap Restore Purchases. Family Sharing works too.
 

@@ -180,9 +180,9 @@ For each $200 plan I multiplied 14.54 days of fees by the share of recorded toke
 
 | Plan | Usage share | Allocated | API ≈ |
 | --- | --- | --- | --- |
-| ChatGPT | 64.5 % | $ 60.57 | $ 3,753.73 |
-| Claude | 10.0 % | $ 9.39 | $ 293.22 |
-| Google AI | 18.7 % | $ 17.59 | $ 267.45 |
+| ChatGPT | 64.5% | $60.57 | $3,753.73 |
+| Claude | 10.0% | $9.39 | $293.22 |
+| Google AI | 18.7% | $17.59 | $267.45 |
 | All three | | $87.56 | $4,314.40 |
 
 7.28 billion tokens, 97.7% cache reads. Excluding reads from the allocation gives $94.26.

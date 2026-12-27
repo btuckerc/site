@@ -12,6 +12,7 @@ import {
   buildStructuredData,
   getCanonicalUrl,
 } from '../entity'
+import projects from '../../../data/projects.json'
 import { render } from '../../entry-server.jsx'
 import { onRequest } from '../../../functions/_middleware.js'
 
@@ -47,10 +48,13 @@ describe('wantsMarkdown Accept negotiation (RFC 9110)', () => {
 })
 
 describe('Structured data entity graph', () => {
-  it('connects all 14 routes to the shared canonical Person @id and WebSite @id', () => {
-    expect(ROUTES_META).toHaveLength(14)
+  it('connects all routes to the shared canonical Person @id and WebSite @id', () => {
+    const routes = ROUTES_META.map(({ route }) => route)
+    expect(routes).toContain('/projects/blood')
+    expect(routes).toContain('/projects/kinfolio')
+    expect(routes).toEqual(JSON.parse(readFileSync(join(repoRoot, 'public', '_routes.json'), 'utf8')).include)
     for (const meta of ROUTES_META) {
-      const data = buildStructuredData(meta.route)
+      const data = buildStructuredData(meta.route, projects)
       expect(data['@context']).toBe('https://schema.org')
       const graph = data['@graph']
       const person = graph.find((node) => node['@id'] === PERSON_ID)
@@ -69,7 +73,7 @@ describe('Structured data entity graph', () => {
   })
 
   it('classifies Inkjoin consistently as GameApplication across /projects and /inkjoin/support', () => {
-    const projectsGraph = buildStructuredData('/projects')['@graph']
+    const projectsGraph = buildStructuredData('/projects', projects)['@graph']
     const collection = projectsGraph.find((node) => node['@type'] === 'CollectionPage')
     const inkjoinInCatalog = collection.mainEntity.itemListElement.find(
       (el) => el.item.name === 'Inkjoin'
@@ -104,7 +108,7 @@ describe('Cloudflare Pages config hygiene', () => {
     }
   })
 
-  it('defines a single Markdown Content-Type rule and canonical Link headers for all 14 .md routes', () => {
+  it('defines a single Markdown Content-Type rule and canonical Link headers for all .md routes', () => {
     const headersFile = readFileSync(join(repoRoot, 'public', '_headers'), 'utf8')
     const mdContentTypeMatches = headersFile.match(/^\/.*\*\.md$/gm) || []
     expect(mdContentTypeMatches).toEqual(['/*.md'])
@@ -124,6 +128,10 @@ describe('SSR entry-server rendering', () => {
       expect(helmet.link.toString()).toContain(`href="https://btuckerc.dev${meta.mdPath}"`)
       expect(helmet.script.toString()).toContain('application/ld+json')
       expect(helmet.script.toString()).toContain(PERSON_ID)
+      if (meta.route === '/' || meta.route === '/projects') {
+        expect(helmet.script.toString()).toContain('"name":"Kinfolio"')
+        expect(helmet.script.toString()).toContain('"name":"Rust and Blood"')
+      }
     }
   })
 })

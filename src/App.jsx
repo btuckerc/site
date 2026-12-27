@@ -17,6 +17,8 @@ const Home = lazy(routeLoaders['/'])
 const Workflow = lazy(routeLoaders['/workflow'])
 const About = lazy(routeLoaders['/about'])
 const Projects = lazy(routeLoaders['/projects'])
+const Kinfolio = lazy(routeLoaders['/projects/kinfolio'])
+const Blood = lazy(routeLoaders['/projects/blood'])
 const SpawnPark = lazy(routeLoaders['/projects/spawn-park'])
 const Glasswork = lazy(routeLoaders['/projects/glasswork'])
 const Omalo = lazy(routeLoaders['/projects/omalo'])
@@ -113,6 +115,8 @@ function AppContent() {
                   <Route path="/workflow" element={<Workflow />} />
                   <Route path="/about" element={<About />} />
                   <Route path="/projects" element={<Projects />} />
+                  <Route path="/projects/kinfolio" element={<Kinfolio />} />
+                  <Route path="/projects/blood" element={<Blood />} />
                   <Route path="/projects/spawn-park" element={<SpawnPark />} />
                   <Route path="/projects/glasswork" element={<Glasswork />} />
                   <Route path="/projects/omalo" element={<Omalo />} />

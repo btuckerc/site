@@ -4,11 +4,12 @@ Personal portfolio for [btuckerc.dev](https://btuckerc.dev). The site is a React
 
 ## Current Focus
 
-The homepage leads with omalo, a pocket companion running ichr, and Pokémon
-Emerald on the device with an AI handoff for gameplay goals. The `/projects/omalo`
-page is the product introduction; `/projects/s3-amoled` keeps the technical
-notes and Grain detail. The projects page is a reviewed allow-list of authored
-public work.
+The homepage features the interactive Kinfolio family history study and the
+Rust and Blood migration benchmarks. Kinfolio uses a fictional family for
+the interactive examples. Keep source records, identities and interview
+material out of the public build. When updating benchmarks, distinguish
+internal measurements from released app sizes and whole-app performance.
+The projects page is a reviewed list of authored public work.
 
 ## Commands
 

@@ -27,6 +27,8 @@ const ROUTE_PAGE_ENTRIES = {
   '/workflow': 'src/pages/Workflow.jsx',
   '/about': 'src/pages/About.jsx',
   '/projects': 'src/pages/Projects.jsx',
+  '/projects/kinfolio': 'src/pages/Kinfolio.jsx',
+  '/projects/blood': 'src/pages/Blood.jsx',
   '/projects/spawn-park': 'src/pages/SpawnPark.jsx',
   '/projects/glasswork': 'src/pages/Glasswork.jsx',
   '/projects/omalo': 'src/pages/Omalo.jsx',
@@ -170,6 +172,7 @@ const htmlMainToMarkdown = (ssrHtml) => {
   // Only strip leaf aria-hidden elements so inactive tab panels (e.g. workflow layers)
   // keep their full text in the Markdown twin.
   body = body
+    .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/<nav\b[^>]*aria-label="Breadcrumb"[^>]*>[\s\S]*?<\/nav>/gi, '')
     .replace(/<aside\b[^>]*class="story-nav-desktop"[^>]*>[\s\S]*?<\/aside>/gi, '')
     .replace(/<details\b[^>]*class="story-nav-mobile"[^>]*>[\s\S]*?<\/details>/gi, '')
@@ -391,7 +394,6 @@ try {
       helmet.meta.toString(),
       helmet.link.toString(),
       helmet.script.toString(),
-      ...routeCssLinks,
     ]
       .filter(Boolean)
       .join('\n    ')
@@ -402,6 +404,7 @@ try {
 
     const finalHtml = template
       .replace(HEAD_BLOCK_RE, () => `<!--head-meta-start-->\n    ${headTags}\n    <!--head-meta-end-->`)
+      .replace('</head>', () => routeCssLinks.length ? routeCssLinks.join('\n    ') + '\n  </head>' : '</head>')
       .replace(ROOT_DIV_RE, () => `<div id="root">${html}</div>`)
 
     // Emit single canonical HTML artifact per route so Cloudflare Pages

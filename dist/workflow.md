@@ -105,7 +105,7 @@ What I found
 
 winstream used about a third of the memory OBS did.
 
-I ran the same synthetic game three times for a minute each, streaming at 1080p60 with NVENC and overlays on Windows 11. Average frame rates were within 1%.
+I ran the same synthetic game three times for a minute each, recording at 1080p60 with NVENC and overlays on Windows 11. Average frame rates were within 1%.
 
 Active private RAM (lower is better) winstream
 
@@ -131,7 +131,7 @@ OBS + overlays
 
 +37%
 
-OBS still did better with a 599 Hz cap. Its 0.1% lows were 563–570 fps, compared with 465–469 fps for winstream.
+At a 599 fps cap, OBS with overlays had a 0.1% low of 563 fps. I measured 392 fps in winstream and 465–469 fps in a later run.
 
 Starting point Memory use jumped whenever angl rebuilt the ad blocking rules.
 

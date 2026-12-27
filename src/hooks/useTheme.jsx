@@ -1,4 +1,4 @@
-import { useState, useEffect, createContext, useContext } from 'react'
+import { startTransition, useState, useEffect, createContext, useContext } from 'react'
 import { safeGetItem, safeSetItem } from '../utils/safeStorage'
 
 const ThemeContext = createContext()
@@ -25,11 +25,14 @@ export const ThemeProvider = ({ children }) => {
   const [hydrated, setHydrated] = useState(false)
 
   useEffect(() => {
-    const saved = safeGetItem('theme-mode')
-    if (saved && VALID_THEMES.includes(saved) && saved !== 'dark') {
-      setTheme(saved)
-    }
-    setHydrated(true)
+    // Let the prerendered route finish hydrating before updating its parent context.
+    startTransition(() => {
+      const saved = safeGetItem('theme-mode')
+      if (saved && VALID_THEMES.includes(saved) && saved !== 'dark') {
+        setTheme(saved)
+      }
+      setHydrated(true)
+    })
   }, [])
 
   useEffect(() => {
@@ -54,7 +57,7 @@ export const ThemeProvider = ({ children }) => {
   const cycleTheme = () => {
     const currentIndex = VALID_THEMES.indexOf(theme)
     const nextIndex = (currentIndex + 1) % VALID_THEMES.length
-    setTheme(VALID_THEMES[nextIndex])
+    startTransition(() => setTheme(VALID_THEMES[nextIndex]))
   }
 
   const setSpecificTheme = (newTheme) => {

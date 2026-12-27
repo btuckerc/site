@@ -279,3 +279,81 @@
   min-width: 5rem;
   min-height: 44px;
 }
+
+.home-report {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 8rem 1fr auto;
+  gap: .75rem;
+  min-width: 0;
+  font-family: var(--font-family);
+}
+
+.home-report h2 {
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.home-report .tui-link-chip {
+  justify-self: start;
+  position: static;
+}
+
+.home-report .tui-link-chip::before {
+  content: none;
+}
+
+.home-report .tui-link-chip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.home-report:is(:hover, :focus-within) .tui-link-chip {
+  color: var(--accent);
+  border-color: currentColor;
+}
+
+.home-lineage {
+  width: 100%;
+  height: 100%;
+  color: color-mix(in srgb, var(--fg) 48%, #52b69a);
+}
+
+.home-timings {
+  align-self: center;
+  display: grid;
+  gap: .625rem;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-timings > div {
+  display: grid;
+  grid-template-columns: 7ch 1fr;
+  align-items: center;
+}
+
+.home-timings dd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 10ch;
+  white-space: nowrap;
+  gap: .75ch;
+  align-items: center;
+  text-align: right;
+}
+
+.home-timings dd span {
+  background: var(--muted);
+  height: .8rem;
+}
+
+.home-timings > div:last-child {
+  color: var(--accent);
+}
+
+.home-timings > div:last-child span {
+  background: currentColor;
+}

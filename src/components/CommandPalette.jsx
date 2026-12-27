@@ -60,6 +60,22 @@ const CommandPalette = ({ isOpen, onClose, returnFocusRef = null }) => {
       keywords: ['projects', 'portfolio', 'work', 'code', 'repos']
     },
     {
+      id: 'kinfolio',
+      title: 'open Kinfolio',
+      description: 'family history, AI and archival research',
+      action: () => navigate('/projects/kinfolio'),
+      focusTarget: '#main-content',
+      keywords: ['kinfolio', 'family', 'tree', 'genealogy', 'research', 'ai']
+    },
+    {
+      id: 'blood',
+      title: 'open Rust and Blood',
+      description: 'compare timings, memory and file sizes',
+      action: () => navigate('/projects/blood'),
+      focusTarget: '#main-content',
+      keywords: ['rust', 'blood', 'python', 'performance', 'benchmarks', 'savings']
+    },
+    {
       id: 'spawn-park',
       title: 'open Spawn Park',
       description: 'multiplayer browser game and interactive build report',

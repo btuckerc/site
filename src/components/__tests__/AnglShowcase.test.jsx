@@ -21,6 +21,9 @@ describe('AnglShowcase', () => {
     expect(fills[1].style.width).toBe('67%')
     expect(fills[2].style.width).toBe('100%')
 
+    expect(screen.getByText(/60 MB less memory than Safari/)).toBeInTheDocument()
+    expect(screen.getByText(/In development for Mac/)).toBeInTheDocument()
+    expect(screen.getByText(/83% saving on those two files/)).toBeInTheDocument()
     expect(screen.getByText(/angl --lists/i)).toBeInTheDocument()
     expect(screen.getByText(/no URL bar by default/i)).toBeInTheDocument()
     expect(screen.getByText('~/.config/angl/')).toBeInTheDocument()

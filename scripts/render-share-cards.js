@@ -16,7 +16,7 @@ const outputDir = join(repoRoot, 'public', 'og')
 const templateUrl = pathToFileURL(join(repoRoot, 'scripts', 'share-cards', 'card.html')).href
 const projects = JSON.parse(readFileSync(join(repoRoot, 'data', 'projects.json'), 'utf8'))
 
-const featuredProjects = ['angl-browser', 'winstream', 'herdwick', 'inkjoin', 'pace-bar']
+const featuredProjects = ['kinfolio', 'blood', 'angl-browser', 'dictation', 'streamapp']
 const projectTitle = (id) => {
   const project = projects.find(entry => entry.id === id)
   if (!project) throw new Error(`Unknown featured project: ${id}`)
@@ -31,7 +31,7 @@ const cards = [
     tag: 'Software Engineer',
     context: [
       { text: 'We can fix everything.', strong: true },
-      { text: 'Tools I built for myself with coding agents: angl browser, winstream, Herdwick, Pace Bar, Dictation, Inkjoin, and omalo.' }
+      { text: 'My family tree in Kinfolio, my own browser for Mac and what I learned moving code to Rust and Blood.' }
     ],
     hint: 'how i build →'
   },
@@ -81,6 +81,30 @@ const cards = [
       { text: 'GitHub · LinkedIn · or the contact form' }
     ],
     hint: 'get in touch →'
+  },
+  {
+    slug: 'kinfolio',
+    path: '/projects/kinfolio',
+    eyebrow: 'Tucker Craig',
+    title: 'Kinfolio',
+    bracket: 'family history',
+    context: [
+      { text: 'Who belongs on this branch?', strong: true },
+      { text: 'How I use AI and archival records to research my family tree.' }
+    ],
+    hint: 'follow the records'
+  },
+  {
+    slug: 'blood',
+    path: '/projects/blood',
+    eyebrow: 'Tucker Craig',
+    title: 'Rust and Blood',
+    bracket: 'benchmarks',
+    context: [
+      { text: 'One transcript reader, three languages.', strong: true },
+      { text: 'Python 1,525 ms · Rust 316 ms · Blood 212 ms' }
+    ],
+    hint: 'compare the runs'
   },
   {
     slug: 'spawn-park',

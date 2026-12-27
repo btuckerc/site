@@ -1,4 +1,4 @@
-import { useState, useEffect, createContext, useContext } from 'react'
+import { startTransition, useState, useEffect, createContext, useContext } from 'react'
 import { safeGetItem, safeSetItem } from '../utils/safeStorage'
 
 const FontContext = createContext()
@@ -76,11 +76,14 @@ export const FontProvider = ({ children }) => {
   const [hydrated, setHydrated] = useState(false)
 
   useEffect(() => {
-    const stored = getStoredFontId()
-    if (stored !== 'neue-montreal') {
-      setFontId(stored)
-    }
-    setHydrated(true)
+    // Let the prerendered route finish hydrating before updating its parent context.
+    startTransition(() => {
+      const stored = getStoredFontId()
+      if (stored !== 'neue-montreal') {
+        setFontId(stored)
+      }
+      setHydrated(true)
+    })
   }, [])
 
   const canonicalFontId = getCanonicalFontId(fontId)
