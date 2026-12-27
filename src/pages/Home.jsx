@@ -69,19 +69,18 @@ const Home = () => {
           <RecentWork />
 
           <section className="home-feature mt-7 p-5 sm:p-7" aria-labelledby="workflow-title">
-            <p className="home-kicker">current model stack</p>
+            <p className="home-kicker">workflow</p>
             <h2 id="workflow-title" className="mt-2 font-mono text-2xl font-bold text-fg sm:text-3xl leading-tight">
               How I use coding agents
             </h2>
             <p className="mt-2.5 max-w-3xl text-pretty text-sm leading-6 text-muted sm:text-base sm:leading-7">
-              I build with Astra 6.3. Once it works, I ask Neon where I’m wasting time or memory.
+              I ask the agent to find a reference, design the change and then implement it. Lately I’ve been doing most of that with Astra.
             </p>
             <ModelStack />
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Link to="/workflow" className="tui-action tui-home-primary inline-flex items-center px-4 py-2 font-mono text-sm">
                 read the full workflow
               </Link>
-              <Link to="/workflow#council" className="tui-link-chip">how my council works</Link>
             </div>
           </section>
 
@@ -94,7 +93,7 @@ const Home = () => {
                   <h2 id="angl-title" className="mt-1 font-mono text-xl font-bold text-fg sm:text-2xl leading-tight">A lightweight browser for Mac</h2>
                 </div>
               </div>
-              <span className="home-status font-mono text-xs text-muted"><span className="text-accent" aria-hidden="true">●</span> Mac ZIP · 10.6 MB · v0.7.0</span>
+              <span className="home-status font-mono text-xs text-muted"><span className="text-accent" aria-hidden="true">●</span> Mac app · 24.1 MB · 46% smaller</span>
             </div>
             <p className="mt-3 text-pretty text-sm leading-6 text-muted sm:text-base sm:leading-7">{angl.blurb}</p>
             <div className="mt-5">
@@ -116,7 +115,7 @@ const Home = () => {
               <a href={angl.links.download} className="tui-action tui-home-primary inline-flex items-center px-4 py-2 font-mono text-sm" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note">
                 download for mac
               </a>
-              <Link to="/projects/blood#packing" className="tui-link-chip">how I shrank the scripts</Link>
+              <Link to="/projects/blood#packing" className="tui-link-chip">83% smaller browser scripts</Link>
               <a href={angl.links.github} className="tui-link-chip" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note">code</a>
             </div>
             <details className="mt-5">

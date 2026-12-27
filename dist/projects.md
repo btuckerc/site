@@ -6,9 +6,9 @@ Canonical: https://btuckerc.dev/projects
 
 ## Kinfolio (2026)
 
-A family tree where I can follow each branch back to the records behind it.
+A private family tree with QR invitations, photo albums and recorded interviews.
 
-I built Kinfolio so my family could share stories, photos and questions. I use AI to find leads, then check the scans myself.
+I choose what each relative can see and keep unsorted originals in a private drop box. My agents can search 162,608 newspaper pages locally in about two seconds.
 
 - **Stack**: Rust, SQLite, Tesseract, HTML
 - **Links**: [how it works](https://btuckerc.dev/projects/kinfolio)
@@ -47,14 +47,14 @@ I use Depth Pro 2 to estimate how far away everything is, then trace light throu
 
 I wanted a browser where I could hide every toolbar, find a tab by typing a few letters and open two pages side by side.
 
-I keep related tabs in a tree and use separate Containers to sign into the same site twice. The signed, notarized Mac download for angl 0.7.0 is a 10.6 MB ZIP for Apple Silicon on macOS 15 or later. The unsigned Windows 11 x64 beta comes as a 260 kB portable ZIP and uses Microsoft’s WebView2 runtime.
+I keep related tabs in a tree and use separate Containers to sign into the same site twice. I cut the Mac app from 44.7 MB to 24.1 MB, a 46% reduction. Most of the savings came from the ad blocker’s filter lists. The unsigned Windows 11 x64 beta comes as a 260 kB portable ZIP and uses Microsoft’s WebView2 runtime.
 
 - **Stack**: Swift, AppKit, WebKit, Rust, Blood, WebView2
 - **Highlights**:
   - ⌘T searches tabs, bookmarks, history and the archive. ⌘K opens commands.
   - Site controls for JavaScript, ad blocking, dark mode and volume
   - Bitwarden autofill and passkeys, plus the Apple Passwords picker
-  - In development for Mac, Reader and Copy Page as Markdown use sandboxed Blood tools. Packing the AdGuard and Dark Reader scripts with Blood cut their combined size from 946,227 to 163,402 bytes.
+  - Reader and Copy Page as Markdown use sandboxed Blood tools. Packing the AdGuard and Dark Reader scripts with Blood cut their combined size by 83%, from 946,227 to 163,402 bytes.
 - **Links**: [github](https://github.com/btuckerc/angl-browser) · [download](https://github.com/btuckerc/angl-browser/releases/latest)
 
 ## winstream (2026)

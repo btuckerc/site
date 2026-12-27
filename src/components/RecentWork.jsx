@@ -7,22 +7,13 @@ export default function RecentWork() {
     <section aria-label="Recent work" className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
       <article className="home-report tui-panel p-5 sm:p-7">
         <p className="home-kicker">Kinfolio</p>
-        <h2>A question in the family tree</h2>
-        <svg viewBox="0 0 356 108" aria-hidden="true" className="home-lineage">
-          <g stroke="currentColor" strokeWidth="1.5" fill="none">
-            <path d="M64 72v-18h114V36M292 72v-18H178" strokeDasharray="4 4" />
-            <rect x="121" y="2" width="114" height="34" />
-            <rect x="4" y="72" width="120" height="34" />
-            <rect x="213" y="72" width="139" height="34" />
-          </g>
-          <g fill="currentColor" textAnchor="middle" fontSize="15">
-            <text x="178" y="24">Ruth</text>
-            <text x="64" y="94">Mother?</text>
-            <text x="282" y="94">Grandmother?</text>
-          </g>
-        </svg>
-        <p className="text-sm leading-6 text-muted">One faint word in a will could move a whole branch of Ada’s family tree. Compare the records in this fictional example.</p>
-        <Link className="tui-link-chip" to="/projects/kinfolio" aria-label="Follow the records in Kinfolio">follow the records</Link>
+        <h2>Applying AI to the family tree</h2>
+        <div className="home-kinfolio">
+          <img src="/media/kinfolio/invite.webp" alt="Sample Kinfolio invitation" width="750" height="1050" />
+          <p>Searching 162,608 newspaper pages <strong>4.4 min → 2 sec</strong></p>
+        </div>
+        <p className="text-sm leading-6 text-muted">I send relatives a QR code to join our private family tree. They can add photos and recordings. I use AI to look up our family in old newspapers.</p>
+        <Link className="tui-link-chip" to="/projects/kinfolio">how Kinfolio works</Link>
       </article>
       <article className="home-report tui-panel p-5 sm:p-7">
         <p className="home-kicker">Rust and Blood</p>

@@ -153,7 +153,7 @@ try {
     }
     if (
       (meta.route === '/' || meta.route === '/workflow') &&
-      !['GPT-6.3 Astra', 'Gemini 4 Neon'].every((model) => mdText.includes(model))
+      !['GPT-6.3 Astra', 'Claude Opus', 'Gemini 4 Neon'].every((model) => mdText.includes(model))
     ) {
       console.error(`✗ ${meta.mdPath} missing the current model stack`)
       failed++

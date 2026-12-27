@@ -10,13 +10,13 @@
 
 ## Core Pages
 - [Tucker Craig — Projects, Apps & AI Workflow (btuckerc.dev)](https://btuckerc.dev/) ([Markdown](https://btuckerc.dev/index.md)): Kinfolio family research, Rust and Blood benchmarks, everyday apps, and how Tucker builds with coding agents.
-- [How I build with AI — Tucker Craig](https://btuckerc.dev/workflow) ([Markdown](https://btuckerc.dev/workflow.md)): How Tucker builds with Astra, optimizes with Neon, and checks what the council finds.
+- [How I use coding agents — Tucker Craig](https://btuckerc.dev/workflow) ([Markdown](https://btuckerc.dev/workflow.md)): How Tucker works with Astra by default, brings in Opus for technical questions and uses Neon for optimization.
 - [About — Tucker Craig](https://btuckerc.dev/about) ([Markdown](https://btuckerc.dev/about.md)): Biography, background (Davidson College, The Nuances), current engineering focus, and verified cross-domain identity links.
 - [Projects — Tucker Craig](https://btuckerc.dev/projects) ([Markdown](https://btuckerc.dev/projects.md)): Reviewed catalog of 34 software, systems, iOS, macOS, Windows, and music/hardware projects (open-source repos and local builds).
 - [Contact — Tucker Craig](https://btuckerc.dev/contact) ([Markdown](https://btuckerc.dev/contact.md)): Direct email, contact form, and verified social/developer profiles for Tucker Craig.
 
 ## Case Studies
-- [Kinfolio — How I Research My Family Tree — Tucker Craig](https://btuckerc.dev/projects/kinfolio) ([Markdown](https://btuckerc.dev/projects/kinfolio.md)): How Kinfolio ties family stories to archival records, with AI-assisted research and human review.
+- [Kinfolio — Applying AI to the Family Tree — Tucker Craig](https://btuckerc.dev/projects/kinfolio) ([Markdown](https://btuckerc.dev/projects/kinfolio.md)): Kinfolio’s QR invitations, family permissions, private drop box, local newspaper search and AI photo tools.
 - [Rust and Blood — Migration Benchmarks — Tucker Craig](https://btuckerc.dev/projects/blood) ([Markdown](https://btuckerc.dev/projects/blood.md)): Measured tradeoffs in speed, memory use and packaged size when moving work to Rust and Blood.
 - [Spawn Park — Multiplayer Browser Game and Build Report — Tucker Craig](https://btuckerc.dev/projects/spawn-park) ([Markdown](https://btuckerc.dev/projects/spawn-park.md)): Play Spawn Park and explore how Tucker Craig built a multiplayer browser game with coding agents.
 - [Glasswork: Ray-Traced Full-Frame Lens Emulation on iPhone — Tucker Craig](https://btuckerc.dev/projects/glasswork) ([Markdown](https://btuckerc.dev/projects/glasswork.md)): Interactive lens comparison and walkthrough of Glasswork: Depth Pro 2 Core ML depth estimation, ray-traced lens point-spread functions (Planar 50mm, Summilux 35mm, Nikkor 85mm, Biotar 58mm), and layered linear-light Metal rendering.

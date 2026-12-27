@@ -8,71 +8,40 @@ import '../styles/project-navigation.css'
 import '../styles/kinfolio.css'
 
 const sections = [
-  ['branch', 'The tree', 'Was Ruth Ada’s mother?'],
-  ['records', 'AI research', 'One will, three readings'],
-  ['estimates', 'Estimates', 'How uncertainty adds up'],
-  ['review', 'Second opinions', 'When did a second reader change my mind?'],
+  ['invite', 'QR invitations', 'Inviting the family'],
+  ['access', 'Permissions', 'What each person can see'],
+  ['drop-box', 'Drop box', 'Photos, recordings and documents'],
+  ['research', 'AI research', 'Searching 162,608 newspaper pages'],
+  ['studio', 'Photo Studio', 'Working with old photographs'],
 ]
 const ids = sections.map(([id]) => id)
-
-function Branch() {
-  const [cut, setCut] = useState(false)
-  return (
-    <figure className="kf-figure">
-      <figcaption>Fictional family · Ada’s ancestors</figcaption>
-      <div className="kf-tree" data-cut={cut} aria-hidden="true">
-        <div className="kf-row">
-          {['Nell', 'Silas', 'June', 'Amos'].map(name => <span key={name}>{name}</span>)}
-        </div>
-        <svg viewBox="0 0 400 40" preserveAspectRatio="none">
-          <path d="M50 0 V10 Q50 20 60 20 H140 Q150 20 150 10 V0 M100 20 V40" />
-          <path d="M250 0 V10 Q250 20 260 20 H340 Q350 20 350 10 V0 M300 20 V40" />
-        </svg>
-        <div className="kf-row">
-          <span>Ruth</span><span>John</span>
-        </div>
-        <svg viewBox="0 0 400 56" preserveAspectRatio="none">
-          <path className="kf-lead" d="M100 0 V16 Q100 28 112 28 H184 Q196 28 196 40 V56" />
-          <path d="M300 0 V16 Q300 28 288 28 H216 Q204 28 204 40 V56" />
-        </svg>
-        <div className="kf-row"><span>Ada</span></div>
-      </div>
-      <div className="kf-controls">
-        <button type="button" onClick={() => setCut(!cut)}>
-          {cut ? 'Restore Ruth’s link' : 'Remove Ruth’s link'}
-        </button>
-        <p role="status">{cut
-          ? '3 ancestors left. Ada still connects to John and his parents, June and Amos.'
-          : '6 ancestors. Ada’s father is John, son of June and Amos. The dashed link to Ruth adds her parents, Nell and Silas.'}</p>
-      </div>
-    </figure>
-  )
-}
-
-const readings = [
-  ['Index', 'Probate index · entry 82', 'Ada, ', 'daughter', ' of Ruth', 'The index points to a page in Ruth’s will. I keep the page number so I can check what the clerk actually wrote.'],
-  ['Family notes', 'Notebook · leaf 7', 'Ruth left her ', 'daughter', ' Ada the clock.', 'The footnote cites entry 82. Both mentions of “daughter” trace back to the same index.'],
-  ['Will', 'Will book B · p. 41 · line 8', 'To my ', '[grand?]daughter', ' Ada I give my clock.', 'Those faint letters could make Ruth Ada’s grandmother. I’d compare the clerk’s handwriting on nearby pages and look for Ada’s baptism record.'],
+const levels = [
+  ['Tree only', 'The server sends names and relationships. Dates, photos, documents and research notes stay off the device.'],
+  ['View only', 'They can explore the whole family, read biographies, flip through albums, see places on the map and download original records.'],
+  ['View and add', 'They can also add photos, recordings, dates and memories to a person’s profile. They can edit or take back their own contributions.'],
 ]
 
-function Record() {
-  const [selected, setSelected] = useState(2)
+function Access() {
+  const [level, setLevel] = useState(0)
   return (
-    <figure className="kf-figure">
-      <figcaption>Fictional excerpts · compare the wording</figcaption>
-      <div className="kf-buttons" role="group" aria-label="Choose a record">
-        {readings.map(([label], i) => (
-          <button key={label} type="button" aria-pressed={i === selected} onClick={() => setSelected(i)}>{label}</button>
+    <figure className="kf-access">
+      <figcaption className="sr-only">Compare family permissions</figcaption>
+      <div role="group" aria-label="Access level" className="kf-levels">
+        {levels.map(([label], i) => (
+          <button key={label} type="button" aria-pressed={level === i} onClick={() => setLevel(i)}>{label}</button>
         ))}
       </div>
       <div aria-live="polite" aria-atomic="true">
-        {readings.map(([label, locator, start, word, end, note], i) => (
-          <div key={label} hidden={i !== selected} className="kf-reading">
-            <blockquote className="kf-paper">
-              <p>{locator}</p>
-              {start}<mark>{word}</mark>{end}
-            </blockquote>
-            <p className="kf-note">{note}</p>
+        {levels.map(([label, text], i) => (
+          <div className="kf-permission" key={label} hidden={level !== i}>
+            <ul aria-label={label}>
+              {['Family tree', 'Albums and records', 'Add to a profile'].map((feature, j) => (
+                <li key={feature}><span aria-hidden="true">{i >= j ? '✓' : '−'}</span>{feature}
+                  <span className="sr-only">{i >= j ? ' allowed' : ' unavailable'}</span>
+                </li>
+              ))}
+            </ul>
+            <p><strong>{label}.</strong> {text}</p>
           </div>
         ))}
       </div>
@@ -80,28 +49,87 @@ function Record() {
   )
 }
 
-function Estimates() {
-  const [first, setFirst] = useState(70)
+function Comparison({ label, rows }) {
+  const max = Math.max(...rows.map(([, value]) => value))
   return (
-    <figure className="kf-figure">
-      <figcaption>Illustrative estimates · one possible line</figcaption>
-      <label className="kf-slider">
-        <span>Chance Ruth is Ada’s mother <strong>{first}%</strong></span>
-        <input type="range" min="20" max="90" step="10" value={first}
-          aria-label="Chance Ruth is Ada’s mother" aria-valuetext={first + '%'}
-          onChange={event => setFirst(Number(event.target.value))} />
-      </label>
-      <div className="kf-bars">
-        {[['Ada → Ruth?', first], ['Ada → Ruth? → Nell?', first * 0.8]].map(([line, odds]) => (
-          <div key={line}>
-            <p>{line} <strong>{odds}%</strong></p>
-            <div className="kf-track"><div style={{ width: odds + '%' }} /></div>
+    <figure className="kf-comparison">
+      <figcaption>{label}</figcaption>
+      <dl>
+        {rows.map(([name, value, display]) => (
+          <div key={name}>
+            <dt>{name}</dt>
+            <dd>
+              <span className="kf-track" aria-hidden="true"><span style={{ width: (100 * value / max) + '%' }} /></span>
+              {display}
+            </dd>
           </div>
         ))}
-      </div>
-      <p className="kf-note" aria-live="polite">Given that Ruth is the right person, put the chance of Nell being her mother at 80%. For both links to hold, that gives {first}% × 80% = {first * 0.8}%.</p>
+      </dl>
     </figure>
   )
+}
+
+const content = {
+  invite: (
+    <div className="kf-split">
+      <figure className="kf-card">
+        <img src="/media/kinfolio/invite.webp" width="750" height="1050" alt="Sample 5 by 7 inch Kinfolio invitation with a dogwood illustration and a QR code" />
+        <figcaption>This sample code opens this page.</figcaption>
+      </figure>
+      <div>
+        <p>One card works for a whole household. For my cousins, I can set it to open the tree on our grandparents. The QR code holds a random link with no family names or email addresses.</p>
+        <ol className="kf-steps">
+          <li>Scan the card</li>
+          <li>Sign in with Google</li>
+          <li>I approve the request and choose what to share</li>
+        </ol>
+        <p>By default, nobody sees the tree until I approve them. For a reunion I can let up to 20 new guests in automatically, then the card goes back to asking for approval.</p>
+      </div>
+    </div>
+  ),
+  access: (
+    <>
+      <Access />
+      <p>Cloudflare Access handles sign-in. The Rust server checks permissions for each family on every request. Choosing where the tree opens doesn’t restrict someone to that branch.</p>
+      <p>Pausing a printed invitation stops new requests. I can revoke an existing member’s access separately. Only I can manage accounts, see the private research files or edit the original interview.</p>
+    </>
+  ),
+  'drop-box': (
+    <div className="kf-split kf-files">
+      <figure>
+        <img src="/media/kinfolio/box.webp" width="815" height="1056" loading="lazy" decoding="async" alt="Kinfolio’s owner-only drop box showing a reunion video and a scanned photo album in the inbox" />
+        <figcaption>My drop box with sample files.</figcaption>
+      </figure>
+      <div>
+        <h3>My private inbox</h3>
+        <p>If someone hands me a stack of photos, I can scan the whole thing, drop the files into Kinfolio and add a note about where they came from. The originals stay private while I sort them out. Each file can be up to 2 GiB.</p>
+        <h3>What relatives can add</h3>
+        <p>Someone with permission can put a recording or a photo right on a relative’s page. Kinfolio strips location and device details from shared recordings. If the person on the page isn’t known to be an adult, I review the addition first.</p>
+        <p>I can also send a question to one relative. They get a link to just that question and can answer it from their phone.</p>
+      </div>
+    </div>
+  ),
+  research: (
+    <>
+      <p>I download public newspapers in bulk. My agents search the text on my machine, so the newspaper site never sees the names I look up.</p>
+      <div className="kf-results">
+        <Comparison label="Time to search the collection" rows={[['Before', 264, '4.4 min'], ['Now', 2, '2 sec']]} />
+        <Comparison label="Known articles found" rows={[['Before', 31, '31 of 54'], ['Now', 42, '42 of 54']]} />
+      </div>
+      <p>That saves a little over four minutes per search. I tested it on 54 articles I’d already found. Searching for initials and abbreviated names picked up 11 more of them.</p>
+      <h3>How I check a match</h3>
+      <p>One agent finds the record. I give another agent just the scan and the entry number so it can read the handwriting without seeing the first agent’s guess. I compare both readings with the original before I add the relationship.</p>
+      <p>Kinfolio keeps the citation with the relationship. If I take it out, I can see which other conclusions depended on it.</p>
+    </>
+  ),
+  studio: (
+    <>
+      <p>I can bring out faint writing, enlarge a print with Swin2SR or colorize it with DDColor. I can flip back to the original at the same zoom to check what the model filled in. I keep the original as the source.</p>
+      <Comparison label="Preparing 100 image tiles for enlargement" rows={[['Before', 12.53, '12.53 ms'], ['Now', 7.94, '7.94 ms']]} />
+      <p>Using Blood cut the time to prepare those tiles by 37% in a development test. The model still takes most of the time. For small tiles I kept NumPy.</p>
+      <Link className="tui-link-chip mt-5" to="/projects/blood#kinfolio">Kinfolio’s Rust and Blood benchmarks</Link>
+    </>
+  ),
 }
 
 export default function Kinfolio() {
@@ -128,10 +156,10 @@ export default function Kinfolio() {
             </aside>
             <article className="story-article">
               <header className="case-study-header">
-                <p className="case-study-eyebrow">projects / kinfolio</p>
+                <p className="case-study-eyebrow">Applying AI to the family tree</p>
                 <h1 className="tui-page-title mt-3 text-3xl font-bold leading-tight sm:text-4xl">Kinfolio</h1>
                 <p className="case-study-copy mt-4">
-                  I built Kinfolio to research my family history. Relatives can add what they remember. I can trace a relationship to a particular page and see what changes if I misread one word.
+                  I built Kinfolio so my family could go through old photos together, put names to faces and record what they remember. I use AI to help me find the newspaper articles, census pages and other records that go with those stories.
                 </p>
               </header>
               <details className="story-nav-mobile" ref={mobile}>
@@ -142,7 +170,7 @@ export default function Kinfolio() {
               </details>
               <div className="technical-readability-panel space-y-10">
                 {sections.map(([id, , title], i) => (
-                  <section key={id} className="case-study-section scroll-mt-24" id={id} aria-labelledby={id + '-title'}>
+                  <section key={id} className="case-study-section kf-section scroll-mt-24" id={id} aria-labelledby={id + '-title'}>
                     <p className="case-study-kicker">0{i + 1}</p>
                     <h2 className="case-study-section-title mt-2" id={id + '-title'}><a href={'#' + id}>{title}</a></h2>
                     {content[id]}
@@ -156,76 +184,4 @@ export default function Kinfolio() {
       </div>
     </>
   )
-}
-
-const content = {
-  branch: (
-    <>
-      <Branch />
-      <p className="case-study-copy mt-4">
-        Kinfolio builds a standalone HTML book from a research file. In the book I can remove a link to preview the tree. The source pages and profiles stay intact.
-      </p>
-      <p className="case-study-copy mt-4">
-        Each relationship is a claim with a citation and my reasoning. If I withdraw a claim, the Rust validator flags any reviewed conclusion I marked as depending on it.
-      </p>
-    </>
-  ),
-  records: (
-    <>
-      <p className="case-study-copy mt-4">
-        I tell the search agent who I’m looking for. I give a second AI agent just the scan and an entry number. That way my guess about Ruth can’t influence how it reads the handwriting.
-      </p>
-      <ol className="kf-run">
-        <li>
-          <strong>Search agent</strong>
-          <p>Look for evidence that Ruth was Ada’s mother or her grandmother. Follow index entry 82 to the will, then log the volume, page and image number.</p>
-        </li>
-        <li>
-          <strong>Independent reader</strong>
-          <p>Read line 8 in the original scan. Keep the spelling and mark doubtful letters in brackets before seeing anyone else’s transcript.</p>
-        </li>
-        <li>
-          <strong>My review</strong>
-          <p>Compare the readings against the scan. When a disagreement changes the generation, keep both claims open and name the next record to check.</p>
-        </li>
-      </ol>
-      <Record />
-      <p className="case-study-copy mt-4">
-        To find other mentions, Kinfolio runs Tesseract on images and indexes pages locally with SQLite FTS5. A search for names and aliases ranks pages by how many distinct phrases match. If two people share a name, both stay on the list.
-      </p>
-    </>
-  ),
-  estimates: (
-    <>
-      <p className="case-study-copy mt-4">
-        Where the evidence runs out, I can sketch a possible line. I assign odds to each candidate and leave room for someone I haven’t found.
-      </p>
-      <Estimates />
-      <p className="case-study-copy mt-4">
-        The tree shows the odds for the whole line beside a rival explanation. Opening a name reveals the evidence for and against it and the record that could settle it. Estimates stay out of family counts and exported books.
-      </p>
-    </>
-  ),
-  review: (
-    <>
-      <figure className="kf-figure">
-        <figcaption>36 real relationships under review · one dot per estimate</figcaption>
-        {[['40–84%', 15, 7], ['85–99%', 21, 0]].map(([range, count, changed]) => (
-          <div className="kf-review" key={range}>
-            <p>Started at {range}</p>
-            <div className="kf-dots" aria-hidden="true">
-              {Array.from({ length: count }, (_, i) => <span key={i} data-changed={i < changed} />)}
-            </div>
-            <p><strong>{changed} of {count}</strong> moved to another range</p>
-          </div>
-        ))}
-      </figure>
-      <p className="case-study-copy mt-4">
-        I asked independent readers to assess the evidence before seeing the first estimate.
-        All seven changes came from the less certain group. That’s where I start now.
-        An unchanged estimate can still be wrong.
-      </p>
-      <Link className="tui-link-chip mt-4" to="/projects/blood#kinfolio">how I packed Kinfolio’s pages</Link>
-    </>
-  ),
 }

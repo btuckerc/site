@@ -41,8 +41,8 @@ const cards = [
     title: 'Tucker Craig',
     bracket: 'workflow',
     context: [
-      { text: 'How I build with AI.', strong: true },
-      { text: 'Small tasks, real testing, and building the tools I actually want to use.' }
+      { text: 'How I use coding agents.', strong: true },
+      { text: 'How I find references, design a change and implement it with Astra, Opus and Neon.' }
     ],
     hint: 'read →'
   },
@@ -89,10 +89,10 @@ const cards = [
     title: 'Kinfolio',
     bracket: 'family history',
     context: [
-      { text: 'Who belongs on this branch?', strong: true },
-      { text: 'How I use AI and archival records to research my family tree.' }
+      { text: 'Applying AI to the family tree', strong: true },
+      { text: 'QR invitations, a private drop box and 162,608 newspaper pages I can search in two seconds.' }
     ],
-    hint: 'follow the records'
+    hint: 'how Kinfolio works'
   },
   {
     slug: 'blood',

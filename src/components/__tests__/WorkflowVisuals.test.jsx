@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import ModelStack from '../ModelStack'
 import {
-  CouncilExample,
+  ReferenceExample,
   FinishingGap,
   RealCheckCases,
   ToolingSystemMap,
@@ -12,63 +12,30 @@ import {
 } from '../WorkflowVisuals'
 
 describe('WorkflowVisuals', () => {
-  it.each([false, true])('shows both models without interaction (detailed=%s)', (detailed) => {
-    render(<ModelStack detailed={detailed} />)
-    const stack = screen.getByRole('group', { name: 'Current model stack' })
-    const models = within(stack).getAllByRole('heading')
-    expect(models).toHaveLength(2)
-    expect(models[0]).toHaveTextContent('GPT-6.3 Astra')
-    expect(models[1]).toHaveTextContent('Gemini 4 Neon')
-    expect(stack).toHaveTextContent('sidebar')
-    expect(stack).toHaveTextContent('screenshot')
-    expect(stack).toHaveTextContent('Codex')
-    expect(stack).toHaveTextContent('Antigravity')
-    expect(stack.querySelectorAll('.model-note')).toHaveLength(detailed ? 1 : 0)
+  it('shows the default model, technical second opinion and optimizer', () => {
+    render(<ModelStack />)
+    const models = screen.getAllByRole('term')
+    expect(models.map(model => model.textContent)).toEqual(['GPT-6.3 Astra', 'Claude Opus', 'Gemini 4 Neon'])
+    const jobs = screen.getAllByRole('definition')
+    expect(jobs[0]).toHaveTextContent(/default/)
+    expect(jobs[1]).toHaveTextContent(/technical/)
+    expect(jobs[2]).toHaveTextContent(/optimization/i)
   })
 
-  it('switches both requests and the project detail together by keyboard and pointer', async () => {
+  it('switches all three steps and the measured result by keyboard and pointer', async () => {
     const user = userEvent.setup()
-    render(<ModelStack detailed />)
-    const stack = screen.getByRole('group', { name: 'Current model stack' })
-    const project = name => within(stack).getByRole('button', { name })
+    render(<ReferenceExample />)
+    const project = name => screen.getByRole('button', { name })
     expect(project('angl browser')).toHaveAttribute('aria-pressed', 'true')
-    expect(stack).toHaveTextContent(/420\s*ms/)
+    expect(screen.getByText(/44.7 MB → 24.1 MB/)).toBeVisible()
+    expect(within(screen.getByRole('list')).getAllByRole('listitem')).toHaveLength(3)
     project('Dictation').focus()
     await user.keyboard('{Enter}')
-    expect(project('Dictation')).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('list')).toHaveTextContent('240 generated examples')
     expect(project('angl browser')).toHaveAttribute('aria-pressed', 'false')
-    expect(stack).toHaveTextContent(/recording light/i)
-    expect(stack).toHaveTextContent(/delay/i)
-    expect(stack).not.toHaveTextContent(/screenshot/)
-    await user.click(project('Herdwick'))
-    expect(stack).toHaveTextContent(/how many times/i)
-    expect(stack).toHaveTextContent(/scrolling back/i)
-    expect(within(stack).getAllByRole('button', { pressed: true })).toHaveLength(1)
-  })
-
-  it('adds independent questions for riskier changes and a full council', async () => {
-    const user = userEvent.setup()
-    render(<MemoryRouter><CouncilExample /></MemoryRouter>)
-    const reviews = screen.getByRole('list', { name: 'Example questions' })
-    const reviewers = () => within(reviews).getAllByRole('listitem').map(item => item.querySelector('strong').textContent)
-    const two = screen.getByRole('radio', { name: 'Council' })
-    expect(two).toBeChecked()
-    expect(reviewers()).toEqual(['Astra', 'Neon'])
-    expect(reviews).toHaveTextContent(/sleeping tab/)
-
-    two.focus()
-    await user.keyboard('{ArrowRight}')
-    expect(screen.getByRole('radio', { name: 'Higher risk' })).toBeChecked()
-    expect(reviewers()).toEqual(['Astra', 'Neon', 'Astra'])
-
-    await user.click(screen.getByRole('radio', { name: 'Full council' }))
-    expect(screen.getByRole('radio', { name: 'Full council' })).toBeChecked()
-    expect(reviewers()).toEqual(['Astra', 'Neon', 'Astra', 'Neon'])
-    const questions = within(reviews).getAllByRole('listitem').map(item => item.querySelector('span').textContent)
-    expect(new Set(questions).size).toBe(4)
-
-    await user.click(two)
-    expect(reviewers()).toEqual(['Astra', 'Neon'])
+    await user.click(project('Kinfolio'))
+    expect(screen.getByRole('list')).toHaveTextContent('162,608')
+    expect(screen.getByRole('button', { pressed: true })).toHaveTextContent('Kinfolio')
   })
 
   it('switches verification cases with honest range bands, process diagram, transcription benchmark, and SSH topology', async () => {
@@ -162,7 +129,7 @@ describe('WorkflowVisuals', () => {
   it('renders every visual figure with an explicit figcaption and paired finishing ledger', () => {
     const { container } = render(
       <MemoryRouter>
-        <CouncilExample />
+        <ReferenceExample />
         <RealCheckCases />
         <WorktreeDiagram />
         <ToolingSystemMap />

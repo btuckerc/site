@@ -4,9 +4,9 @@ Personal portfolio for [btuckerc.dev](https://btuckerc.dev). The site is a React
 
 ## Current Focus
 
-The homepage features the interactive Kinfolio family history study and the
-Rust and Blood migration benchmarks. Kinfolio uses a fictional family for
-the interactive examples. Keep source records, identities and interview
+The homepage links to a tour of Kinfolio and the
+Rust and Blood migration benchmarks. Kinfolio shows sample files and a QR code that
+links to the public write-up. Keep source records, identities and interview
 material out of the public build. When updating benchmarks, distinguish
 internal measurements from released app sizes and whole-app performance.
 The projects page is a reviewed list of authored public work.

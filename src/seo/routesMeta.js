@@ -75,11 +75,11 @@ export const ROUTES_META = [
   {
     route: '/workflow',
     mdPath: '/workflow.md',
-    title: 'How I build with AI — Tucker Craig',
+    title: 'How I use coding agents — Tucker Craig',
     description:
-      'How Tucker Craig builds apps with GPT-6.3 Astra, optimizes them with Gemini 4 Neon, and uses a council for independent reviews.',
+      'How Tucker Craig finds references, designs changes and implements them with GPT-6.3 Astra, Claude Opus and Gemini 4 Neon.',
     image: `${SITE_URL}/og/workflow.jpg`,
-    imageAlt: 'Tucker Craig, workflow: how I build with AI.',
+    imageAlt: 'Tucker Craig, workflow: how I use coding agents.',
     type: 'article',
     schemaType: 'TechArticle',
     datePublished: '2026-09-12',
@@ -90,7 +90,7 @@ export const ROUTES_META = [
     ],
     llmsSection: 'Core Pages',
     llmsSummary:
-      'How Tucker builds with Astra, optimizes with Neon, and checks what the council finds.',
+      'How Tucker works with Astra by default, brings in Opus for technical questions and uses Neon for optimization.',
   },
   {
     route: '/about',
@@ -133,10 +133,10 @@ export const ROUTES_META = [
   {
     route: '/projects/kinfolio',
     mdPath: '/projects/kinfolio.md',
-    title: 'Kinfolio — How I Research My Family Tree — Tucker Craig',
-    description: 'Follow a family history question through Kinfolio. See how Tucker Craig uses AI to find leads, checks original records and keeps uncertainty visible in the tree.',
+    title: 'Kinfolio — Applying AI to the Family Tree — Tucker Craig',
+    description: 'Inside Tucker Craig’s private family tree, from QR invitations and a drop box for original photos to AI searches across 162,608 newspaper pages.',
     image: SITE_URL + '/og/kinfolio.jpg',
-    imageAlt: 'Kinfolio by Tucker Craig. Who belongs on this branch?',
+    imageAlt: 'Kinfolio by Tucker Craig. Applying AI to the family tree.',
     type: 'article',
     schemaType: 'TechArticle',
     datePublished: '2026-12-27',
@@ -147,7 +147,7 @@ export const ROUTES_META = [
       { label: 'Kinfolio', route: '/projects/kinfolio' },
     ],
     llmsSection: 'Case Studies',
-    llmsSummary: 'How Kinfolio ties family stories to archival records, with AI-assisted research and human review.',
+    llmsSummary: 'Kinfolio’s QR invitations, family permissions, private drop box, local newspaper search and AI photo tools.',
   },
   {
     route: '/projects/blood',

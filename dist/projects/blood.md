@@ -96,7 +96,9 @@ AdGuard and Dark Reader scripts
 
 Full puzzle collection
 
-I run Blood’s compressor when I update these files. In Inkjoin I also changed how I store clues, so the savings include both changes. I measured these files in development builds before packaging either app for download.
+I run Blood’s compressor when I update these files. In Inkjoin I also changed how I store clues, so the savings include both changes.
+
+The angl Mac app went from 44.7 MB to 24.1 MB, a 46% reduction. Both builds already had the packed scripts. Nearly all of the 20.6 MB came from compressing the filter lists with LZFSE and removing an extra text copy.
 
 ## Sharing code across Kinfolio’s 15 pages
 

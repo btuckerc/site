@@ -38,7 +38,7 @@ const CommandPalette = ({ isOpen, onClose, returnFocusRef = null }) => {
     {
       id: 'workflow',
       title: 'open workflow',
-      description: 'how i build with AI',
+      description: 'how I use coding agents',
       action: () => navigate('/workflow'),
       focusTarget: '#main-content',
       keywords: ['workflow', 'ai', 'agents', 'harness', 'verification', 'build']
@@ -62,7 +62,7 @@ const CommandPalette = ({ isOpen, onClose, returnFocusRef = null }) => {
     {
       id: 'kinfolio',
       title: 'open Kinfolio',
-      description: 'family history, AI and archival research',
+      description: 'QR invitations, family permissions and AI research',
       action: () => navigate('/projects/kinfolio'),
       focusTarget: '#main-content',
       keywords: ['kinfolio', 'family', 'tree', 'genealogy', 'research', 'ai']

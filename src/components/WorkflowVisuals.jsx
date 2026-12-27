@@ -148,7 +148,7 @@ const WORKTREE_STATUS = {
 const TOOLING_STAGES = [
   { id: 'direct', num: '01', label: 'Plan' },
   { id: 'build', num: '02', label: 'Worktrees' },
-  { id: 'council', num: '03', label: 'Council' },
+  { id: 'review', num: '03', label: 'Review' },
   { id: 'test', num: '04', label: 'Test build' },
 ]
 
@@ -168,8 +168,8 @@ const TOP_TOOLS = [
   {
     id: 'pace-bar',
     role: 'Usage',
-    stageTag: '02 worktrees · 03 council',
-    stages: ['build', 'council'],
+    stageTag: '02 worktrees · 03 review',
+    stages: ['build', 'review'],
     name: 'Pace Bar',
     desc: 'I can see how much of my usage limit I’ve got left without leaving the Mac menu bar.',
     links: [
@@ -183,8 +183,8 @@ const BOTTOM_TOOLS = [
   {
     id: 'herdwick',
     role: 'Away from desk',
-    stageTag: '03 council · 04 test',
-    stages: ['council', 'test'],
+    stageTag: '03 review · 04 test',
+    stages: ['review', 'test'],
     name: 'Herdwick',
     desc: 'I get a notification on my phone when an agent needs input or finishes. I can read the changes and reply from there.',
     links: [
@@ -196,9 +196,9 @@ const BOTTOM_TOOLS = [
     id: 'boilerplate',
     role: 'Rules & agent-run',
     stageTag: '01–04',
-    stages: ['direct', 'build', 'council', 'test'],
+    stages: ['direct', 'build', 'review', 'test'],
     name: 'Boilerplate',
-    desc: 'I keep my agent instructions, the council skill, and agent-run in my dotfiles so they’re the same on Mac and Linux.',
+    desc: 'I keep my agent instructions, the relay skill and agent-run in my dotfiles so they’re the same on Mac and Linux.',
     links: [
       { label: 'browse config', href: 'https://github.com/btuckerc/boilerplate' },
     ],
@@ -232,48 +232,67 @@ function barPct(value, max) {
   return Math.max(4, Math.min(100, Math.round((value / max) * 100)))
 }
 
-const reviewQuestions = [
-  { name: 'Astra', question: 'If I move across three tabs quickly, which preview shows up?' },
-  { name: 'Neon', question: 'Does hovering over a sleeping tab load the page?' },
-  { name: 'Astra', question: 'What if I close the tab while the thumbnail is still loading?' },
-  { name: 'Neon', question: 'With previews turned off, is the browser still taking snapshots?' },
+const examples = [
+  {
+    project: 'angl browser',
+    steps: [
+      'I checked which files took up the most space in the Mac app. The filter lists alone accounted for 25.8 MB.',
+      'Keep one compressed copy of the rules. Check that the ad blocker can still load them on a fresh install.',
+      'I removed the extra copy and compressed the lists with LZFSE.',
+    ],
+    result: 'Mac app size',
+    before: '44.7 MB',
+    after: '24.1 MB',
+  },
+  {
+    project: 'Dictation',
+    steps: [
+      'I used the old matcher’s answers on 240 generated examples as my reference.',
+      'Most of the time my custom vocabulary stays the same between recordings. I can keep it in memory until I edit it.',
+      'I cached the dictionary and ran all 240 examples again. Every answer matched.',
+    ],
+    result: 'Median match time for 507 words',
+    before: '378 µs',
+    after: '94.5 µs',
+  },
+  {
+    project: 'Kinfolio',
+    steps: [
+      'I had 54 newspaper articles in my family tree. The search could only find 31 of them.',
+      'An obituary might give a full name where a wedding announcement only gives initials. I wanted to find both.',
+      'I added searches for initials and abbreviations, then ran the same test across 162,608 pages.',
+    ],
+    result: 'Known articles found',
+    before: '31 of 54',
+    after: '42 of 54',
+  },
 ]
 
-export function CouncilExample() {
-  const [count, setCount] = useState(2)
-  const group = useId()
-
+export function ReferenceExample() {
+  const [selected, setSelected] = useState(0)
   return (
-    <figure className="council-example">
-      <figcaption>
-        <span className="wf-visual-kicker">angl browser</span>
-        <strong>What I’d ask about tab previews</strong>
-      </figcaption>
-      <div className="council-controls">
-        <div role="radiogroup" aria-label="Review size">
-          {['Council', 'Higher risk', 'Full council'].map((label, index) => (
-            <label key={label}>
-              <input
-                type="radio"
-                className="sr-only"
-                name={group}
-                checked={index + 2 === count}
-                onChange={() => setCount(index + 2)}
-                value={index + 2}
-              />
-              <span><i aria-hidden="true">[</i>{label}<i aria-hidden="true">]</i></span>
-            </label>
-          ))}
-        </div>
-      </div>
-      <ul className="council-questions" aria-live="polite" aria-label="Example questions">
-        {reviewQuestions.slice(0, count).map(({ name, question }) => (
-          <li className={`model-${name.toLowerCase()}`} key={question}>
-            <strong>{name}</strong>
-            <span>{question}</span>
-          </li>
+    <figure className="wf-visual wf-examples">
+      <figcaption className="sr-only">How I work through a change</figcaption>
+      <div role="group" aria-label="Choose a project" className="wf-example-options">
+        {examples.map(({ project }, index) => (
+          <button type="button" key={project} className="wf-tab-btn" aria-pressed={index === selected} onClick={() => setSelected(index)}>
+            {project}
+          </button>
         ))}
-      </ul>
+      </div>
+      <div className="wf-panel-stack" aria-live="polite" aria-atomic="true">
+        {examples.map(({ project, steps, result, before, after }, index) => (
+          <div key={project} className="wf-panel-slot" data-active={index === selected} hidden={index !== selected}>
+            <h3>{project}</h3>
+            <ol aria-label={project}>
+              {steps.map((step, i) => (
+                <li key={i}><strong>{['Find a reference', 'Design', 'Implement'][i]}</strong><span>{step}</span></li>
+              ))}
+            </ol>
+            <p>{result} <strong>{before} → {after}</strong></p>
+          </div>
+        ))}
+      </div>
     </figure>
   )
 }
@@ -540,13 +559,13 @@ export function WorktreeDiagram() {
           <div className="wf-wt-stack">
             <div className="wf-wt-box wf-wt-box-branch">
               <p className="wf-wt-box-title">
-                <span className="wf-fam-dot model-astra" aria-hidden="true" /> wt/filter-helper
+                <span className="wf-fam-dot" aria-hidden="true" /> wt/filter-helper
               </p>
               <p className="wf-wt-box-meta">Astra · ad blocker</p>
             </div>
             <div className="wf-wt-box wf-wt-box-branch">
               <p className="wf-wt-box-title">
-                <span className="wf-fam-dot model-astra" aria-hidden="true" /> wt/tab-shortcuts
+                <span className="wf-fam-dot" aria-hidden="true" /> wt/tab-shortcuts
               </p>
               <p className="wf-wt-box-meta">Astra · keyboard shortcuts</p>
             </div>

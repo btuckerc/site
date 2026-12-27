@@ -1,89 +1,105 @@
-# Kinfolio — How I Research My Family Tree — Tucker Craig
+# Kinfolio — Applying AI to the Family Tree — Tucker Craig
 
-> Follow a family history question through Kinfolio. See how Tucker Craig uses AI to find leads, checks original records and keeps uncertainty visible in the tree.
+> Inside Tucker Craig’s private family tree, from QR invitations and a drop box for original photos to AI searches across 162,608 newspaper pages.
 
 Canonical: https://btuckerc.dev/projects/kinfolio
 
 ## Kinfolio
 
-I built Kinfolio to research my family history. Relatives can add what they remember. I can trace a relationship to a particular page and see what changes if I misread one word.
+I built Kinfolio so my family could go through old photos together, put names to faces and record what they remember. I use AI to help me find the newspaper articles, census pages and other records that go with those stories.
 
-## Was Ruth Ada’s mother?
+## Inviting the family
 
-Fictional family · Ada’s ancestors
+![Sample 5 by 7 inch Kinfolio invitation with a dogwood illustration and a QR code](https://btuckerc.dev/media/kinfolio/invite.webp)
 
-Nell Silas June Amos
+This sample code opens this page.
 
-Ruth John
+One card works for a whole household. For my cousins, I can set it to open the tree on our grandparents. The QR code holds a random link with no family names or email addresses.
 
-Ada
+- Scan the card
+- Sign in with Google
+- I approve the request and choose what to share
 
-6 ancestors. Ada’s father is John, son of June and Amos. The dashed link to Ruth adds her parents, Nell and Silas.
+By default, nobody sees the tree until I approve them. For a reunion I can let up to 20 new guests in automatically, then the card goes back to asking for approval.
 
-Kinfolio builds a standalone HTML book from a research file. In the book I can remove a link to preview the tree. The source pages and profiles stay intact.
+## What each person can see
 
-Each relationship is a claim with a citation and my reasoning. If I withdraw a claim, the Rust validator flags any reviewed conclusion I marked as depending on it.
+Compare family permissions
 
-## One will, three readings
+- Family tree allowed
+- Albums and records unavailable
+- Add to a profile unavailable
 
-I tell the search agent who I’m looking for. I give a second AI agent just the scan and an entry number. That way my guess about Ruth can’t influence how it reads the handwriting.
+**Tree only.** The server sends names and relationships. Dates, photos, documents and research notes stay off the device.
 
-- **Search agent** Look for evidence that Ruth was Ada’s mother or her grandmother. Follow index entry 82 to the will, then log the volume, page and image number.
-- **Independent reader** Read line 8 in the original scan. Keep the spelling and mark doubtful letters in brackets before seeing anyone else’s transcript.
-- **My review** Compare the readings against the scan. When a disagreement changes the generation, keep both claims open and name the next record to check.
+- Family tree allowed
+- Albums and records allowed
+- Add to a profile unavailable
 
-Fictional excerpts · compare the wording
+**View only.** They can explore the whole family, read biographies, flip through albums, see places on the map and download original records.
 
-Probate index · entry 82
+- Family tree allowed
+- Albums and records allowed
+- Add to a profile allowed
 
-Ada, daughter of Ruth
+**View and add.** They can also add photos, recordings, dates and memories to a person’s profile. They can edit or take back their own contributions.
 
-The index points to a page in Ruth’s will. I keep the page number so I can check what the clerk actually wrote.
+Cloudflare Access handles sign-in. The Rust server checks permissions for each family on every request. Choosing where the tree opens doesn’t restrict someone to that branch.
 
-Notebook · leaf 7
+Pausing a printed invitation stops new requests. I can revoke an existing member’s access separately. Only I can manage accounts, see the private research files or edit the original interview.
 
-Ruth left her daughter Ada the clock.
+## Photos, recordings and documents
 
-The footnote cites entry 82. Both mentions of “daughter” trace back to the same index.
+![Kinfolio’s owner-only drop box showing a reunion video and a scanned photo album in the inbox](https://btuckerc.dev/media/kinfolio/box.webp)
 
-Will book B · p. 41 · line 8
+My drop box with sample files.
 
-To my [grand?]daughter Ada I give my clock.
+### My private inbox
 
-Those faint letters could make Ruth Ada’s grandmother. I’d compare the clerk’s handwriting on nearby pages and look for Ada’s baptism record.
+If someone hands me a stack of photos, I can scan the whole thing, drop the files into Kinfolio and add a note about where they came from. The originals stay private while I sort them out. Each file can be up to 2 GiB.
 
-To find other mentions, Kinfolio runs Tesseract on images and indexes pages locally with SQLite FTS5. A search for names and aliases ranks pages by how many distinct phrases match. If two people share a name, both stay on the list.
+### What relatives can add
 
-## How uncertainty adds up
+Someone with permission can put a recording or a photo right on a relative’s page. Kinfolio strips location and device details from shared recordings. If the person on the page isn’t known to be an adult, I review the addition first.
 
-Where the evidence runs out, I can sketch a possible line. I assign odds to each candidate and leave room for someone I haven’t found.
+I can also send a question to one relative. They get a link to just that question and can answer it from their phone.
 
-Illustrative estimates · one possible line
+## Searching 162,608 newspaper pages
 
-Chance Ruth is Ada’s mother 70%
+I download public newspapers in bulk. My agents search the text on my machine, so the newspaper site never sees the names I look up.
 
-Ada → Ruth? **70%**
+Time to search the collection
 
-Ada → Ruth? → Nell? **56%**
+- **Before**: 4.4 min
 
-Given that Ruth is the right person, put the chance of Nell being her mother at 80%. For both links to hold, that gives 70% × 80% = 56%.
+- **Now**: 2 sec
 
-The tree shows the odds for the whole line beside a rival explanation. Opening a name reveals the evidence for and against it and the record that could settle it. Estimates stay out of family counts and exported books.
+Known articles found
 
-## When did a second reader change my mind?
+- **Before**: 31 of 54
 
-36 real relationships under review · one dot per estimate
+- **Now**: 42 of 54
 
-Started at 40–84%
+That saves a little over four minutes per search. I tested it on 54 articles I’d already found. Searching for initials and abbreviated names picked up 11 more of them.
 
-**7 of 15** moved to another range
+### How I check a match
 
-Started at 85–99%
+One agent finds the record. I give another agent just the scan and the entry number so it can read the handwriting without seeing the first agent’s guess. I compare both readings with the original before I add the relationship.
 
-**0 of 21** moved to another range
+Kinfolio keeps the citation with the relationship. If I take it out, I can see which other conclusions depended on it.
 
-I asked independent readers to assess the evidence before seeing the first estimate. All seven changes came from the less certain group. That’s where I start now. An unchanged estimate can still be wrong.
+## Working with old photographs
 
-- [how I packed Kinfolio’s pages](https://btuckerc.dev/projects/blood#kinfolio)
+I can bring out faint writing, enlarge a print with Swin2SR or colorize it with DDColor. I can flip back to the original at the same zoom to check what the model filled in. I keep the original as the source.
+
+Preparing 100 image tiles for enlargement
+
+- **Before**: 12.53 ms
+
+- **Now**: 7.94 ms
+
+Using Blood cut the time to prepare those tiles by 37% in a development test. The model still takes most of the time. For small tiles I kept NumPy.
+
+- [Kinfolio’s Rust and Blood benchmarks](https://btuckerc.dev/projects/blood#kinfolio)
 
 - [all projects](https://btuckerc.dev/projects)

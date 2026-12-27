@@ -4,7 +4,7 @@ import Breadcrumb from '../components/Breadcrumb'
 import ModelStack from '../components/ModelStack'
 import PageMeta from '../components/PageMeta'
 import {
-  CouncilExample,
+  ReferenceExample,
   FinishingGap,
   RealCheckCases,
   ToolingSystemMap,
@@ -15,9 +15,9 @@ import '../styles/technical-readability.css'
 import '../styles/project-navigation.css'
 
 const sections = [
-  { id: 'annoyances', num: '01', nav: 'Why I build', title: 'Why I made my own tools' },
+  { id: 'process', num: '01', nav: 'My process', title: 'Find a reference, design, implement' },
   { id: 'models', num: '02', nav: 'Model stack', title: 'Current model stack' },
-  { id: 'council', num: '03', nav: 'Council', title: 'How I get a second opinion' },
+  { id: 'review', num: '03', nav: 'Review', title: 'When I keep the old code' },
   { id: 'scope', num: '04', nav: 'Worktrees', title: 'Working on two things at once' },
   { id: 'verification', num: '05', nav: 'Testing', title: 'What I check myself' },
   { id: 'tooling', num: '06', nav: 'Tooling', title: 'What I use' },
@@ -65,10 +65,10 @@ export default function Workflow() {
               <header className="case-study-header">
                 <p className="case-study-eyebrow">how i build</p>
                 <h1 className="tui-page-title mt-3 max-w-3xl text-3xl font-bold leading-tight sm:text-4xl">
-                  How I build with AI
+                  How I use coding agents
                 </h1>
                 <p className="case-study-copy mt-4">
-                  I usually start by talking through what’s bothering me while I’m using the app. A lot of the time it’s something as specific as the recording light being a little behind my voice.
+                  I do most of my work with GPT-6.3 Astra. I usually have the app open and dictate what I want to change while I’m using it.
                 </p>
               </header>
 
@@ -83,14 +83,18 @@ export default function Workflow() {
               </details>
 
               <div className="technical-readability-panel space-y-10">
-                <section className="case-study-section scroll-mt-24" id="annoyances" aria-labelledby="annoyances-title">
-                  <p className="case-study-kicker">01</p>
-                  <h2 className="case-study-section-title mt-2" id="annoyances-title">
-                    <a href="#annoyances">Why I made my own tools</a>
+                <section className="case-study-section scroll-mt-24" id="process" aria-labelledby="process-title">
+                  <p className="case-study-kicker" id="annoyances">01</p>
+                  <h2 className="case-study-section-title mt-2" id="process-title">
+                    <a href="#process">Find a reference, design, implement</a>
                   </h2>
                   <p className="case-study-copy mt-4">
-                    I didn’t want to keep paying for voice-to-text, so I made <a href="https://github.com/btuckerc/dictation" className="text-accent underline underline-offset-4" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note">Dictation</a>. I use it to talk to my agents in T3 Code and Codex. If I’m away from my desk and one of them needs something, I can answer from my phone with <a href="https://github.com/btuckerc/herdwick" className="text-accent underline underline-offset-4" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note">Herdwick</a>.
+                    I ask the agent to try the app first. If I like the way another app does something, I’ll point it there. Sometimes the best reference is a test we already have.
                   </p>
+                  <p className="case-study-copy mt-4">
+                    Before we write code, I want an example of what should change and one thing we could accidentally break. I try both again in the finished app.
+                  </p>
+                  <ReferenceExample />
                 </section>
 
                 <section className="case-study-section scroll-mt-24" id="models" aria-labelledby="models-title">
@@ -98,30 +102,21 @@ export default function Workflow() {
                   <h2 className="case-study-section-title mt-2" id="models-title">
                     <a href="#models">Current model stack</a>
                   </h2>
+                  <ModelStack />
                   <p className="case-study-copy mt-4">
-                    I’m pretty much all in on Astra 6.3. I’ll have one agent research something, another try it out, and sometimes a third look at it with fresh eyes. I use Neon for optimization and fine-tuning.
+                    I’ll bring in Opus if I’m unsure about a technical decision, like where to draw the line between Swift and Rust. When I’m working on performance, I give Neon the code and the measurements.
                   </p>
-                  <p className="case-study-copy mt-4">
-                    Here’s roughly what I’ve asked them to look at on a few of my projects.
-                  </p>
-                  <ModelStack detailed />
                 </section>
 
-                <section className="case-study-section scroll-mt-24" id="council" aria-labelledby="council-title">
-                  <p className="case-study-kicker">03</p>
-                  <h2 className="case-study-section-title mt-2" id="council-title">
-                    <a href="#council">How I get a second opinion</a>
+                <section className="case-study-section scroll-mt-24" id="review" aria-labelledby="review-title">
+                  <p className="case-study-kicker" id="council">03</p>
+                  <h2 className="case-study-section-title mt-2" id="review-title">
+                    <a href="#review">When I keep the old code</a>
                   </h2>
                   <p className="case-study-copy mt-4">
-                    I’ll give a few agents the same code and ask each one to look at something different. That’s what I mean by a council. I borrowed the idea from Theo Browne.
+                    In Dictation I tried moving the audio visualizer’s frequency analysis from Rust to Blood. I timed both on the same 1,024 samples. RustFFT took 3.89 µs and Blood took 9.87 µs. I kept RustFFT.
                   </p>
-                  <p className="case-study-copy mt-4">
-                    They can read the code but can’t edit it or see each other’s answers. I usually start with Astra and Neon. I’ll add another Astra for riskier changes. A full council is two of each.
-                  </p>
-                  <CouncilExample />
-                  <p className="case-study-copy mt-4">
-                    If an agent says something’s broken, I want to be able to reproduce it. Before a release I also have Astra check the exact commit I’m about to ship.
-                  </p>
+                  <Link className="tui-link-chip mt-4" to="/projects/blood">compare the benchmarks</Link>
                 </section>
 
                 <section className="case-study-section scroll-mt-24" id="scope" aria-labelledby="scope-title">

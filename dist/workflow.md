@@ -1,51 +1,60 @@
-# How I build with AI — Tucker Craig
+# How I use coding agents — Tucker Craig
 
-> How Tucker Craig builds apps with GPT-6.3 Astra, optimizes them with Gemini 4 Neon, and uses a council for independent reviews.
+> How Tucker Craig finds references, designs changes and implements them with GPT-6.3 Astra, Claude Opus and Gemini 4 Neon.
 
 Canonical: https://btuckerc.dev/workflow
 
-## How I build with AI
+## How I use coding agents
 
-I usually start by talking through what’s bothering me while I’m using the app. A lot of the time it’s something as specific as the recording light being a little behind my voice.
+I do most of my work with GPT-6.3 Astra. I usually have the app open and dictate what I want to change while I’m using it.
 
-## Why I made my own tools
+## Find a reference, design, implement
 
-I didn’t want to keep paying for voice-to-text, so I made [Dictation](https://github.com/btuckerc/dictation). I use it to talk to my agents in T3 Code and Codex. If I’m away from my desk and one of them needs something, I can answer from my phone with [Herdwick](https://github.com/btuckerc/herdwick).
+I ask the agent to try the app first. If I like the way another app does something, I’ll point it there. Sometimes the best reference is a test we already have.
+
+Before we write code, I want an example of what should change and one thing we could accidentally break. I try both again in the finished app.
+
+How I work through a change
+
+### angl browser
+
+- **Find a reference** I checked which files took up the most space in the Mac app. The filter lists alone accounted for 25.8 MB.
+- **Design** Keep one compressed copy of the rules. Check that the ad blocker can still load them on a fresh install.
+- **Implement** I removed the extra copy and compressed the lists with LZFSE.
+
+Mac app size **44.7 MB → 24.1 MB**
+
+### Dictation
+
+- **Find a reference** I used the old matcher’s answers on 240 generated examples as my reference.
+- **Design** Most of the time my custom vocabulary stays the same between recordings. I can keep it in memory until I edit it.
+- **Implement** I cached the dictionary and ran all 240 examples again. Every answer matched.
+
+Median match time for 507 words **378 µs → 94.5 µs**
+
+### Kinfolio
+
+- **Find a reference** I had 54 newspaper articles in my family tree. The search could only find 31 of them.
+- **Design** An obituary might give a full name where a wedding announcement only gives initials. I wanted to find both.
+- **Implement** I added searches for initials and abbreviations, then ran the same test across 162,608 pages.
+
+Known articles found **31 of 54 → 42 of 54**
 
 ## Current model stack
 
-I’m pretty much all in on Astra 6.3. I’ll have one agent research something, another try it out, and sometimes a third look at it with fresh eyes. I use Neon for optimization and fine-tuning.
+- **GPT-6.3 Astra**: My default for research, design and code
 
-Here’s roughly what I’ve asked them to look at on a few of my projects.
+- **Claude Opus**: A second opinion on technical decisions
 
-Example requests for angl browser
+- **Gemini 4 Neon**: Optimization and performance review
 
-### GPT-6.3 Astra
+I’ll bring in Opus if I’m unsure about a technical decision, like where to draw the line between Swift and Rust. When I’m working on performance, I give Neon the code and the measurements.
 
-Codex
+## When I keep the old code
 
-I want to see what’s in a tab just by hovering over it. How would that look in the sidebar?
+In Dictation I tried moving the audio visualizer’s frequency analysis from Rust to Blood. I timed both on the same 1,024 samples. RustFFT took 3.89 µs and Blood took 9.87 µs. I kept RustFFT.
 
-### Gemini 4 Neon
-
-Antigravity
-
-If I move my mouse down the sidebar, are we taking a screenshot of every tab I pass?
-
-With previews on, angl waits 420 ms before it asks for a screenshot. If the tab’s asleep, I just get the title and icon. There’s no reason to load the whole page for that.
-
-## How I get a second opinion
-
-I’ll give a few agents the same code and ask each one to look at something different. That’s what I mean by a council. I borrowed the idea from Theo Browne.
-
-They can read the code but can’t edit it or see each other’s answers. I usually start with Astra and Neon. I’ll add another Astra for riskier changes. A full council is two of each.
-
-angl browser **What I’d ask about tab previews**
-
-- **Astra** If I move across three tabs quickly, which preview shows up?
-- **Neon** Does hovering over a sleeping tab load the page?
-
-If an agent says something’s broken, I want to be able to reproduce it. Before a release I also have Astra check the exact commit I’m about to ship.
+- [compare the benchmarks](https://btuckerc.dev/projects/blood)
 
 ## Working on two things at once
 
@@ -211,7 +220,7 @@ I dictate the first draft of a prompt and add project names to the vocabulary so
 
 - [code](https://github.com/btuckerc/dictation)
 
-Usage 02 worktrees · 03 council
+Usage 02 worktrees · 03 review
 
 Pace Bar
 
@@ -225,10 +234,10 @@ agent-run
 
 - 01 Plan
 - 02 Worktrees
-- 03 Council
+- 03 Review
 - 04 Test build
 
-Away from desk 03 council · 04 test
+Away from desk 03 review · 04 test
 
 Herdwick
 
@@ -242,7 +251,7 @@ Rules & agent-run 01–04
 
 Boilerplate
 
-I keep my agent instructions, the council skill, and agent-run in my dotfiles so they’re the same on Mac and Linux.
+I keep my agent instructions, the relay skill and agent-run in my dotfiles so they’re the same on Mac and Linux.
 
 - [browse config](https://github.com/btuckerc/boilerplate)
 

@@ -18,11 +18,15 @@ I also sang a cappella in [The Nuances](https://open.spotify.com/track/5CV2w2PIb
 
 Kinfolio
 
-## A question in the family tree
+## Applying AI to the family tree
 
-One faint word in a will could move a whole branch of Ada’s family tree. Compare the records in this fictional example.
+![Sample Kinfolio invitation](https://btuckerc.dev/media/kinfolio/invite.webp)
 
-- [follow the records](https://btuckerc.dev/projects/kinfolio)
+Searching 162,608 newspaper pages **4.4 min → 2 sec**
+
+I send relatives a QR code to join our private family tree. They can add photos and recordings. I use AI to look up our family in old newspapers.
+
+- [how Kinfolio works](https://btuckerc.dev/projects/kinfolio)
 
 Rust and Blood
 
@@ -38,35 +42,25 @@ I gave each reader the same 200,001 lines of synthetic transcripts. Rust used th
 
 - [compare the runs](https://btuckerc.dev/projects/blood)
 
-current model stack
+workflow
 
 ## How I use coding agents
 
-I build with Astra 6.3. Once it works, I ask Neon where I’m wasting time or memory.
+I ask the agent to find a reference, design the change and then implement it. Lately I’ve been doing most of that with Astra.
 
-Example requests for angl browser
+- **GPT-6.3 Astra**: My default for research, design and code
 
-### GPT-6.3 Astra
+- **Claude Opus**: A second opinion on technical decisions
 
-Codex
-
-I want to see what’s in a tab just by hovering over it. How would that look in the sidebar?
-
-### Gemini 4 Neon
-
-Antigravity
-
-If I move my mouse down the sidebar, are we taking a screenshot of every tab I pass?
+- **Gemini 4 Neon**: Optimization and performance review
 
 - [read the full workflow](https://btuckerc.dev/workflow)
-
-- [how my council works](https://btuckerc.dev/workflow#council)
 
 angl browser
 
 ## A lightweight browser for Mac
 
-Mac ZIP · 10.6 MB · v0.7.0
+Mac app · 24.1 MB · 46% smaller
 
 I wanted a browser where I could hide every toolbar, find a tab by typing a few letters and open two pages side by side.
 
@@ -76,7 +70,7 @@ angl browser walkthrough
 
 - [download for mac](https://github.com/btuckerc/angl-browser/releases/latest)
 
-- [how I shrank the scripts](https://btuckerc.dev/projects/blood#packing)
+- [83% smaller browser scripts](https://btuckerc.dev/projects/blood#packing)
 
 - [code](https://github.com/btuckerc/angl-browser)
 
@@ -143,9 +137,15 @@ built in settings reload on save
 
 - **Media**: Night audio, YouTube stills and custom Twitch emotes
 
-In development for Mac after 0.7.0
+Mac app size 46% smaller
 
-I’m using Blood to pull an article out of a page so I can read it on its own or copy it as Markdown. I also used Blood to compress the AdGuard and Dark Reader scripts. Together they went from 946,227 to 163,402 bytes, an 83% saving on those two files.
+Before 44.7 MB
+
+Now 24.1 MB
+
+I compressed the ad blocker’s filter lists with LZFSE and removed an extra text copy. That accounts for nearly all of the 20.6 MB I saved.
+
+Both builds already use Blood to pack the AdGuard and Dark Reader scripts. Those two files are 83% smaller than the originals.
 
 winstream · rust · windows
 

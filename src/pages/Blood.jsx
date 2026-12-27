@@ -211,7 +211,11 @@ export default function Blood() {
                   <p className="case-study-copy">
                     I run Blood’s compressor when I update these files. In Inkjoin I also
                     changed how I store clues, so the savings include both changes.
-                    I measured these files in development builds before packaging either app for download.
+                  </p>
+                  <p className="case-study-copy">
+                    The angl Mac app went from 44.7 MB to 24.1 MB, a 46% reduction. Both builds already had
+                    the packed scripts. Nearly all of the 20.6 MB came from compressing the filter lists
+                    with LZFSE and removing an extra text copy.
                   </p>
                 </section>
 

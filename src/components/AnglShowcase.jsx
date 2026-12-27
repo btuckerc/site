@@ -7,6 +7,7 @@ const FOOTPRINT_ROWS = [
 ]
 
 const MAX_MB = 427
+const APP_SIZE_MB = [['Before', 44.7], ['Now', 24.1]]
 
 const ARCH_STATS = [
   { value: 'WebKit', label: 'engine' },
@@ -183,13 +184,28 @@ export default function AnglShowcase() {
       </div>
       <div className="angl-panel mt-3">
         <div className="angl-panel-head">
-          <span className="angl-kicker">In development for Mac</span>
-          <span className="angl-meta">after 0.7.0</span>
+          <span className="angl-kicker">Mac app size</span>
+          <span className="angl-meta">46% smaller</span>
         </div>
-        <p className="text-sm leading-6 text-muted">
-          I’m using Blood to pull an article out of a page so I can read it on its own or copy it as Markdown.
-          I also used Blood to compress the AdGuard and Dark Reader scripts. Together they went from
-          946,227 to 163,402 bytes, an 83% saving on those two files.
+        <div className="angl-bars" role="group" aria-label="Mac app bundle size">
+          {APP_SIZE_MB.map(([name, mb], i) => (
+            <div key={name} className="angl-bar-row">
+              <div className="angl-bar-label-line">
+                <span>{name}</span><span>{mb} MB</span>
+              </div>
+              <div className="angl-bar-track" aria-hidden="true">
+                <div className={i ? 'angl-bar-fill angl-bar-fill-win' : 'angl-bar-fill'} style={{ width: `${pct(mb, APP_SIZE_MB[0][1])}%` }} />
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="angl-arch-desc">
+          I compressed the ad blocker’s filter lists with LZFSE and removed an extra text copy.
+          That accounts for nearly all of the 20.6 MB I saved.
+        </p>
+        <p className="angl-arch-desc">
+          Both builds already use Blood to pack the AdGuard and Dark Reader scripts.
+          Those two files are 83% smaller than the originals.
         </p>
       </div>
     </figure>
