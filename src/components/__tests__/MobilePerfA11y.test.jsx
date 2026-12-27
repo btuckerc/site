@@ -359,6 +359,35 @@ describe('Footer menu keyboard navigation', () => {
 })
 
 describe('StarterSelectionCapture media preloading and touch startup', () => {
+  it('waits until a quarter of the video is visible before starting desktop playback', () => {
+    let notify
+    vi.stubGlobal('IntersectionObserver', class {
+      constructor(callback, options) {
+        expect(options.threshold).toBe(0.25)
+        notify = callback
+      }
+      observe() {}
+      disconnect() {}
+    })
+    vi.stubGlobal('matchMedia', (query) => ({
+      matches: query === '(hover: hover) and (pointer: fine)',
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }))
+    try {
+      const { container } = render(<GameCapture caption="Mac demo" />)
+      const video = container.querySelector('video')
+      const play = vi.spyOn(video, 'play').mockResolvedValue(undefined)
+      expect(video).toHaveAccessibleDescription('Mac demo')
+      notify([{ isIntersecting: true, intersectionRatio: 0.01 }])
+      expect(play).not.toHaveBeenCalled()
+      notify([{ isIntersecting: true, intersectionRatio: 0.25 }])
+      expect(play).toHaveBeenCalledTimes(1)
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
   it('keeps the poster clear when a separate play button is available', () => {
     const originalMatchMedia = window.matchMedia
     window.matchMedia = (query) => ({
@@ -414,7 +443,7 @@ describe('StarterSelectionCapture media preloading and touch startup', () => {
       expect(video.querySelector('source')).toHaveAttribute('src', '/media/s3-amoled/pokemon-agent-battle.mp4')
 
       // Even if the video intersects immediately on cold load (e.g. #grain), touch does not autoplay.
-      ioCallback?.([{ isIntersecting: true }])
+      ioCallback?.([{ isIntersecting: true, intersectionRatio: 1 }])
       expect(playSpy).not.toHaveBeenCalled()
     } finally {
       window.matchMedia = originalMatchMedia

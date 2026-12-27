@@ -6,6 +6,7 @@ const defaultPoster = '/media/s3-amoled/pokemon-agent-battle-poster.png'
 const defaultDownload = '/media/s3-amoled/pokemon-agent-battle.gif'
 const defaultAlt = 'Full-panel replay showing manual Mudkip selection, a recorded Luna request in progress, the battle against Zigzagoon, and the completed result, with goal and status rails.'
 const defaultCaption = 'I left in the time it took Luna to answer.'
+const playbackThreshold = 0.25
 
 const readReducedMotionPreference = () => (
   typeof window !== 'undefined' &&
@@ -177,7 +178,7 @@ export const GameCapture = ({
     }
 
     const handleIntersection = ([entry]) => {
-      inViewRef.current = Boolean(entry?.isIntersecting)
+      inViewRef.current = entry?.isIntersecting && entry.intersectionRatio >= playbackThreshold
       if (!inViewRef.current) {
         pauseForLifecycle()
       } else {
@@ -207,7 +208,7 @@ export const GameCapture = ({
 
     if (typeof IntersectionObserver === 'function') {
       const observer = new IntersectionObserver(handleIntersection, {
-        threshold: [0, 0.1],
+        threshold: playbackThreshold,
       })
       observer.observe(video)
 
@@ -314,8 +315,8 @@ export const GameCapture = ({
           Your browser does not support this video.
         </video>
       </div>
-      <figcaption id={captionId} className="starter-capture-caption">
-        <span>{caption}</span>
+      <figcaption className="starter-capture-caption">
+        <span id={captionId}>{caption}</span>
         {(showToggle || downloadSrc) && (
           <span className="starter-capture-actions">
             {showToggle && (

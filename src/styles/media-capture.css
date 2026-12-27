@@ -61,6 +61,8 @@
 
 .starter-capture-note summary {
   cursor: pointer;
+  min-height: 2.75rem;
+  align-items: center;
 }
 
 .starter-capture-note-label {
@@ -96,6 +98,10 @@
   margin-top: 0.5rem;
 }
 
+.project-capture .starter-capture-video {
+  image-rendering: auto;
+}
+
 .starter-capture.project-capture .starter-capture-caption {
   color: var(--muted);
 }
@@ -109,5 +115,4 @@
 .project-capture-portrait .starter-capture-video {
   max-width: none;
   border-radius: 0.75rem;
-  image-rendering: auto;
 }

@@ -109,11 +109,12 @@
       "title": "angl browser walkthrough",
       "video": "/media/angl-browser/walkthrough.mp4",
       "poster": "/media/angl-browser/sidebar.webp",
-      "gif": "/media/angl-browser/walkthrough.gif",
+      "downloadLabel": "download MP4",
       "width": 1280,
-      "height": 768,
-      "alt": "Hide the sidebar with ⌘S, hover at the left edge to switch tabs, then press ⇧⌘U to square the corners of a print gallery.",
-      "caption": "⌘S hides the sidebar. Move the mouse to the left edge to bring it back. ⇧⌘U squares off the page corners."
+      "height": 720,
+      "alt": "In angl, I fold a branch of tabs, find a lake guide, block a banner ad, switch between rounded and square corners, then open a train timetable beside the guide. YouTube plays at 1080p with zero dropped frames out of 905. Mac app sizes are 24.1 MB for angl, 35.5 MB for Safari and 791.4 MB for Chrome.",
+      "caption": "angl on macOS · 28 seconds",
+      "note": "I used Bloodshot to animate captures of angl on sample travel pages. The banner is a test ad. On an M2 Max, WebKit reported 0 dropped frames out of 905 during 30.2 seconds of NASA’s October 2017 spacewalk on YouTube at 1080p. I measured the current Mac app bundles, excluding Chrome’s previous version. Safari and Chrome include Intel and Apple silicon code. This build of angl is Apple silicon only. Safari and angl use the system copy of WebKit."
     },
     "stack": [
       "Swift",

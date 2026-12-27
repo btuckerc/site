@@ -77,7 +77,11 @@ I wanted a browser where I could hide every toolbar, find a tab by typing a few 
 
 angl browser walkthrough
 
-⌘S hides the sidebar. Move the mouse to the left edge to bring it back. ⇧⌘U squares off the page corners. [download GIF](https://btuckerc.dev/media/angl-browser/walkthrough.gif)
+angl on macOS · 28 seconds [download MP4](https://btuckerc.dev/media/angl-browser/walkthrough.mp4)
+
+about this capture
+
+I used Bloodshot to animate captures of angl on sample travel pages. The banner is a test ad. On an M2 Max, WebKit reported 0 dropped frames out of 905 during 30.2 seconds of NASA’s October 2017 spacewalk on YouTube at 1080p. I measured the current Mac app bundles, excluding Chrome’s previous version. Safari and Chrome include Intel and Apple silicon code. This build of angl is Apple silicon only. Safari and angl use the system copy of WebKit.
 
 - [download for mac](https://github.com/btuckerc/angl-browser/releases/latest)
 

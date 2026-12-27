@@ -101,14 +101,15 @@ const Home = () => {
                 className="home-support-capture"
                 src={angl.media.video}
                 poster={angl.media.poster}
-                downloadSrc={angl.media.gif}
+                downloadSrc={angl.media.video}
+                downloadLabel={angl.media.downloadLabel}
                 width={angl.media.width}
                 height={angl.media.height}
                 label="walkthrough"
                 title={angl.media.title}
                 alt={angl.media.alt}
                 caption={angl.media.caption}
-                captureNote={null}
+                captureNote={angl.media.note}
               />
             </div>
             <div className="mt-6 flex flex-wrap items-center gap-3">
