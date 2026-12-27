@@ -84,7 +84,7 @@ export default function Workflow() {
 
               <div className="technical-readability-panel space-y-10">
                 <section className="case-study-section scroll-mt-24" id="process" aria-labelledby="process-title">
-                  <p className="case-study-kicker" id="annoyances">01</p>
+                  <p className="case-study-kicker scroll-mt-24" id="annoyances">01</p>
                   <h2 className="case-study-section-title mt-2" id="process-title">
                     <a href="#process">Find a reference, design, implement</a>
                   </h2>
@@ -109,7 +109,7 @@ export default function Workflow() {
                 </section>
 
                 <section className="case-study-section scroll-mt-24" id="review" aria-labelledby="review-title">
-                  <p className="case-study-kicker" id="council">03</p>
+                  <p className="case-study-kicker scroll-mt-24" id="council">03</p>
                   <h2 className="case-study-section-title mt-2" id="review-title">
                     <a href="#review">When I keep the old code</a>
                   </h2>

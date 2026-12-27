@@ -191,7 +191,8 @@ export default function AnglShowcase() {
           {APP_SIZE_MB.map(([name, mb], i) => (
             <div key={name} className="angl-bar-row">
               <div className="angl-bar-label-line">
-                <span>{name}</span><span>{mb} MB</span>
+                <span className={i ? 'angl-bar-name angl-bar-name-win' : 'angl-bar-name'}>{name}</span>
+                <span className={i ? 'angl-bar-val angl-bar-val-win' : 'angl-bar-val'}>{mb} MB</span>
               </div>
               <div className="angl-bar-track" aria-hidden="true">
                 <div className={i ? 'angl-bar-fill angl-bar-fill-win' : 'angl-bar-fill'} style={{ width: `${pct(mb, APP_SIZE_MB[0][1])}%` }} />

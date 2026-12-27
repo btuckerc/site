@@ -25,6 +25,10 @@
   text-wrap: pretty;
 }
 
-@media (max-width: 720px), (min-width: 901px) and (max-width: 970px) {
+@media (max-width: 720px) {
   .model-stack { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 901px) and (max-width: 970px) {
+  .story-layout .model-stack { grid-template-columns: 1fr; }
 }

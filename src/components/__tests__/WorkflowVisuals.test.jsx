@@ -35,6 +35,7 @@ describe('WorkflowVisuals', () => {
     expect(project('angl browser')).toHaveAttribute('aria-pressed', 'false')
     await user.click(project('Kinfolio'))
     expect(screen.getByRole('list')).toHaveTextContent('162,608')
+    expect(screen.getByRole('status')).toHaveTextContent('Known articles found changed from 31 of 54 to 42 of 54.')
     expect(screen.getByRole('button', { pressed: true })).toHaveTextContent('Kinfolio')
   })
 

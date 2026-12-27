@@ -181,19 +181,6 @@
   }
 }
 
-/* Wide desktop app screenshot frame (angl browser). */
-.home-desktop-frame {
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background: var(--bg);
-}
-
-.home-desktop-frame img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 /* Portrait media preview inside 2-up supporting cards (Pace Bar + omalo). */
 .home-portrait-frame {
   display: flex;
@@ -283,7 +270,7 @@
 .home-report {
   position: relative;
   display: grid;
-  grid-template-rows: auto auto 8rem 1fr auto;
+  grid-template-rows: auto auto minmax(8rem, auto) 1fr auto;
   gap: .75rem;
   min-width: 0;
   font-family: var(--font-family);
@@ -325,6 +312,7 @@
 }
 
 .home-kinfolio img {
+  flex: none;
   width: min(32%, 5.7rem);
   height: auto;
 }

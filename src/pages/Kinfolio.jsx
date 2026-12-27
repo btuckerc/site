@@ -21,8 +21,11 @@ const levels = [
   ['View and add', 'They can also add photos, recordings, dates and memories to a person’s profile. They can edit or take back their own contributions.'],
 ]
 
+const permissions = ['Family tree', 'Albums and records', 'Add to a profile']
+
 function Access() {
-  const [level, setLevel] = useState(0)
+  const [selection, setLevel] = useState(null)
+  const level = selection ?? 0
   return (
     <figure className="kf-access">
       <figcaption className="sr-only">Compare family permissions</figcaption>
@@ -31,11 +34,14 @@ function Access() {
           <button key={label} type="button" aria-pressed={level === i} onClick={() => setLevel(i)}>{label}</button>
         ))}
       </div>
-      <div aria-live="polite" aria-atomic="true">
+      <span role="status" className="sr-only">
+        {selection !== null && `Allowed features include ${permissions.slice(0, level + 1).join(', ')}.`}
+      </span>
+      <div>
         {levels.map(([label, text], i) => (
           <div className="kf-permission" key={label} hidden={level !== i}>
             <ul aria-label={label}>
-              {['Family tree', 'Albums and records', 'Add to a profile'].map((feature, j) => (
+              {permissions.map((feature, j) => (
                 <li key={feature}><span aria-hidden="true">{i >= j ? '✓' : '−'}</span>{feature}
                   <span className="sr-only">{i >= j ? ' allowed' : ' unavailable'}</span>
                 </li>

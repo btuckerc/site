@@ -269,7 +269,9 @@ const examples = [
 ]
 
 export function ReferenceExample() {
-  const [selected, setSelected] = useState(0)
+  const [selection, setSelected] = useState(null)
+  const selected = selection ?? 0
+  const current = examples[selected]
   return (
     <figure className="wf-visual wf-examples">
       <figcaption className="sr-only">How I work through a change</figcaption>
@@ -280,7 +282,10 @@ export function ReferenceExample() {
           </button>
         ))}
       </div>
-      <div className="wf-panel-stack" aria-live="polite" aria-atomic="true">
+      <span role="status" className="sr-only">
+        {selection !== null && `${current.result} changed from ${current.before} to ${current.after}.`}
+      </span>
+      <div className="wf-panel-stack">
         {examples.map(({ project, steps, result, before, after }, index) => (
           <div key={project} className="wf-panel-slot" data-active={index === selected} hidden={index !== selected}>
             <h3>{project}</h3>
