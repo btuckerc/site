@@ -57,7 +57,7 @@ const ProjectCardComponent = ({ project, focusProps = {}, searchMeta = null, sea
     validLinks.length > 0
 
   return (
-    <li className={`tui-project-row font-mono${isExpanded ? ' is-open' : ''}`}>
+    <li id={project.id} className={`tui-project-row font-mono${isExpanded ? ' is-open' : ''}`}>
       <button
         type="button"
         onClick={() => hasExpandableContent && setIsExpanded(!isExpanded)}

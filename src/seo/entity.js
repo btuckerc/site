@@ -83,10 +83,13 @@ const inferApplicationCategory = (project) => {
   return undefined
 }
 
+const projectId = (id) => `${SITE_URL}/projects#${id}`
+
 const projectToSchemaItem = (project) => {
   const isSoftware = project.id !== 'music' && project.id !== 'blood'
   const item = {
     '@type': isSoftware ? 'SoftwareApplication' : project.id === 'blood' ? 'TechArticle' : 'CreativeWork',
+    '@id': projectId(project.id),
     name: project.title,
     description: project.blurb,
     author: { '@id': PERSON_ID },
@@ -101,7 +104,7 @@ const projectToSchemaItem = (project) => {
     project.links?.['app store'] ||
     project.links?.github ||
     Object.values(project.links || {}).find(Boolean) ||
-    `${SITE_URL}/projects`
+    projectId(project.id)
   item.url = primaryUrl
   if (project.links?.github) item.codeRepository = project.links.github
   if (project.links?.download) item.downloadUrl = project.links.download
@@ -200,7 +203,7 @@ export const buildStructuredData = (route, projectsData = []) => {
   if (meta.appInfo) {
     const appNode = {
       '@type': 'SoftwareApplication',
-      '@id': `${canonical}#software`,
+      '@id': meta.appInfo.projectId ? projectId(meta.appInfo.projectId) : `${canonical}#software`,
       name: meta.appInfo.name,
       operatingSystem: meta.appInfo.operatingSystem,
       applicationCategory: meta.appInfo.applicationCategory,
@@ -209,6 +212,8 @@ export const buildStructuredData = (route, projectsData = []) => {
     if (meta.appInfo.description) appNode.description = meta.appInfo.description
     if (meta.appInfo.url) appNode.url = meta.appInfo.url
     if (meta.appInfo.codeRepository) appNode.codeRepository = meta.appInfo.codeRepository
+    const page = graph.find((node) => node.mainEntityOfPage === canonical || node['@id'] === pageId)
+    page.about = { '@id': appNode['@id'] }
     graph.push(appNode)
   }
 

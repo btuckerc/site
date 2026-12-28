@@ -272,6 +272,7 @@
     "links": {
       "app store": "https://apps.apple.com/app/id6815920496",
       "github": "https://github.com/btuckerc/herdwick",
+      "support": "https://btuckerc.dev/herdwick/support",
       "privacy": "https://btuckerc.dev/privacy/herdwick"
     },
     "overview": "Herdwick connects over SSH and shows the agents herdr is tracking as conversations. You can also open the terminal. You’ll need iOS 26 and a Mac or Linux machine running herdr. I’m independent of herdr and Tailscale.",
@@ -405,7 +406,7 @@
     "source": "GitHub public",
     "activity": "active",
     "visibility": "public",
-    "blurb": "Which showing still has two seats together near the middle?",
+    "blurb": "CenterSeat compares movie showtimes to find seats together. You book with the ticket provider.",
     "tags": [
       "Go",
       "TypeScript",
@@ -473,7 +474,7 @@
     "source": "GitHub public",
     "activity": "active",
     "visibility": "public",
-    "blurb": "I can practice a single Jeopardy category or play through a whole board.",
+    "blurb": "trivrdy lets me practice original Jeopardy-style clues by category or play a full board.",
     "tags": [
       "Next.js",
       "TypeScript",
@@ -481,6 +482,7 @@
       "Prisma"
     ],
     "links": {
+      "site": "https://trivrdy.com",
       "github": "https://github.com/btuckerc/jeopardy"
     },
     "overview": "Check your answers and see which categories need more practice.",
@@ -643,7 +645,7 @@
     "source": "GitHub public",
     "activity": "active",
     "visibility": "public",
-    "blurb": "A scorekeeper for Flip 7 on iPhone and iPad.",
+    "blurb": "An offline card game scorekeeper for iPhone and iPad.",
     "tags": [
       "Swift",
       "SwiftUI",

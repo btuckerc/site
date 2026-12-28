@@ -265,6 +265,8 @@ const buildProjectsCatalogMarkdown = () => {
     lines.push(`## ${project.title} (${project.year})`)
     lines.push('')
     lines.push(project.blurb)
+    lines.push('')
+    lines.push(`[Catalog entry](${SITE_URL}/projects#${project.id}) · Status: ${project.activity}`)
     if (project.overview) {
       lines.push('')
       lines.push(project.overview)
@@ -341,6 +343,17 @@ const buildLlmsTxt = () => {
     lines.push('')
   }
 
+  lines.push('## Apps and source code')
+  for (const project of [...projectsData].sort(compareFeaturedProjects)) {
+    if (project.visibility !== 'public' || !['active', 'recent', 'maintained'].includes(project.activity)) continue
+    const links = Object.entries(project.links || {}).filter(([label, url]) =>
+      url && ['app store', 'support', 'download', 'github', 'play', 'site'].includes(label)
+    )
+    if (!links.length || project.id === 'site') continue
+    const sources = links.map(([label, url]) => `[${label}](${url})`).join(' · ')
+    lines.push(`- [${project.title}](${SITE_URL}/projects#${project.id}): ${project.blurb} ${sources}`)
+  }
+  lines.push('')
   lines.push('## Verified Profiles')
   lines.push(`- Official Site: ${HUB_URL}/`)
   lines.push('- Creator Hub: https://tuxmakes.dev/')
