@@ -30,6 +30,25 @@
 - [Privacy Policy - Inkjoin](https://btuckerc.dev/privacy/inkjoin) ([Markdown](https://btuckerc.dev/privacy/inkjoin.md)): Privacy policy for Inkjoin iOS logic puzzle game.
 - [Support - Inkjoin](https://btuckerc.dev/inkjoin/support) ([Markdown](https://btuckerc.dev/inkjoin/support.md)): Rules, daily puzzles, and common questions for Inkjoin.
 
+## Apps and source code
+- [Spawn Park](https://btuckerc.dev/projects#spawn-park): A multiplayer playground in your browser. Race down a mountain, play a board game or start a snowball fight. [play](https://spawnpark.com/)
+- [Glasswork](https://btuckerc.dev/projects#glasswork): I’m using ray tracing to simulate four different full-frame lenses on photos I’ve taken with my iPhone. [github](https://github.com/btuckerc/glasswork)
+- [angl browser](https://btuckerc.dev/projects#angl-browser): I wanted a browser where I could hide every toolbar, find a tab by typing a few letters and open two pages side by side. [github](https://github.com/btuckerc/angl-browser) · [download](https://github.com/btuckerc/angl-browser/releases/latest)
+- [Inkjoin](https://btuckerc.dev/projects#inkjoin): Use the numbers to figure out which squares to fill in. All the ink has to connect, and you can’t fill in an entire 2×2 square. When you’re done, you get a drawing. [app store](https://apps.apple.com/us/app/inkjoin-daily-logic-puzzles/id6819753465) · [support](https://btuckerc.dev/inkjoin/support)
+- [Herdwick](https://btuckerc.dev/projects#herdwick): If an agent’s waiting on me, I can see what it needs and answer it from my iPhone or iPad. [app store](https://apps.apple.com/app/id6815920496) · [github](https://github.com/btuckerc/herdwick) · [support](https://btuckerc.dev/herdwick/support)
+- [Dictation](https://btuckerc.dev/projects#dictation): My take on Handy for Mac. I can dictate a whole prompt and teach it the names of the tools I use. [github](https://github.com/btuckerc/dictation) · [download](https://github.com/btuckerc/dictation/releases/latest)
+- [CenterSeat](https://btuckerc.dev/projects#center-seat): CenterSeat compares movie showtimes to find seats together. You book with the ticket provider. [site](https://movies.angl.gg) · [github](https://github.com/btuckerc/center-seat)
+- [Flipping Seven Calculator](https://btuckerc.dev/projects#flipping-seven-calculator): An offline card game scorekeeper for iPhone and iPad. [app store](https://apps.apple.com/us/app/flipping-seven-calculator/id6756905042) · [github](https://github.com/btuckerc/flip7calculator)
+- [Jeopardy Study App](https://btuckerc.dev/projects#trivrdy): trivrdy lets me practice original Jeopardy-style clues by category or play a full board. [site](https://trivrdy.com) · [github](https://github.com/btuckerc/jeopardy)
+- [Pace Bar](https://btuckerc.dev/projects#pace-bar): My Mac menu bar shows how much of my Codex and Claude limits I’ve used, how fast my local model is running, and what’s left on OpenRouter. [github](https://github.com/btuckerc/pace-bar) · [download](https://github.com/btuckerc/pace-bar/releases/latest)
+- [StreamApp](https://btuckerc.dev/projects#streamapp): I can record a window, draw on my screen, or go live on Twitch from the Mac menu bar. [github](https://github.com/btuckerc/streamapp) · [download](https://github.com/btuckerc/streamapp/releases/latest)
+- [Tablet Companion](https://btuckerc.dev/projects#tablet-companion): I use the buttons on my Wacom tablet to switch drawing tools in StreamApp. [github](https://github.com/btuckerc/tablet-companion) · [download](https://github.com/btuckerc/tablet-companion/releases/latest)
+- [Boilerplate](https://btuckerc.dev/projects#boilerplate): The dotfiles I use on my Mac and Linux machines. [github](https://github.com/btuckerc/boilerplate)
+- [OpenCode Monitor](https://btuckerc.dev/projects#opencode-menu): Start and stop my OpenCode server from the Mac menu bar. [github](https://github.com/btuckerc/opencode-menu)
+- [AudioReader](https://btuckerc.dev/projects#audioreader): An audiobook player that lets me read along as I listen. [github](https://github.com/btuckerc/audioreader)
+- [Farkle Scorer](https://btuckerc.dev/projects#farkle): Tap the dice you rolled and let your iPhone keep score for Farkle. [app store](https://apps.apple.com/us/app/farkle-scorer/id6756927115) · [github](https://github.com/btuckerc/farkle)
+- [Paper Brutal](https://btuckerc.dev/projects#obsidian-paper-brutal): An Obsidian theme with thick ink lines, pink accents and a warm paper background. [github](https://github.com/btuckerc/obsidian-paper-brutal)
+
 ## Verified Profiles
 - Official Site: https://tuckercraig.com/
 - Creator Hub: https://tuxmakes.dev/

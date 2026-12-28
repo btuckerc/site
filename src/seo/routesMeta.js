@@ -185,6 +185,7 @@ export const ROUTES_META = [
       { label: 'Spawn Park', route: '/projects/spawn-park' },
     ],
     appInfo: {
+      projectId: 'spawn-park',
       name: 'Spawn Park',
       operatingSystem: 'Web',
       applicationCategory: 'GameApplication',
@@ -213,6 +214,7 @@ export const ROUTES_META = [
       { label: 'Glasswork', route: '/projects/glasswork' },
     ],
     appInfo: {
+      projectId: 'glasswork',
       name: 'Glasswork',
       operatingSystem: 'iOS 26',
       applicationCategory: 'MultimediaApplication',
@@ -309,6 +311,7 @@ export const ROUTES_META = [
       { label: 'Flipping Seven Privacy', route: '/privacy/flipping-seven-calculator' },
     ],
     appInfo: {
+      projectId: 'flipping-seven-calculator',
       name: 'Flipping Seven Calculator',
       operatingSystem: 'iOS, iPadOS',
       applicationCategory: 'UtilitiesApplication',
@@ -336,6 +339,7 @@ export const ROUTES_META = [
       { label: 'Herdwick Privacy', route: '/privacy/herdwick' },
     ],
     appInfo: {
+      projectId: 'herdwick',
       name: 'Herdwick',
       operatingSystem: 'iOS 26+, iPadOS 26+',
       applicationCategory: 'DeveloperApplication',
@@ -362,6 +366,7 @@ export const ROUTES_META = [
       { label: 'Herdwick Support', route: '/herdwick/support' },
     ],
     appInfo: {
+      projectId: 'herdwick',
       name: 'Herdwick',
       operatingSystem: 'iOS 26+, iPadOS 26+',
       applicationCategory: 'DeveloperApplication',
@@ -389,6 +394,7 @@ export const ROUTES_META = [
       { label: 'Inkjoin Privacy', route: '/privacy/inkjoin' },
     ],
     appInfo: {
+      projectId: 'inkjoin',
       name: 'Inkjoin',
       operatingSystem: 'iOS 26+',
       applicationCategory: 'GameApplication',
@@ -414,6 +420,7 @@ export const ROUTES_META = [
       { label: 'Inkjoin Support', route: '/inkjoin/support' },
     ],
     appInfo: {
+      projectId: 'inkjoin',
       name: 'Inkjoin',
       operatingSystem: 'iOS 26+',
       applicationCategory: 'GameApplication',

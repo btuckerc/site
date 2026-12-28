@@ -594,6 +594,8 @@ Canonical: https://btuckerc.dev/projects
 
 A private family tree with QR invitations, photo albums and recorded interviews.
 
+[Catalog entry](https://btuckerc.dev/projects#kinfolio) · Status: active
+
 I choose what each relative can see and keep unsorted originals in a private drop box. My agents can search 162,608 newspaper pages locally in about two seconds.
 
 - **Stack**: Rust, SQLite, Tesseract, HTML
@@ -603,12 +605,16 @@ I choose what each relative can see and keep unsorted originals in a private dro
 
 I timed the same jobs in several languages and measured what they cost in memory and disk space.
 
+[Catalog entry](https://btuckerc.dev/projects#blood) · Status: active
+
 One transcript reader went from 1.53 seconds in Python to 316 milliseconds in Rust and 212 in Blood. The fastest version used more memory.
 - **Links**: [compare results](https://btuckerc.dev/projects/blood)
 
 ## Spawn Park (2026)
 
 A multiplayer playground in your browser. Race down a mountain, play a board game or start a snowball fight.
+
+[Catalog entry](https://btuckerc.dev/projects#spawn-park) · Status: active
 
 I started with a question about how responsive a multiplayer game could feel in a browser. I tracked the first 56 hours of development, from the first playable link to the details that took dozens of follow-ups.
 
@@ -618,6 +624,8 @@ I started with a question about how responsive a multiplayer game could feel in 
 ## Glasswork (2026)
 
 I’m using ray tracing to simulate four different full-frame lenses on photos I’ve taken with my iPhone.
+
+[Catalog entry](https://btuckerc.dev/projects#glasswork) · Status: active
 
 I use Depth Pro 2 to estimate how far away everything is, then trace light through published lens designs to figure out what should be out of focus. It’s a private TestFlight build for iPhone 17 Pro on iOS 26. The model weights are for research only, so I’m keeping it off the App Store.
 
@@ -633,6 +641,8 @@ I use Depth Pro 2 to estimate how far away everything is, then trace light throu
 
 I wanted a browser where I could hide every toolbar, find a tab by typing a few letters and open two pages side by side.
 
+[Catalog entry](https://btuckerc.dev/projects#angl-browser) · Status: active
+
 I keep related tabs in a tree and use separate Containers to sign into the same site twice. I cut the Mac app from 44.7 MB to 24.1 MB, a 46% reduction. Most of the savings came from the ad blocker’s filter lists. The unsigned Windows 11 x64 beta comes as a 260 kB portable ZIP and uses Microsoft’s WebView2 runtime.
 
 - **Stack**: Swift, AppKit, WebKit, Rust, Blood, WebView2
@@ -647,6 +657,8 @@ I keep related tabs in a tree and use separate Containers to sign into the same 
 
 I built a Windows app for recording games and streaming to Twitch. In my 1080p60 recording test, the engine used about a third as much private memory as OBS.
 
+[Catalog entry](https://btuckerc.dev/projects#winstream) · Status: active
+
 After building StreamApp for Mac, I wrote a Windows 11 version in Rust. I compared it with OBS 32.0.2 on a 9950X3D and RTX 4090 using a simulated game, a camera placeholder, chat and desktop audio. Average frame rates were within 1%, though OBS handled the slowest frames better at the 599 fps cap. I haven’t released winstream publicly.
 
 - **Stack**: Rust, Direct3D 11, WGC, NVENC, WASAPI
@@ -659,6 +671,8 @@ After building StreamApp for Mac, I wrote a Windows 11 version in Rust. I compar
 ## Inkjoin (2026)
 
 Use the numbers to figure out which squares to fill in. All the ink has to connect, and you can’t fill in an entire 2×2 square. When you’re done, you get a drawing.
+
+[Catalog entry](https://btuckerc.dev/projects#inkjoin) · Status: active
 
 Each daily puzzle earns a postmark. Today and yesterday are free. In Studio you can draw a puzzle and send it to a friend. Ribbon turns linked 6×6 boards into one long puzzle. Requires iOS 26.
 
@@ -674,6 +688,8 @@ Each daily puzzle earns a postmark. Today and yesterday are free. In Studio you 
 
 If an agent’s waiting on me, I can see what it needs and answer it from my iPhone or iPad.
 
+[Catalog entry](https://btuckerc.dev/projects#herdwick) · Status: active
+
 Herdwick connects over SSH and shows the agents herdr is tracking as conversations. You can also open the terminal. You’ll need iOS 26 and a Mac or Linux machine running herdr. I’m independent of herdr and Tailscale.
 
 - **Stack**: Swift, SwiftTerm, SSH, TailscaleKit
@@ -682,11 +698,13 @@ Herdwick connects over SSH and shows the agents herdr is tracking as conversatio
   - omp, Claude Code, and Codex transcripts shown as chat
   - Native controls for questions and permission prompts
   - Works over plain SSH or Tailscale, with no account or analytics
-- **Links**: [app store](https://apps.apple.com/app/id6815920496) · [github](https://github.com/btuckerc/herdwick) · [privacy](https://btuckerc.dev/privacy/herdwick)
+- **Links**: [app store](https://apps.apple.com/app/id6815920496) · [github](https://github.com/btuckerc/herdwick) · [support](https://btuckerc.dev/herdwick/support) · [privacy](https://btuckerc.dev/privacy/herdwick)
 
 ## Dictation (2026)
 
 My take on Handy for Mac. I can dictate a whole prompt and teach it the names of the tools I use.
+
+[Catalog entry](https://btuckerc.dev/projects#dictation) · Status: active
 
 ⌥Space starts offline dictation once I’ve downloaded a model. Only the cleanup shortcut sends text to the OpenAI-compatible server I choose. If it times out after three seconds, I still get the original transcript. The signed, notarized Apple Silicon ZIP for 0.1.4 is 18.3 MB. You can download either model separately or get both for about 1.6 GB.
 
@@ -699,7 +717,9 @@ My take on Handy for Mac. I can dictate a whole prompt and teach it the names of
 
 ## CenterSeat (2026)
 
-Which showing still has two seats together near the middle?
+CenterSeat compares movie showtimes to find seats together. You book with the ticket provider.
+
+[Catalog entry](https://btuckerc.dev/projects#center-seat) · Status: active
 
 I got tired of opening every seating chart to figure that out. Center Seat compares movie seats across showtimes and ranks the groups that fit where you like to sit. Live searches need a data provider.
 
@@ -712,7 +732,9 @@ I got tired of opening every seating chart to figure that out. Center Seat compa
 
 ## Flipping Seven Calculator (2025)
 
-A scorekeeper for Flip 7 on iPhone and iPad.
+An offline card game scorekeeper for iPhone and iPad.
+
+[Catalog entry](https://btuckerc.dev/projects#flipping-seven-calculator) · Status: active
 
 Tap the cards you drew to total up the round, including bonuses. You can undo a mistake or pick up a game where you left off.
 
@@ -726,7 +748,9 @@ Tap the cards you drew to total up the round, including bonuses. You can undo a 
 
 ## Jeopardy Study App (2024)
 
-I can practice a single Jeopardy category or play through a whole board.
+trivrdy lets me practice original Jeopardy-style clues by category or play a full board.
+
+[Catalog entry](https://btuckerc.dev/projects#trivrdy) · Status: active
 
 Check your answers and see which categories need more practice.
 
@@ -736,11 +760,13 @@ Check your answers and see which categories need more practice.
   - Full-board game mode
   - Answer checking
   - Progress tracking
-- **Links**: [github](https://github.com/btuckerc/jeopardy)
+- **Links**: [site](https://trivrdy.com) · [github](https://github.com/btuckerc/jeopardy)
 
 ## Pace Bar (2026)
 
 My Mac menu bar shows how much of my Codex and Claude limits I’ve used, how fast my local model is running, and what’s left on OpenRouter.
+
+[Catalog entry](https://btuckerc.dev/projects#pace-bar) · Status: active
 
 I forked CodexBar by Peter Steinberger and contributors because I kept leaving quota unused at reset. Pace Bar estimates how much I’ll leave on the table across accounts, including the 30-day Free allowance. I switch accounts myself. The signed, notarized 0.6.1 ZIP is 2.05 MB for Apple Silicon on macOS 14 or later.
 
@@ -755,6 +781,8 @@ I forked CodexBar by Peter Steinberger and contributors because I kept leaving q
 ## StreamApp (2026)
 
 I can record a window, draw on my screen, or go live on Twitch from the Mac menu bar.
+
+[Catalog entry](https://btuckerc.dev/projects#streamapp) · Status: active
 
 I switch between my desktop, a split view and the camera with keyboard shortcuts. If I step away, a fourth scene puts up a message and mutes my mic. StreamApp 1.4.0 includes FFmpeg in a 5.2 MB signed, notarized ZIP for Apple Silicon on macOS 26 or later.
 
@@ -771,6 +799,8 @@ I switch between my desktop, a split view and the camera with keyboard shortcuts
 
 I use the buttons on my Wacom tablet to switch drawing tools in StreamApp.
 
+[Catalog entry](https://btuckerc.dev/projects#tablet-companion) · Status: active
+
 This walks you through installing the driver and setting up the drawing shortcuts. It leaves the other buttons alone. I’ve only tested the Intuos BT S with driver 6.4.14-1. The signed 1.0.1 ZIP is 1.25 MB for Apple Silicon on macOS 26 or later.
 
 - **Stack**: Swift, Wacom Driver
@@ -784,6 +814,8 @@ This walks you through installing the driver and setting up the drawing shortcut
 ## Boilerplate (2019)
 
 The dotfiles I use on my Mac and Linux machines.
+
+[Catalog entry](https://btuckerc.dev/projects#boilerplate) · Status: active
 
 I keep my shell setup, dev tools, and coding agent instructions here. I use chezmoi for the files and mise for tool versions. There are notes for setting up a new machine or getting an old one working again.
 
@@ -799,6 +831,8 @@ I keep my shell setup, dev tools, and coding agent instructions here. I use chez
 
 Start and stop my OpenCode server from the Mac menu bar.
 
+[Catalog entry](https://btuckerc.dev/projects#opencode-menu) · Status: active
+
 I can check whether the server’s running, look at the logs, and set it to shut down when I’m not using it.
 
 - **Stack**: Swift, macOS, LaunchAgent, Shell
@@ -812,6 +846,8 @@ I can check whether the server’s running, look at the logs, and set it to shut
 ## btuckerc.dev (2025)
 
 You’re on it. Press : to see the commands or / to search my projects.
+
+[Catalog entry](https://btuckerc.dev/projects#site) · Status: active
 
 I built this site with React and Vite. I keep the project list in one JSON file and generate the HTML for each page at build time.
 
@@ -827,6 +863,8 @@ I built this site with React and Vite. I keep the project list in one JSON file 
 
 An audiobook player that lets me read along as I listen.
 
+[Catalog entry](https://btuckerc.dev/projects#audioreader) · Status: maintained
+
 Whisper generates the captions locally. The browser keeps them in sync with the audio using a VTT file.
 
 - **Stack**: Python, Flask, Whisper, FFmpeg, HTML5 Audio
@@ -840,6 +878,8 @@ Whisper generates the captions locally. The browser keeps them in sync with the 
 ## Farkle Scorer (2025)
 
 Tap the dice you rolled and let your iPhone keep score for Farkle.
+
+[Catalog entry](https://btuckerc.dev/projects#farkle) · Status: recent
 
 I added house rules and manual scoring for when we’re playing with real dice. It works offline. I also experimented with nearby multiplayer.
 
@@ -855,6 +895,8 @@ I added house rules and manual scoring for when we’re playing with real dice. 
 
 An experiment in sorting a Spotify playlist by tempo, key, and how danceable the songs are.
 
+[Catalog entry](https://btuckerc.dev/projects#spotify-dj) · Status: earlier experiment
+
 I tried weighting Spotify’s audio features to see which songs would sound good next to each other. This one’s older, so check the setup notes first.
 
 - **Stack**: Python, Spotipy, Spotify Web API, OAuth2
@@ -868,6 +910,8 @@ I tried weighting Spotify’s audio features to see which songs would sound good
 ## Physical Computing Final (2018)
 
 For a class at Davidson, I put a Raspberry Pi, a camera, a mic, and a light sensor in a plastic garden owl.
+
+[Catalog entry](https://btuckerc.dev/projects#phys-comp-final) · Status: historical
 
 The owl counted people on a walkway, measured how loud it was, and tweeted about how busy it was. It also kept track of the average shirt color. This was my final project for DIG333.
 
@@ -883,6 +927,8 @@ The owl counted people on a walkway, measured how loud it was, and tweeted about
 
 My first attempt at cataloging comics by scanning a barcode or matching a cover.
 
+[Catalog entry](https://btuckerc.dev/projects#comic-scanner-legacy) · Status: legacy
+
 I used Flask for the web app. It looks up issue details and lets you import or export a collection.
 
 - **Stack**: Python, Flask, JavaScript, Computer Vision APIs
@@ -896,6 +942,8 @@ I used Flask for the web app. It looks up issue details and lets you import or e
 ## RSS News Summarizer (2024)
 
 A way to skim several RSS feeds at once.
+
+[Catalog entry](https://btuckerc.dev/projects#rss-summarizer) · Status: legacy
 
 It pulls in the latest posts and writes a short Markdown summary of each one.
 
@@ -911,6 +959,8 @@ It pulls in the latest posts and writes a short Markdown summary of each one.
 
 I used my Spotify history to see how similar the songs I listen to are.
 
+[Catalog entry](https://btuckerc.dev/projects#spotify-analyst) · Status: legacy
+
 I compared tracks using the distance between their Spotify audio features, charted the genres, and tried recommending similar songs.
 
 - **Stack**: Python, Spotipy, NumPy, Spotify Web API
@@ -925,12 +975,16 @@ I compared tracks using the distance between their Spotify audio features, chart
 
 An Obsidian theme with thick ink lines, pink accents and a warm paper background.
 
+[Catalog entry](https://btuckerc.dev/projects#obsidian-paper-brutal) · Status: active
+
 I gave pane dividers the heaviest lines and saved the thinnest ones for tables. The light and dark palettes share a layout.
 - **Links**: [github](https://github.com/btuckerc/obsidian-paper-brutal)
 
 ## earcandy (2026)
 
 I’ll hear a sound in a song and wonder how to make it in Serum. earcandy isolates it and looks for a similar preset.
+
+[Catalog entry](https://btuckerc.dev/projects#earcandy) · Status: active
 
 It separates sounds like basses, plucks, and drum hits locally on an Apple Silicon Mac. I can listen to the stem next to a Serum 2 factory preset and see where else the sound comes up in the song.
 
@@ -945,12 +999,16 @@ It separates sounds like basses, plucks, and drum hits locally on an Apple Silic
 
 I make music too.
 
+[Catalog entry](https://btuckerc.dev/projects#music) · Status: active
+
 I post tracks and experiments on SoundCloud as tux.
 - **Links**: [soundcloud](https://soundcloud.com/tuxix)
 
 ## OMP Serve (2026)
 
 A browser client for the OMP sessions on my server.
+
+[Catalog entry](https://btuckerc.dev/projects#omp-serve) · Status: active
 
 I can start a conversation, pick one back up, or look at a diff. The agent, files, and shell all stay on the server. I connect over a private network.
 
@@ -963,6 +1021,8 @@ I can start a conversation, pick one back up, or look at a diff. The agent, file
 ## Tempo (2026)
 
 I wanted to track meals, workouts, and sleep on my iPhone without getting a grade every day.
+
+[Catalog entry](https://btuckerc.dev/projects#tempo) · Status: recent
 
 The log works offline. I can scan a menu or a nutrition label and bring in sleep data from Apple Health. Optional AI planning goes through a server that keeps the API keys off the phone.
 
@@ -977,6 +1037,8 @@ The log works offline. I can scan a menu or a nutrition label and bring in sleep
 
 I’m working on a way to organize my music and plan DJ sets.
 
+[Catalog entry](https://btuckerc.dev/projects#angl-dj) · Status: prototype
+
 So far I have sign-in, the library view, and checks for the background services. I’d like to sync it with Rekordbox.
 
 - **Stack**: Python, FastAPI, React, PostgreSQL, Qdrant
@@ -987,6 +1049,8 @@ So far I have sign-in, the library view, and checks for the background services.
 ## py-trading (2025)
 
 A paper-trading experiment in Python. I wanted to see how well a model’s forecasts held up over different lengths of time.
+
+[Catalog entry](https://btuckerc.dev/projects#py-trading) · Status: earlier experiment
 
 I store market data in DuckDB and Parquet and limit each backtest to information available on that date. This is a research project, not investment advice.
 
@@ -1001,6 +1065,8 @@ I store market data in DuckDB and Parquet and limit each backtest to information
 
 I can point my iPhone at a comic cover and look up the issue without an internet connection.
 
+[Catalog entry](https://btuckerc.dev/projects#angl-comic-scanner) · Status: earlier experiment
+
 For my second attempt, I used a CLZ Comics export to build a library of cover thumbnails. Apple Vision finds likely matches and OpenCV double-checks them on the phone.
 
 - **Stack**: Swift, SwiftUI, OpenCV, Python
@@ -1012,6 +1078,8 @@ For my second attempt, I used a CLZ Comics export to build a library of cover th
 ## JustBobThoughts (2019)
 
 A Twitter bot that posted the quiet parts of Bob Ross episodes.
+
+[Catalog entry](https://btuckerc.dev/projects#justbobthoughts) · Status: historical
 
 I spent a weekend writing a Python script to pick out clips and post them with Tweepy.
 

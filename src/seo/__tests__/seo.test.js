@@ -72,6 +72,21 @@ describe('Structured data entity graph', () => {
     }
   })
 
+  it('links each app article or support page to its server-rendered catalog entry', async () => {
+    const catalog = buildStructuredData('/projects', projects)['@graph']
+      .find((node) => node['@type'] === 'CollectionPage').mainEntity.itemListElement
+    const { html } = await render('/projects')
+    for (const { route, appInfo } of ROUTES_META) {
+      if (!appInfo?.projectId) continue
+      const id = `https://btuckerc.dev/projects#${appInfo.projectId}`
+      expect(html).toContain(`id="${appInfo.projectId}"`)
+      expect(catalog.find(({ item }) => item['@id'] === id).item.name).toBe(appInfo.name)
+      const graph = buildStructuredData(route, projects)['@graph']
+      expect(graph.some((node) => node.about?.['@id'] === id)).toBe(true)
+      expect(graph.find((node) => node['@id'] === id).name).toBe(appInfo.name)
+    }
+  })
+
   it('classifies Inkjoin consistently as GameApplication across /projects and /inkjoin/support', () => {
     const projectsGraph = buildStructuredData('/projects', projects)['@graph']
     const collection = projectsGraph.find((node) => node['@type'] === 'CollectionPage')
