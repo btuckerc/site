@@ -690,7 +690,7 @@ If an agent’s waiting on me, I can see what it needs and answer it from my iPh
 
 [Catalog entry](https://btuckerc.dev/projects#herdwick) · Status: active
 
-Herdwick connects over SSH and shows the agents herdr is tracking as conversations. You can also open the terminal. You’ll need iOS 26 and a Mac or Linux machine running herdr. I’m independent of herdr and Tailscale.
+Herdwick connects over SSH and shows the agents herdr is tracking as conversations. You can also open the terminal. You’ll need iOS 26 and a Mac or Linux machine running herdr.
 
 - **Stack**: Swift, SwiftTerm, SSH, TailscaleKit
 - **Highlights**:
@@ -1052,7 +1052,7 @@ A paper-trading experiment in Python. I wanted to see how well a model’s forec
 
 [Catalog entry](https://btuckerc.dev/projects#py-trading) · Status: earlier experiment
 
-I store market data in DuckDB and Parquet and limit each backtest to information available on that date. This is a research project, not investment advice.
+I store market data in DuckDB and Parquet and limit each backtest to information available on that date.
 
 - **Stack**: Python, DuckDB, XGBoost, LightGBM
 - **Highlights**:
