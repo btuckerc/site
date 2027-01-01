@@ -40,7 +40,14 @@ const Contact = () => {
                     <h2 className="case-study-kicker font-semibold mb-3">app support</h2>
                     <div className="space-y-2.5">
                       <Link className="tui-link-chip tui-link-chip-block" to="/herdwick/support">Herdwick setup and help</Link>
+                      <p className="text-sm leading-6 text-muted">
+                        Connect your iPhone or iPad to a Mac or Linux machine over SSH.
+                        See what stays on your device in the <Link to="/privacy/herdwick" className="text-accent underline underline-offset-4">Herdwick privacy policy</Link>.
+                      </p>
                       <Link className="tui-link-chip tui-link-chip-block" to="/inkjoin/support">Inkjoin rules and help</Link>
+                      <p className="text-sm leading-6 text-muted">
+                        Learn how to read a clue, download a daily puzzle for offline play or restore a purchase on another device.
+                      </p>
                     </div>
                   </div>
                   <div className="border-t border-line pt-5">

@@ -16,7 +16,11 @@ Have a question about one of my [projects](https://btuckerc.dev/projects)? Email
 
 - [Herdwick setup and help](https://btuckerc.dev/herdwick/support)
 
+Connect your iPhone or iPad to a Mac or Linux machine over SSH. See what stays on your device in the [Herdwick privacy policy](https://btuckerc.dev/privacy/herdwick).
+
 - [Inkjoin rules and help](https://btuckerc.dev/inkjoin/support)
+
+Learn how to read a clue, download a daily puzzle for offline play or restore a purchase on another device.
 
 ## links
 
