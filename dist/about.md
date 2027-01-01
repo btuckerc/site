@@ -1,6 +1,6 @@
 # About — Tucker Craig
 
-> About Tucker Craig: software engineer and Davidson College alumnus building a macOS browser, an iOS coding-agent client, local voice-to-text, quota tools, and omalo firmware.
+> Tucker Craig is a software engineer and Davidson College graduate. He builds a Mac browser, offline dictation tools and firmware for the omalo handheld.
 
 Canonical: https://btuckerc.dev/about
 

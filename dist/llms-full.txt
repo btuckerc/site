@@ -554,7 +554,7 @@ If you’re doing something similar, I’d love to hear how you’re going about
 
 # About — Tucker Craig
 
-> About Tucker Craig: software engineer and Davidson College alumnus building a macOS browser, an iOS coding-agent client, local voice-to-text, quota tools, and omalo firmware.
+> Tucker Craig is a software engineer and Davidson College graduate. He builds a Mac browser, offline dictation tools and firmware for the omalo handheld.
 
 Canonical: https://btuckerc.dev/about
 
@@ -1320,7 +1320,7 @@ In the compact build of [Kinfolio](https://btuckerc.dev/projects/kinfolio), I pa
 
 ---
 
-# Spawn Park — Multiplayer Browser Game and Build Report — Tucker Craig
+# Spawn Park — Multiplayer Browser Game — Tucker Craig
 
 > Play Spawn Park and explore the first 56 hours of development through interactive charts of maps, features, prompts, parallel coding agents and cost.
 
@@ -1561,7 +1561,7 @@ Dec 13 at 4:44 a.m. to Dec 15 at 1:03 p.m. Eastern · 41 root conversations · 2
 
 ---
 
-# Glasswork: Ray-Traced Full-Frame Lens Emulation on iPhone — Tucker Craig
+# Glasswork — Ray-Traced iPhone Lenses — Tucker Craig
 
 > Compare the same iPhone photo through four simulated lenses. Tucker Craig explains how he built Glasswork with Depth Pro 2, ray tracing, and Metal.
 
@@ -1782,7 +1782,7 @@ I wrote up how the handheld plays a battle, how I check that it caught a Pokémo
 
 # What happens when you hand Pokémon to an AI? — Tucker Craig
 
-> Technical notes inside omalo by Tucker Craig: a Pokémon Emerald battle handoff, verifying what an agent actually did, Route 102 navigation, and Grain corner physics.
+> Tucker Craig hands a Pokémon Emerald battle to an AI agent on omalo and checks its moves, from picking attacks to navigating Route 102.
 
 Canonical: https://btuckerc.dev/projects/s3-amoled
 

@@ -1,4 +1,4 @@
-# Spawn Park — Multiplayer Browser Game and Build Report — Tucker Craig
+# Spawn Park — Multiplayer Browser Game — Tucker Craig
 
 > Play Spawn Park and explore the first 56 hours of development through interactive charts of maps, features, prompts, parallel coding agents and cost.
 

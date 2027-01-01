@@ -1,4 +1,4 @@
-# Glasswork: Ray-Traced Full-Frame Lens Emulation on iPhone — Tucker Craig
+# Glasswork — Ray-Traced iPhone Lenses — Tucker Craig
 
 > Compare the same iPhone photo through four simulated lenses. Tucker Craig explains how he built Glasswork with Depth Pro 2, ray tracing, and Metal.
 

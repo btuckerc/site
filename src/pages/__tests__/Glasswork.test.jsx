@@ -154,7 +154,7 @@ describe('Glasswork page and interactive demo', () => {
     renderPage()
 
     await waitFor(() => {
-      expect(document.title).toBe('Glasswork: Ray-Traced Full-Frame Lens Emulation on iPhone — Tucker Craig')
+      expect(document.title).toBe('Glasswork — Ray-Traced iPhone Lenses — Tucker Craig')
       expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
         'href',
         'https://btuckerc.dev/projects/glasswork',

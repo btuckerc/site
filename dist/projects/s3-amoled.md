@@ -1,6 +1,6 @@
 # What happens when you hand Pokémon to an AI? — Tucker Craig
 
-> Technical notes inside omalo by Tucker Craig: a Pokémon Emerald battle handoff, verifying what an agent actually did, Route 102 navigation, and Grain corner physics.
+> Tucker Craig hands a Pokémon Emerald battle to an AI agent on omalo and checks its moves, from picking attacks to navigating Route 102.
 
 Canonical: https://btuckerc.dev/projects/s3-amoled
 

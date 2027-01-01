@@ -96,7 +96,7 @@ export const ROUTES_META = [
     mdPath: '/about.md',
     title: 'About — Tucker Craig',
     description:
-      'About Tucker Craig: software engineer and Davidson College alumnus building a macOS browser, an iOS coding-agent client, local voice-to-text, quota tools, and omalo firmware.',
+      'Tucker Craig is a software engineer and Davidson College graduate. He builds a Mac browser, offline dictation tools and firmware for the omalo handheld.',
     image: `${SITE_URL}/og/about.jpg`,
     imageAlt: "Tucker Craig, about. Hello, world! I'm Tucker.",
     type: 'profile',
@@ -170,7 +170,7 @@ export const ROUTES_META = [
   {
     route: '/projects/spawn-park',
     mdPath: '/projects/spawn-park.md',
-    title: 'Spawn Park — Multiplayer Browser Game and Build Report — Tucker Craig',
+    title: 'Spawn Park — Multiplayer Browser Game — Tucker Craig',
     description: 'Play Spawn Park and explore the first 56 hours of development through interactive charts of maps, features, prompts, parallel coding agents and cost.',
     image: SITE_URL + '/og/spawn-park.jpg',
     imageAlt: 'Spawn Park build report by Tucker Craig. 56 hours on the clock, 178 hours of agent work.',
@@ -196,7 +196,7 @@ export const ROUTES_META = [
   {
     route: '/projects/glasswork',
     mdPath: '/projects/glasswork.md',
-    title: 'Glasswork: Ray-Traced Full-Frame Lens Emulation on iPhone — Tucker Craig',
+    title: 'Glasswork — Ray-Traced iPhone Lenses — Tucker Craig',
     description:
       'Compare the same iPhone photo through four simulated lenses. Tucker Craig explains how he built Glasswork with Depth Pro 2, ray tracing, and Metal.',
     image: `${SITE_URL}/media/glasswork/planar-50-layout.png`,
@@ -258,7 +258,7 @@ export const ROUTES_META = [
     mdPath: '/projects/s3-amoled.md',
     title: 'What happens when you hand Pokémon to an AI? — Tucker Craig',
     description:
-      'Technical notes inside omalo by Tucker Craig: a Pokémon Emerald battle handoff, verifying what an agent actually did, Route 102 navigation, and Grain corner physics.',
+      'Tucker Craig hands a Pokémon Emerald battle to an AI agent on omalo and checks its moves, from picking attacks to navigating Route 102.',
     image: `${SITE_URL}/og/s3-amoled.jpg`,
     imageAlt: 'omalo notes, s3-amoled: what happens when you hand Pokémon to an AI?',
     type: 'article',
