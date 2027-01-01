@@ -6,6 +6,8 @@ Canonical: https://btuckerc.dev/projects/s3-amoled
 
 ## What happens when you hand Pokémon to an AI?
 
+By [Tucker Craig](https://btuckerc.dev/about)
+
 In 2017 I wrote a post for a class at Davidson about OpenAI’s Dota bot. Now I’m working on a little handheld that plays Pokémon Emerald. I wanted to see how much of a battle I could hand off to an AI and still be able to take over whenever I felt like it.
 
 - [read my 2017 post on AI and Dota](https://tuckercraig.com/DIG101/the-future-of-ai-is-openai/)

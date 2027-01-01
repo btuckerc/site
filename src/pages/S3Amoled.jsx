@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import { Component, lazy, Suspense, useEffect, useRef, useState } from 'react'
 import Breadcrumb from '../components/Breadcrumb'
+import Byline from '../components/Byline'
 import PageMeta from '../components/PageMeta'
 import StarterSelectionCapture from '../components/StarterSelectionCapture'
 import GrainCapture from '../components/GrainCapture'
@@ -239,6 +240,7 @@ export default function S3Amoled() {
               <header className="case-study-header">
                 <p className="case-study-eyebrow">inside omalo / s3-amoled</p>
                 <h1 className="tui-page-title mt-3 max-w-3xl text-3xl font-bold leading-tight sm:text-4xl">{copy.title}</h1>
+                <Byline />
                 <p className="case-study-copy mt-4">{copy.intro}</p>
                 <a className="tui-link-chip mt-5 inline-flex" href="https://tuckercraig.com/DIG101/the-future-of-ai-is-openai/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note">read my 2017 post on AI and Dota</a>
                 <p className="case-study-status mt-4 text-xs font-mono text-muted">Prototype · Waveshare ESP32-S3 touch AMOLED</p>

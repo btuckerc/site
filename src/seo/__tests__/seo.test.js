@@ -60,8 +60,11 @@ describe('Structured data entity graph', () => {
       const person = graph.find((node) => node['@id'] === PERSON_ID)
       const website = graph.find((node) => node['@id'] === WEBSITE_ID)
       expect(person).toBeTruthy()
-      expect(person.url).toBe(`${HUB_URL}/`)
-      expect(person.sameAs).toContain('https://btuckerc.dev/')
+      expect(person['@id']).toBe('https://tuckercraig.com/#person')
+      expect(person.url).toBe('https://btuckerc.dev/')
+      expect(person.mainEntityOfPage).toBe(person.url)
+      expect(person.sameAs).toContain(`${HUB_URL}/`)
+      expect(person.sameAs.some(url => url.startsWith(person.url))).toBe(false)
       expect(website).toBeTruthy()
       expect(website.author['@id']).toBe(PERSON_ID)
       if (meta.breadcrumbs?.length) {
@@ -69,6 +72,25 @@ describe('Structured data entity graph', () => {
         expect(breadcrumb).toBeTruthy()
         expect(breadcrumb.itemListElement.length).toBe(meta.breadcrumbs.length)
       }
+    }
+  })
+
+  it('identifies the portfolio and links the sources for Tucker’s background', async () => {
+    const { helmet } = await render('/')
+    expect(helmet.title.toString()).toContain('Tucker Craig — Software Engineer')
+    const { html } = await render('/about')
+    expect(html).toContain('My older web projects are archived at')
+    expect(html).toContain('href="https://www.davidson.edu/news/2019/01/31/tresata-partnership-accelerates-davidson-analytics"')
+    expect(html).toContain('href="https://tallysavestheinternet.com/credits"')
+    expect(html).toContain('href="/projects#phys-comp-final"')
+    expect((await render('/projects')).html).toContain('id="phys-comp-final"')
+  })
+
+  it('links the visible author of each technical write-up to About', async () => {
+    for (const { route, schemaType } of ROUTES_META) {
+      if (schemaType !== 'TechArticle') continue
+      const { html } = await render(route)
+      expect(html).toMatch(/<a (?=[^>]*rel="author")(?=[^>]*href="[/]about")[^>]*>Tucker Craig<[/]a>/)
     }
   })
 

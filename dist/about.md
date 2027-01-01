@@ -16,9 +16,11 @@ Lately I’ve been tracing my family tree in Kinfolio and timing parts of my app
 
 I stream builds on [Twitch](https://www.twitch.tv/itux) and share demos at [tuxmakes.dev](https://tuxmakes.dev/).
 
-I also sang a cappella in [The Nuances](https://open.spotify.com/track/5CV2w2PIbKouRr2jNKjJIR) at Davidson.
+I studied computer science at Davidson College. For one class I put a Raspberry Pi, a camera, a mic, and a light sensor inside a [plastic garden owl](https://btuckerc.dev/projects#phys-comp-final). My junior year, I talked to Davidson about how [TresataACADEMY](https://www.davidson.edu/news/2019/01/31/tresata-partnership-accelerates-davidson-analytics) changed the way I approached data analysis.
 
-My main site and older web archives live at [tuckercraig.com](https://tuckercraig.com/).
+I helped design and build [Tally Saves the Internet](https://tallysavestheinternet.com/credits). I also sang a cappella in [The Nuances](https://open.spotify.com/track/5CV2w2PIbKouRr2jNKjJIR) at Davidson.
+
+My older web projects are archived at [tuckercraig.com](https://tuckercraig.com/).
 
 - [Kinfolio](https://btuckerc.dev/projects/kinfolio)
 

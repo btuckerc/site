@@ -319,8 +319,8 @@ const buildLlmsTxt = () => {
     '',
     '> Software engineering portfolio of Tucker Craig (Tux, Davidson College alumnus, GitHub @btuckerc, @TuxMakes) featuring macOS, Windows, iOS, and ESP32-S3 hardware projects plus his multi-model coding-agent workflow.',
     '',
-    '## Identity & Official Hub',
-    `- [Tucker Craig Official Site & Bio](${HUB_URL}/): Canonical site, biography, verified profiles, and web archive (including /dino/ and /DIG101/).`,
+    '## Portfolio and related sites',
+    `- [Tucker Craig’s directory and archive](${HUB_URL}/): Profiles and older web projects (including /dino/ and /DIG101/).`,
     '- [Tux Makes (tuxmakes.dev)](https://tuxmakes.dev/): Creator hub for live builds, streams, and short demos (@TuxMakes).',
     `- [tuckercraig.com llms.txt](${HUB_URL}/llms.txt): Agent index for tuckercraig.com.`,
     `- [Full Site Markdown Export](${SITE_URL}/llms-full.txt): Single-file Markdown corpus of all core pages and the complete ${projectCount}-project catalog.`,
@@ -355,7 +355,8 @@ const buildLlmsTxt = () => {
   }
   lines.push('')
   lines.push('## Verified Profiles')
-  lines.push(`- Official Site: ${HUB_URL}/`)
+  lines.push(`- Portfolio: ${PERSON_ENTITY.url}`)
+  lines.push(`- Directory and archive: ${HUB_URL}/`)
   lines.push('- Creator Hub: https://tuxmakes.dev/')
   lines.push('- GitHub: https://github.com/btuckerc')
   lines.push('- LinkedIn: https://www.linkedin.com/in/tucker-craig/')
@@ -449,7 +450,7 @@ try {
     '',
     `> ${PERSON_ENTITY.description}`,
     '',
-    `- Official Site: ${HUB_URL}/`,
+    `- Directory and archive: ${HUB_URL}/`,
     `- Portfolio: ${SITE_URL}/`,
     '- Email: hello@tuckercraig.com (primary), btuckerc.dev@gmail.com (projects)',
     `- Verified Profiles: ${PERSON_ENTITY.sameAs.join(', ')}`,

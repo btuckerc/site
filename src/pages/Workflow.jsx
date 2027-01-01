@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useRef } from 'react'
 import Breadcrumb from '../components/Breadcrumb'
 import ModelStack from '../components/ModelStack'
+import Byline from '../components/Byline'
 import PageMeta from '../components/PageMeta'
 import {
   ReferenceExample,
@@ -67,6 +68,7 @@ export default function Workflow() {
                 <h1 className="tui-page-title mt-3 max-w-3xl text-3xl font-bold leading-tight sm:text-4xl">
                   How I use coding agents
                 </h1>
+                <Byline />
                 <p className="case-study-copy mt-4">
                   I do most of my work with GPT-6.3 Astra. I usually have the app open and dictate what I want to change while I’m using it.
                 </p>

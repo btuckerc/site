@@ -2,14 +2,14 @@
 
 > Software engineer building everyday tools with coding agents across macOS, Windows, iOS, web, and embedded hardware, including angl browser, winstream, Herdwick, Pace Bar, Dictation, Inkjoin, and omalo.
 
-- Official Site: https://tuckercraig.com/
+- Directory and archive: https://tuckercraig.com/
 - Portfolio: https://btuckerc.dev/
 - Email: hello@tuckercraig.com (primary), btuckerc.dev@gmail.com (projects)
-- Verified Profiles: https://btuckerc.dev/, https://btuckerc.dev/about, https://tuxmakes.dev/, https://github.com/btuckerc, https://www.linkedin.com/in/tucker-craig/, https://www.twitch.tv/itux, https://www.youtube.com/@tuxmakes, https://x.com/tuxmakes, https://www.tiktok.com/@tuxmakes, https://www.instagram.com/tuxmakes/, https://open.spotify.com/user/tuxedo7777, https://soundcloud.com/tuxix
+- Verified Profiles: https://tuckercraig.com/, https://tuxmakes.dev/, https://github.com/btuckerc, https://www.linkedin.com/in/tucker-craig/, https://www.twitch.tv/itux, https://www.youtube.com/@tuxmakes, https://x.com/tuxmakes, https://www.tiktok.com/@tuxmakes, https://www.instagram.com/tuxmakes/, https://open.spotify.com/user/tuxedo7777, https://soundcloud.com/tuxix
 
 ---
 
-# Tucker Craig — Projects, Apps & AI Workflow (btuckerc.dev)
+# Tucker Craig — Software Engineer
 
 > Tucker Craig’s software projects, including Kinfolio, angl browser and Dictation, with benchmarks from moving parts of his apps to Rust and Blood.
 
@@ -279,6 +279,8 @@ I go back and forth between Mac and Linux. This is where I keep my shortcuts, to
 Canonical: https://btuckerc.dev/workflow
 
 ## How I use coding agents
+
+By [Tucker Craig](https://btuckerc.dev/about)
 
 I do most of my work with GPT-6.3 Astra. I usually have the app open and dictate what I want to change while I’m using it.
 
@@ -568,9 +570,11 @@ Lately I’ve been tracing my family tree in Kinfolio and timing parts of my app
 
 I stream builds on [Twitch](https://www.twitch.tv/itux) and share demos at [tuxmakes.dev](https://tuxmakes.dev/).
 
-I also sang a cappella in [The Nuances](https://open.spotify.com/track/5CV2w2PIbKouRr2jNKjJIR) at Davidson.
+I studied computer science at Davidson College. For one class I put a Raspberry Pi, a camera, a mic, and a light sensor inside a [plastic garden owl](https://btuckerc.dev/projects#phys-comp-final). My junior year, I talked to Davidson about how [TresataACADEMY](https://www.davidson.edu/news/2019/01/31/tresata-partnership-accelerates-davidson-analytics) changed the way I approached data analysis.
 
-My main site and older web archives live at [tuckercraig.com](https://tuckercraig.com/).
+I helped design and build [Tally Saves the Internet](https://tallysavestheinternet.com/credits). I also sang a cappella in [The Nuances](https://open.spotify.com/track/5CV2w2PIbKouRr2jNKjJIR) at Davidson.
+
+My older web projects are archived at [tuckercraig.com](https://tuckercraig.com/).
 
 - [Kinfolio](https://btuckerc.dev/projects/kinfolio)
 
@@ -1096,6 +1100,8 @@ Canonical: https://btuckerc.dev/projects/kinfolio
 
 ## Kinfolio
 
+By [Tucker Craig](https://btuckerc.dev/about)
+
 I built Kinfolio so my family could go through old photos together, put names to faces and record what they remember. I use AI to help me find the newspaper articles, census pages and other records that go with those stories.
 
 ## Inviting the family
@@ -1203,6 +1209,8 @@ Using Blood cut the time to prepare those tiles by 37% in a development test. Th
 Canonical: https://btuckerc.dev/projects/blood
 
 ## Rust and Blood
+
+By [Tucker Craig](https://btuckerc.dev/about)
 
 I rewrote parts of my Python and Swift projects in Rust, then tried the same jobs in [Blood](https://blood-lang.org/). I kept the inputs fixed and checked the answers.
 
@@ -1319,6 +1327,8 @@ In the compact build of [Kinfolio](https://btuckerc.dev/projects/kinfolio), I pa
 Canonical: https://btuckerc.dev/projects/spawn-park
 
 ## Spawn Park
+
+By [Tucker Craig](https://btuckerc.dev/about)
 
 I wanted to see how responsive a multiplayer game could feel in a browser. In Spawn Park, you can walk around a giant board game, race down a mountain or start a snowball fight.
 
@@ -1559,6 +1569,8 @@ Canonical: https://btuckerc.dev/projects/glasswork
 
 ## Glasswork
 
+By [Tucker Craig](https://btuckerc.dev/about)
+
 I wanted to take a picture on my iPhone and see what it would’ve looked like through a few different full-frame lenses. I got the idea from [a post from @1umsensor](https://x.com/1umsensor/status/2127771192794976368).
 
 - [code](https://github.com/btuckerc/glasswork)
@@ -1672,6 +1684,8 @@ Canonical: https://btuckerc.dev/projects/omalo
 
 a handheld running ichr
 
+By [Tucker Craig](https://btuckerc.dev/about)
+
 I wanted to play Pokémon Emerald on this little screen and be able to ask an AI to take over for a bit. I’m writing the firmware for it.
 
 Prototype
@@ -1773,6 +1787,8 @@ I wrote up how the handheld plays a battle, how I check that it caught a Pokémo
 Canonical: https://btuckerc.dev/projects/s3-amoled
 
 ## What happens when you hand Pokémon to an AI?
+
+By [Tucker Craig](https://btuckerc.dev/about)
 
 In 2017 I wrote a post for a class at Davidson about OpenAI’s Dota bot. Now I’m working on a little handheld that plays Pokémon Emerald. I wanted to see how much of a battle I could hand off to an AI and still be able to take over whenever I felt like it.
 

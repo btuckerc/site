@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Breadcrumb from '../components/Breadcrumb'
+import Byline from '../components/Byline'
 import PageMeta from '../components/PageMeta'
 import { useActiveSection } from '../hooks/useActiveSection'
 import '../styles/project-navigation.css'
@@ -108,6 +109,7 @@ export default function Blood() {
               <header className="case-study-header">
                 <p className="case-study-eyebrow">Benchmarks / December 2026</p>
                 <h1 className="tui-page-title mt-3 text-3xl font-bold sm:text-4xl">Rust and Blood</h1>
+                <Byline />
                 <p className="case-study-copy mt-3">
                   I rewrote parts of my Python and Swift projects in Rust, then tried the same jobs
                   in <a href="https://blood-lang.org/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note">Blood</a>. I kept the inputs fixed and checked the answers.

@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import Breadcrumb from '../components/Breadcrumb'
 import GlassworkDemo, { responsiveSrcSet } from '../components/GlassworkDemo'
+import Byline from '../components/Byline'
 import PageMeta from '../components/PageMeta'
 import { useActiveSection } from '../hooks/useActiveSection'
 import '../styles/technical-readability.css'
@@ -89,6 +90,7 @@ export default function Glasswork() {
                 <h1 className="tui-page-title mt-3 max-w-3xl text-3xl font-bold leading-tight sm:text-4xl">
                   Glasswork
                 </h1>
+                <Byline />
                 <p className="case-study-copy mt-4">
                   I wanted to take a picture on my iPhone and see what it would’ve looked like through a few different full-frame lenses. I got the idea from{' '}
                   <a

@@ -6,6 +6,8 @@ Canonical: https://btuckerc.dev/projects/blood
 
 ## Rust and Blood
 
+By [Tucker Craig](https://btuckerc.dev/about)
+
 I rewrote parts of my Python and Swift projects in Rust, then tried the same jobs in [Blood](https://blood-lang.org/). I kept the inputs fixed and checked the answers.
 
 ## Reading 200,001 lines of transcripts

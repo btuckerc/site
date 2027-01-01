@@ -8,6 +8,8 @@ Canonical: https://btuckerc.dev/projects/omalo
 
 a handheld running ichr
 
+By [Tucker Craig](https://btuckerc.dev/about)
+
 I wanted to play Pokémon Emerald on this little screen and be able to ask an AI to take over for a bit. I’m writing the firmware for it.
 
 Prototype

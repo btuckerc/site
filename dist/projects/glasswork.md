@@ -6,6 +6,8 @@ Canonical: https://btuckerc.dev/projects/glasswork
 
 ## Glasswork
 
+By [Tucker Craig](https://btuckerc.dev/about)
+
 I wanted to take a picture on my iPhone and see what it would’ve looked like through a few different full-frame lenses. I got the idea from [a post from @1umsensor](https://x.com/1umsensor/status/2127771192794976368).
 
 - [code](https://github.com/btuckerc/glasswork)

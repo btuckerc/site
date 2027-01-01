@@ -2,16 +2,16 @@
 
 > Software engineering portfolio of Tucker Craig (Tux, Davidson College alumnus, GitHub @btuckerc, @TuxMakes) featuring macOS, Windows, iOS, and ESP32-S3 hardware projects plus his multi-model coding-agent workflow.
 
-## Identity & Official Hub
-- [Tucker Craig Official Site & Bio](https://tuckercraig.com/): Canonical site, biography, verified profiles, and web archive (including /dino/ and /DIG101/).
+## Portfolio and related sites
+- [Tucker Craig’s directory and archive](https://tuckercraig.com/): Profiles and older web projects (including /dino/ and /DIG101/).
 - [Tux Makes (tuxmakes.dev)](https://tuxmakes.dev/): Creator hub for live builds, streams, and short demos (@TuxMakes).
 - [tuckercraig.com llms.txt](https://tuckercraig.com/llms.txt): Agent index for tuckercraig.com.
 - [Full Site Markdown Export](https://btuckerc.dev/llms-full.txt): Single-file Markdown corpus of all core pages and the complete 34-project catalog.
 
 ## Core Pages
-- [Tucker Craig — Projects, Apps & AI Workflow (btuckerc.dev)](https://btuckerc.dev/) ([Markdown](https://btuckerc.dev/index.md)): Kinfolio family research, Rust and Blood benchmarks, everyday apps, and how Tucker builds with coding agents.
+- [Tucker Craig — Software Engineer](https://btuckerc.dev/) ([Markdown](https://btuckerc.dev/index.md)): Kinfolio family research, Rust and Blood benchmarks, everyday apps, and how Tucker builds with coding agents.
 - [How I use coding agents — Tucker Craig](https://btuckerc.dev/workflow) ([Markdown](https://btuckerc.dev/workflow.md)): How Tucker works with Astra by default, brings in Opus for technical questions and uses Neon for optimization.
-- [About — Tucker Craig](https://btuckerc.dev/about) ([Markdown](https://btuckerc.dev/about.md)): Biography, background (Davidson College, The Nuances), current engineering focus, and verified cross-domain identity links.
+- [About — Tucker Craig](https://btuckerc.dev/about) ([Markdown](https://btuckerc.dev/about.md)): Computer science at Davidson College, Tally Saves the Internet, The Nuances, and what Tucker is building now.
 - [Projects — Tucker Craig](https://btuckerc.dev/projects) ([Markdown](https://btuckerc.dev/projects.md)): Reviewed catalog of 34 software, systems, iOS, macOS, Windows, and music/hardware projects (open-source repos and local builds).
 - [Contact — Tucker Craig](https://btuckerc.dev/contact) ([Markdown](https://btuckerc.dev/contact.md)): Direct email, contact form, and verified social/developer profiles for Tucker Craig.
 
@@ -50,7 +50,8 @@
 - [Paper Brutal](https://btuckerc.dev/projects#obsidian-paper-brutal): An Obsidian theme with thick ink lines, pink accents and a warm paper background. [github](https://github.com/btuckerc/obsidian-paper-brutal)
 
 ## Verified Profiles
-- Official Site: https://tuckercraig.com/
+- Portfolio: https://btuckerc.dev/
+- Directory and archive: https://tuckercraig.com/
 - Creator Hub: https://tuxmakes.dev/
 - GitHub: https://github.com/btuckerc
 - LinkedIn: https://www.linkedin.com/in/tucker-craig/

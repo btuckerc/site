@@ -6,6 +6,8 @@ Canonical: https://btuckerc.dev/projects/kinfolio
 
 ## Kinfolio
 
+By [Tucker Craig](https://btuckerc.dev/about)
+
 I built Kinfolio so my family could go through old photos together, put names to faces and record what they remember. I use AI to help me find the newspaper articles, census pages and other records that go with those stories.
 
 ## Inviting the family

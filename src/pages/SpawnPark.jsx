@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Breadcrumb from '../components/Breadcrumb'
+import Byline from '../components/Byline'
 import PageMeta from '../components/PageMeta'
 import report from '../../data/spawn-park.json'
 import '../styles/spawn-park.css'
@@ -544,6 +545,7 @@ export default function SpawnPark() {
           />
           <article className="spawn-park">
             <h1 className="tui-page-title">Spawn Park</h1>
+            <Byline />
             <p className="sp-lead">
               I wanted to see how responsive a multiplayer game could feel in a browser. In Spawn Park,
               you can walk around a giant board game, race down a mountain or start a snowball fight.

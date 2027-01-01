@@ -6,6 +6,8 @@ Canonical: https://btuckerc.dev/workflow
 
 ## How I use coding agents
 
+By [Tucker Craig](https://btuckerc.dev/about)
+
 I do most of my work with GPT-6.3 Astra. I usually have the app open and dictate what I want to change while I’m using it.
 
 ## Find a reference, design, implement

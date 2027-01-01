@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Breadcrumb from '../components/Breadcrumb'
+import Byline from '../components/Byline'
 import PageMeta from '../components/PageMeta'
 import { useActiveSection } from '../hooks/useActiveSection'
 import '../styles/technical-readability.css'
@@ -164,6 +165,7 @@ export default function Kinfolio() {
               <header className="case-study-header">
                 <p className="case-study-eyebrow">Applying AI to the family tree</p>
                 <h1 className="tui-page-title mt-3 text-3xl font-bold leading-tight sm:text-4xl">Kinfolio</h1>
+                <Byline />
                 <p className="case-study-copy mt-4">
                   I built Kinfolio so my family could go through old photos together, put names to faces and record what they remember. I use AI to help me find the newspaper articles, census pages and other records that go with those stories.
                 </p>

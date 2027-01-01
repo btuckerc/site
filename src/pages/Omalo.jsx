@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import Breadcrumb from '../components/Breadcrumb'
 import GrainCapture from '../components/GrainCapture'
 import AppScreens from '../components/AppScreens'
+import Byline from '../components/Byline'
 import PageMeta from '../components/PageMeta'
 import StarterSelectionCapture from '../components/StarterSelectionCapture'
 import { useActiveSection } from '../hooks/useActiveSection'
@@ -116,6 +117,7 @@ const Omalo = () => {
                   <p className="omalo-kicker">omalo</p>
                   <h1 id="omalo-title" className="omalo-title">omalo</h1>
                   <p className="omalo-subtitle">a handheld running ichr</p>
+                  <Byline />
                   <p className="omalo-copy">
                     I wanted to play Pokémon Emerald on this little screen and be able to ask an AI to take over for a bit. I’m writing the firmware for it.
                   </p>

@@ -6,6 +6,8 @@ Canonical: https://btuckerc.dev/projects/spawn-park
 
 ## Spawn Park
 
+By [Tucker Craig](https://btuckerc.dev/about)
+
 I wanted to see how responsive a multiplayer game could feel in a browser. In Spawn Park, you can walk around a giant board game, race down a mountain or start a snowball fight.
 
 - [play Spawn Park](https://spawnpark.com/)

@@ -1,4 +1,4 @@
-# Tucker Craig — Projects, Apps & AI Workflow (btuckerc.dev)
+# Tucker Craig — Software Engineer
 
 > Tucker Craig’s software projects, including Kinfolio, angl browser and Dictation, with benchmarks from moving parts of his apps to Rust and Blood.
 

@@ -11,8 +11,8 @@ export const PERSON_ENTITY = {
   jobTitle: 'Software Engineer',
   description:
     'Software engineer building everyday tools with coding agents across macOS, Windows, iOS, web, and embedded hardware, including angl browser, winstream, Herdwick, Pace Bar, Dictation, Inkjoin, and omalo.',
-  url: `${HUB_URL}/`,
-  mainEntityOfPage: `${HUB_URL}/`,
+  url: `${SITE_URL}/`,
+  mainEntityOfPage: `${SITE_URL}/`,
   image: `${SITE_URL}/avatar-courtyard.jpg`,
   email: 'mailto:hello@tuckercraig.com',
   alumniOf: {
@@ -28,8 +28,7 @@ export const PERSON_ENTITY = {
     'Embedded hardware and ESP32-S3 firmware',
   ],
   sameAs: [
-    `${SITE_URL}/`,
-    `${SITE_URL}/about`,
+    `${HUB_URL}/`,
     'https://tuxmakes.dev/',
     'https://github.com/btuckerc',
     'https://www.linkedin.com/in/tucker-craig/',
@@ -60,14 +59,14 @@ export const ROUTES_META = [
   {
     route: '/',
     mdPath: '/index.md',
-    title: 'Tucker Craig — Projects, Apps & AI Workflow (btuckerc.dev)',
+    title: 'Tucker Craig — Software Engineer',
     description:
       'Tucker Craig’s software projects, including Kinfolio, angl browser and Dictation, with benchmarks from moving parts of his apps to Rust and Blood.',
     image: `${SITE_URL}/og/home.jpg`,
     imageAlt: 'Tucker Craig, software engineer. Building my own tools with coding agents.',
     type: 'website',
     schemaType: 'ProfilePage',
-    updated: '2026-12-27',
+    updated: '2027-01-01',
     llmsSection: 'Core Pages',
     llmsSummary:
       'Kinfolio family research, Rust and Blood benchmarks, everyday apps, and how Tucker builds with coding agents.',
@@ -83,7 +82,7 @@ export const ROUTES_META = [
     type: 'article',
     schemaType: 'TechArticle',
     datePublished: '2026-09-12',
-    updated: '2026-12-27',
+    updated: '2027-01-01',
     breadcrumbs: [
       { label: 'Home', route: '/' },
       { label: 'Workflow', route: '/workflow' },
@@ -102,14 +101,14 @@ export const ROUTES_META = [
     imageAlt: "Tucker Craig, about. Hello, world! I'm Tucker.",
     type: 'profile',
     schemaType: 'ProfilePage',
-    updated: '2026-12-27',
+    updated: '2027-01-01',
     breadcrumbs: [
       { label: 'Home', route: '/' },
       { label: 'About', route: '/about' },
     ],
     llmsSection: 'Core Pages',
     llmsSummary:
-      'Biography, background (Davidson College, The Nuances), current engineering focus, and verified cross-domain identity links.',
+      'Computer science at Davidson College, Tally Saves the Internet, The Nuances, and what Tucker is building now.',
   },
   {
     route: '/projects',
@@ -140,7 +139,7 @@ export const ROUTES_META = [
     type: 'article',
     schemaType: 'TechArticle',
     datePublished: '2026-12-27',
-    updated: '2026-12-27',
+    updated: '2027-01-01',
     breadcrumbs: [
       { label: 'Home', route: '/' },
       { label: 'Projects', route: '/projects' },
@@ -159,7 +158,7 @@ export const ROUTES_META = [
     type: 'article',
     schemaType: 'TechArticle',
     datePublished: '2026-12-27',
-    updated: '2026-12-27',
+    updated: '2027-01-01',
     breadcrumbs: [
       { label: 'Home', route: '/' },
       { label: 'Projects', route: '/projects' },
@@ -178,7 +177,7 @@ export const ROUTES_META = [
     type: 'article',
     schemaType: 'TechArticle',
     datePublished: '2026-12-15',
-    updated: '2026-12-15',
+    updated: '2027-01-01',
     breadcrumbs: [
       { label: 'Home', route: '/' },
       { label: 'Projects', route: '/projects' },
@@ -207,7 +206,7 @@ export const ROUTES_META = [
     type: 'article',
     schemaType: 'TechArticle',
     datePublished: '2026-12-06',
-    updated: '2026-12-13',
+    updated: '2027-01-01',
     breadcrumbs: [
       { label: 'Home', route: '/' },
       { label: 'Projects', route: '/projects' },
@@ -237,7 +236,7 @@ export const ROUTES_META = [
     type: 'article',
     schemaType: 'TechArticle',
     datePublished: '2026-09-12',
-    updated: '2026-12-13',
+    updated: '2027-01-01',
     breadcrumbs: [
       { label: 'Home', route: '/' },
       { label: 'Projects', route: '/projects' },
@@ -265,7 +264,7 @@ export const ROUTES_META = [
     type: 'article',
     schemaType: 'TechArticle',
     datePublished: '2026-09-12',
-    updated: '2026-12-13',
+    updated: '2027-01-01',
     breadcrumbs: [
       { label: 'Home', route: '/' },
       { label: 'omalo', route: '/projects/omalo' },
