@@ -86,6 +86,20 @@ describe('Structured data entity graph', () => {
     expect((await render('/projects')).html).toContain('id="phys-comp-final"')
   })
 
+  it('connects the catalog to its author and contact to both app guides', async () => {
+    const home = await render('/')
+    const catalog = await render('/projects')
+    for (const slug of ['blood', 'kinfolio', 'spawn-park', 'glasswork']) {
+      for (const page of [home, catalog]) expect(page.html).toContain(`href="/projects/${slug}"`)
+    }
+    expect(catalog.html).toMatch(/rel="author"[^>]+href="[/]about"/)
+    const contact = await render('/contact')
+    expect(contact.html).toContain('Contact Tucker Craig')
+    for (const app of ['herdwick', 'inkjoin']) {
+      expect(contact.html).toContain(`href="/${app}/support"`)
+    }
+  })
+
   it('links the visible author of each technical write-up to About', async () => {
     for (const { route, schemaType } of ROUTES_META) {
       if (schemaType !== 'TechArticle') continue

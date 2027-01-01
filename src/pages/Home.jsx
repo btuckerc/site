@@ -211,6 +211,7 @@ const Home = () => {
                 <a href={herdwick.links['app store']} className="home-app-store-badge" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note">
                   <img src="/media/app-store-badge.svg" alt="Download Herdwick on the App Store" width="120" height="40" />
                 </a>
+                <Link to="/herdwick/support" className="tui-link-chip">setup and help</Link>
                 <a href={herdwick.links.github} className="tui-link-chip" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note">code</a>
               </div>
             </article>
@@ -372,9 +373,11 @@ const Home = () => {
             </article>
           </section>
 
-          <div className="mt-8 flex justify-center">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <Link to="/projects/spawn-park" className="tui-link-chip">Spawn Park build report</Link>
+            <Link to="/projects/glasswork" className="tui-link-chip">Glasswork lens tests</Link>
             <Link to="/projects" className="tui-action tui-home-primary inline-flex items-center px-5 py-2 font-mono text-sm">
-              more projects
+              all projects
             </Link>
           </div>
         </div>

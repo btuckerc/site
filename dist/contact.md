@@ -1,12 +1,22 @@
 # Contact — Tucker Craig
 
-> Get in touch with Tucker Craig via email, GitHub, LinkedIn, X, tuckercraig.com, or the contact form.
+> Email Tucker Craig about a project, report an issue or find setup instructions for Herdwick and puzzle help for Inkjoin.
 
 Canonical: https://btuckerc.dev/contact
+
+## Contact Tucker Craig
+
+Have a question about one of my [projects](https://btuckerc.dev/projects)? Email me or use the form below. If something broke, tell me which app and device you’re using, what you tried and what happened. Leave out passwords, private keys and personal files.
 
 ## email
 
 - [btuckerc.dev@gmail.com](mailto:btuckerc.dev@gmail.com)
+
+## app support
+
+- [Herdwick setup and help](https://btuckerc.dev/herdwick/support)
+
+- [Inkjoin rules and help](https://btuckerc.dev/inkjoin/support)
 
 ## links
 

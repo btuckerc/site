@@ -1,1 +1,0 @@
-import{j as e,L as t}from"./index-BLL6TkDH.js";function s(){return e.jsxs("p",{className:"mt-2 text-sm text-muted",children:["By ",e.jsx(t,{rel:"author",to:"/about",className:"text-accent underline underline-offset-4",children:"Tucker Craig"})]})}export{s as B};

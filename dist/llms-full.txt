@@ -192,6 +192,8 @@ If an agent’s waiting on me, I can see what it needs and answer it from my iPh
 
 - [![Download Herdwick on the App Store](https://btuckerc.dev/media/app-store-badge.svg)](https://apps.apple.com/app/id6815920496)
 
+- [setup and help](https://btuckerc.dev/herdwick/support)
+
 - [code](https://github.com/btuckerc/herdwick)
 
 dictation
@@ -268,7 +270,11 @@ I go back and forth between Mac and Linux. This is where I keep my shortcuts, to
 
 - [browse config](https://github.com/btuckerc/boilerplate)
 
-- [more projects](https://btuckerc.dev/projects)
+- [Spawn Park build report](https://btuckerc.dev/projects/spawn-park)
+
+- [Glasswork lens tests](https://btuckerc.dev/projects/glasswork)
+
+- [all projects](https://btuckerc.dev/projects)
 
 ---
 
@@ -588,7 +594,7 @@ My older web projects are archived at [tuckercraig.com](https://tuckercraig.com/
 
 ---
 
-# Projects — Tucker Craig
+# Software and Hardware Projects — Tucker Craig
 
 > Complete reviewed catalog of 34 software, systems, iOS, macOS, Windows, and hardware projects by Tucker Craig.
 
@@ -1923,13 +1929,23 @@ Goals can still fail, and I haven't proven out a full autonomous run of Pokémon
 
 # Contact — Tucker Craig
 
-> Get in touch with Tucker Craig via email, GitHub, LinkedIn, X, tuckercraig.com, or the contact form.
+> Email Tucker Craig about a project, report an issue or find setup instructions for Herdwick and puzzle help for Inkjoin.
 
 Canonical: https://btuckerc.dev/contact
+
+## Contact Tucker Craig
+
+Have a question about one of my [projects](https://btuckerc.dev/projects)? Email me or use the form below. If something broke, tell me which app and device you’re using, what you tried and what happened. Leave out passwords, private keys and personal files.
 
 ## email
 
 - [btuckerc.dev@gmail.com](mailto:btuckerc.dev@gmail.com)
+
+## app support
+
+- [Herdwick setup and help](https://btuckerc.dev/herdwick/support)
+
+- [Inkjoin rules and help](https://btuckerc.dev/inkjoin/support)
 
 ## links
 

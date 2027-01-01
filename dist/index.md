@@ -181,6 +181,8 @@ If an agent’s waiting on me, I can see what it needs and answer it from my iPh
 
 - [![Download Herdwick on the App Store](https://btuckerc.dev/media/app-store-badge.svg)](https://apps.apple.com/app/id6815920496)
 
+- [setup and help](https://btuckerc.dev/herdwick/support)
+
 - [code](https://github.com/btuckerc/herdwick)
 
 dictation
@@ -257,4 +259,8 @@ I go back and forth between Mac and Linux. This is where I keep my shortcuts, to
 
 - [browse config](https://github.com/btuckerc/boilerplate)
 
-- [more projects](https://btuckerc.dev/projects)
+- [Spawn Park build report](https://btuckerc.dev/projects/spawn-park)
+
+- [Glasswork lens tests](https://btuckerc.dev/projects/glasswork)
+
+- [all projects](https://btuckerc.dev/projects)

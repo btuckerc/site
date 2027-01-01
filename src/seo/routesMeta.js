@@ -113,14 +113,14 @@ export const ROUTES_META = [
   {
     route: '/projects',
     mdPath: '/projects.md',
-    title: 'Projects — Tucker Craig',
+    title: 'Software and Hardware Projects — Tucker Craig',
     description:
       'Browse Tucker Craig’s projects, including Kinfolio, Rust and Blood benchmarks, Spawn Park, angl browser, Dictation and StreamApp.',
     image: `${SITE_URL}/og/projects.jpg`,
     imageAlt: 'Tucker Craig, projects including Kinfolio, Rust and Blood, angl browser, Dictation and StreamApp.',
     type: 'website',
     schemaType: 'CollectionPage',
-    updated: '2026-12-27',
+    updated: '2027-01-01',
     breadcrumbs: [
       { label: 'Home', route: '/' },
       { label: 'Projects', route: '/projects' },
@@ -279,12 +279,12 @@ export const ROUTES_META = [
     mdPath: '/contact.md',
     title: 'Contact — Tucker Craig',
     description:
-      'Get in touch with Tucker Craig via email, GitHub, LinkedIn, X, tuckercraig.com, or the contact form.',
+      'Email Tucker Craig about a project, report an issue or find setup instructions for Herdwick and puzzle help for Inkjoin.',
     image: `${SITE_URL}/og/contact.jpg`,
     imageAlt: 'Tucker Craig, contact. Say hello at btuckerc.dev@gmail.com.',
     type: 'website',
     schemaType: 'ContactPage',
-    updated: '2026-11-27',
+    updated: '2027-01-01',
     breadcrumbs: [
       { label: 'Home', route: '/' },
       { label: 'Contact', route: '/contact' },

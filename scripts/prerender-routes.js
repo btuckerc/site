@@ -8,6 +8,7 @@ import {
   SITE_URL,
   compareFeaturedProjects,
   getCanonicalUrl,
+  getRouteMeta,
 } from '../src/seo/routesMeta.js'
 
 const scriptDirectory = dirname(fileURLToPath(import.meta.url))
@@ -253,7 +254,7 @@ const htmlMainToMarkdown = (ssrHtml) => {
 const buildProjectsCatalogMarkdown = () => {
   const sorted = [...projectsData].sort(compareFeaturedProjects)
   const lines = [
-    '# Projects — Tucker Craig',
+    `# ${getRouteMeta('/projects').title}`,
     '',
     `> Complete reviewed catalog of ${sorted.length} software, systems, iOS, macOS, Windows, and hardware projects by Tucker Craig.`,
     '',

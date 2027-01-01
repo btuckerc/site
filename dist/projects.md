@@ -1,4 +1,4 @@
-# Projects — Tucker Craig
+# Software and Hardware Projects — Tucker Craig
 
 > Complete reviewed catalog of 34 software, systems, iOS, macOS, Windows, and hardware projects by Tucker Craig.
 

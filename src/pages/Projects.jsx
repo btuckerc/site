@@ -146,8 +146,14 @@ const Projects = () => {
             <nav aria-label="Project reports" className="flex flex-wrap gap-3">
               <Link className="tui-link-chip" to="/projects/kinfolio">Kinfolio</Link>
               <Link className="tui-link-chip" to="/projects/blood">Rust and Blood</Link>
-              <Link className="tui-link-chip" to="/projects/spawn-park">Spawn Park build report</Link>
+              <Link className="tui-link-chip" to="/projects/spawn-park">Spawn Park</Link>
+              <Link className="tui-link-chip" to="/projects/glasswork">Glasswork</Link>
             </nav>
+            <p className="w-full leading-7 text-muted">
+              I’m <Link to="/about" rel="author" className="text-accent underline underline-offset-4">Tucker Craig</Link>.
+              These are my builds, from a garden owl that counted pedestrians at Davidson to the Mac browser I use every day.
+              Open a project for the tools I used, source code or a demo.
+            </p>
           </header>
 
           <search className="tui-control-panel mb-6 block p-3.5 font-mono" aria-label="Projects">

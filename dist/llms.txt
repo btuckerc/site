@@ -12,7 +12,7 @@
 - [Tucker Craig — Software Engineer](https://btuckerc.dev/) ([Markdown](https://btuckerc.dev/index.md)): Kinfolio family research, Rust and Blood benchmarks, everyday apps, and how Tucker builds with coding agents.
 - [How I use coding agents — Tucker Craig](https://btuckerc.dev/workflow) ([Markdown](https://btuckerc.dev/workflow.md)): How Tucker works with Astra by default, brings in Opus for technical questions and uses Neon for optimization.
 - [About — Tucker Craig](https://btuckerc.dev/about) ([Markdown](https://btuckerc.dev/about.md)): Computer science at Davidson College, Tally Saves the Internet, The Nuances, and what Tucker is building now.
-- [Projects — Tucker Craig](https://btuckerc.dev/projects) ([Markdown](https://btuckerc.dev/projects.md)): Reviewed catalog of 34 software, systems, iOS, macOS, Windows, and music/hardware projects (open-source repos and local builds).
+- [Software and Hardware Projects — Tucker Craig](https://btuckerc.dev/projects) ([Markdown](https://btuckerc.dev/projects.md)): Reviewed catalog of 34 software, systems, iOS, macOS, Windows, and music/hardware projects (open-source repos and local builds).
 - [Contact — Tucker Craig](https://btuckerc.dev/contact) ([Markdown](https://btuckerc.dev/contact.md)): Direct email, contact form, and verified social/developer profiles for Tucker Craig.
 
 ## Case Studies
